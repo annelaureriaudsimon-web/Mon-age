@@ -1,0 +1,817 @@
+/* ==========================================================
+   Devine l'âge — logique du jeu
+   HTML / CSS / JavaScript simples, sans framework ni serveur.
+   ========================================================== */
+(() => {
+  "use strict";
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------------- Réglages du jeu ---------------- */
+  const AGE_DEPART = 40;
+  const CATEGORIES = ["Tous", "Sport", "Musique", "Cinéma et télé", "Internet", "Divers"];
+  const MODES = {
+    classique: { nom: "Classique", nb: 10, etoiles: [400, 700] },
+    chrono:    { nom: "Contre-la-montre", duree: 60, etoiles: [500, 900] },
+    survie:    { nom: "Survie", coeurs: 3, etoiles: [600, 1200] },
+    defi:      { nom: "Défi du jour", nb: 5, etoiles: [200, 350] }
+  };
+  const BADGES = [
+    { id: "exact",      nom: "Pile poil",     texte: "Trouver un âge exact",                         icone: "images/ui/badge-exact.png" },
+    { id: "serie5",     nom: "En feu",        texte: "5 bonnes réponses d'affilée",                  icone: "images/ui/badge-serie.png" },
+    { id: "mille",      nom: "Mille points",  texte: "Marquer 1000 points dans une partie",          icone: "images/ui/badge-mille.png" },
+    { id: "categories", nom: "Touche-à-tout", texte: "Jouer une partie dans chacune des 5 catégories", icone: "images/ui/badge-categories.png" }
+  ];
+  const ICONES = { son: "images/ui/son.png", sonCoupe: "images/ui/son-coupe.png", coeur: "images/ui/coeur.svg", etoile: "images/ui/etoile.png" };
+  const COULEURS_AVATAR = ["#6c3bf5", "#ff4fa3", "#14b8a6", "#f59e0b", "#3b82f6", "#e11d48"];
+
+  /* Barème : écart en années -> points */
+  function pointsPourEcart(e) {
+    if (e === 0) return 100;
+    if (e === 1) return 80;
+    if (e === 2) return 60;
+    if (e === 3) return 45;
+    if (e === 4) return 30;
+    if (e === 5) return 20;
+    if (e <= 9) return 10;
+    return 0;
+  }
+  /* Série : 3 bonnes réponses d'affilée = ×1,5 ; 5 = ×2 */
+  function multiplicateur(serie) { return serie >= 5 ? 2 : serie >= 3 ? 1.5 : 1; }
+  function messagePourEcart(e) {
+    if (e === 0) return "Pile poil !";
+    if (e <= 2) return "Tout proche !";
+    if (e <= 5) return "Raté de peu";
+    return "Loin du compte";
+  }
+
+  /* ---------------- Dates et âges ---------------- */
+  function ageLe(naissance, date = new Date()) {
+    const [a, m, j] = naissance.split("-").map(Number);
+    let age = date.getFullYear() - a;
+    const mois = date.getMonth() + 1;
+    if (mois < m || (mois === m && date.getDate() < j)) age--;
+    return age;
+  }
+  const formatDate = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  function dateLisible(naissance) {
+    const [a, m, j] = naissance.split("-").map(Number);
+    return formatDate.format(new Date(Date.UTC(a, m - 1, j))).replace(/^1 /, "1er ");
+  }
+  function aujourdhui() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  /* ---------------- Hasard (avec graine pour le défi du jour) ---------------- */
+  function hachage(texte) {
+    let h = 2166136261;
+    for (let i = 0; i < texte.length; i++) { h ^= texte.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function generateur(graine) {
+    return () => {
+      graine = (graine + 0x6D2B79F5) | 0;
+      let t = Math.imul(graine ^ (graine >>> 15), 1 | graine);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function melanger(liste, hasard = Math.random) {
+    for (let i = liste.length - 1; i > 0; i--) {
+      const j = Math.floor(hasard() * (i + 1));
+      [liste[i], liste[j]] = [liste[j], liste[i]];
+    }
+    return liste;
+  }
+
+  /* ---------------- Sauvegarde (localStorage, protégée) ---------------- */
+  const CLE = "devine-age-v1";
+  function sauvegardeVide() { return { meilleurs: {}, badges: {}, categories: [], son: true, defis: {} }; }
+  function chargerSauvegarde() {
+    try {
+      const s = JSON.parse(localStorage.getItem(CLE));
+      if (s && typeof s === "object") return Object.assign(sauvegardeVide(), s);
+    } catch (e) { /* stockage indisponible : on joue sans */ }
+    return sauvegardeVide();
+  }
+  const sauvegarde = chargerSauvegarde();
+  function enregistrer() {
+    try { localStorage.setItem(CLE, JSON.stringify(sauvegarde)); } catch (e) { /* rien */ }
+  }
+
+  /* ---------------- Sons ---------------- */
+  const Son = {
+    contexte: null, tampons: {}, elements: {}, enPub: false,
+    init() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC && location.protocol !== "file:") { try { this.contexte = new AC(); } catch (e) { this.contexte = null; } }
+      for (const nom of ["clic", "bonne", "exact", "mauvaise", "fin"]) {
+        const el = new Audio(`sons/${nom}.wav`);
+        el.preload = "auto";
+        this.elements[nom] = el;
+        if (this.contexte) {
+          fetch(`sons/${nom}.wav`)
+            .then(r => r.arrayBuffer())
+            .then(b => new Promise((ok, ko) => this.contexte.decodeAudioData(b, ok, ko)))
+            .then(t => { this.tampons[nom] = t; })
+            .catch(() => {});
+        }
+      }
+      const reveil = () => { if (this.contexte && this.contexte.state === "suspended") this.contexte.resume().catch(() => {}); };
+      ["pointerdown", "keydown", "touchend"].forEach(t => document.addEventListener(t, reveil, { passive: true }));
+    },
+    jouer(nom) {
+      if (!sauvegarde.son || this.enPub) return;
+      try {
+        if (this.contexte && this.tampons[nom]) {
+          const src = this.contexte.createBufferSource();
+          src.buffer = this.tampons[nom];
+          src.connect(this.contexte.destination);
+          src.start();
+          return;
+        }
+        const el = this.elements[nom];
+        if (el) { el.currentTime = 0; el.play().catch(() => {}); }
+      } catch (e) { /* pas de son, tant pis */ }
+    },
+    basculer() {
+      sauvegarde.son = !sauvegarde.son;
+      enregistrer();
+      majBoutonsSon();
+      if (sauvegarde.son) this.jouer("clic");
+    }
+  };
+  function majBoutonsSon() {
+    $$(".bouton-son").forEach(b => {
+      b.setAttribute("aria-label", sauvegarde.son ? "Couper le son" : "Remettre le son");
+      b.setAttribute("aria-pressed", String(!sauvegarde.son));
+      $("img", b).src = sauvegarde.son ? ICONES.son : ICONES.sonCoupe;
+    });
+  }
+
+  /* ---------------- Poki SDK (le jeu marche aussi sans) ---------------- */
+  const Poki = {
+    pret: false, enJeu: false,
+    charger() {
+      return new Promise(resolve => {
+        if (location.protocol === "file:") return resolve(false);
+        let fini = false;
+        const finir = ok => { if (!fini) { fini = true; resolve(ok); } };
+        const s = document.createElement("script");
+        s.src = "https://game-cdn.poki.com/scripts/v2/poki-sdk.js";
+        s.onload = () => {
+          if (!window.PokiSDK) return finir(false);
+          window.PokiSDK.init()
+            .then(() => { this.pret = true; finir(true); })
+            .catch(() => { this.pret = true; finir(true); }); // bloqueur de pub : le SDK répond quand même
+        };
+        s.onerror = () => finir(false);
+        setTimeout(() => finir(false), 4000);
+        document.head.appendChild(s);
+      });
+    },
+    appel(nom, ...args) {
+      try { if (this.pret && window.PokiSDK && typeof window.PokiSDK[nom] === "function") return window.PokiSDK[nom](...args); } catch (e) { /* rien */ }
+      return undefined;
+    },
+    chargementTermine() { this.appel("gameLoadingFinished"); },
+    debutJeu() { if (!this.enJeu) { this.enJeu = true; this.appel("gameplayStart"); } },
+    finJeu() { if (this.enJeu) { this.enJeu = false; this.appel("gameplayStop"); } },
+    pub() {
+      if (!this.pret || !window.PokiSDK) return Promise.resolve();
+      return new Promise(resolve => {
+        let fini = false;
+        const fin = () => { if (!fini) { fini = true; Son.enPub = false; resolve(); } };
+        Son.enPub = true; // son coupé pendant la pub
+        try {
+          const p = window.PokiSDK.commercialBreak(() => { Son.enPub = true; });
+          if (p && typeof p.then === "function") p.then(fin, fin); else fin();
+        } catch (e) { fin(); }
+        setTimeout(fin, 60000);
+      });
+    }
+  };
+
+  /* ---------------- Données ---------------- */
+  let PERSONNES = [];
+  async function chargerDonnees() {
+    try {
+      const r = await fetch("data/personnalites.json", { cache: "no-cache" });
+      if (!r.ok) throw new Error(r.status);
+      return await r.json();
+    } catch (e) {
+      // Fichier ouvert directement (sans serveur) : on charge la copie en JavaScript
+      return new Promise((ok, ko) => {
+        const s = document.createElement("script");
+        s.src = "data/personnalites.js";
+        s.onload = () => ok(window.PERSONNALITES || []);
+        s.onerror = () => ko(e);
+        document.head.appendChild(s);
+      });
+    }
+  }
+
+  /* ---------------- Écrans ---------------- */
+  let ecranCourant = "chargement";
+  function afficher(nom) {
+    $$(".ecran").forEach(e => e.classList.toggle("actif", e.id === `ecran-${nom}`));
+    ecranCourant = nom;
+    const cible = $(`#ecran-${nom} [data-focus]`);
+    if (cible) setTimeout(() => cible.focus({ preventScroll: true }), 30);
+  }
+  function annoncer(texte) {
+    const a = $("#annonce");
+    a.textContent = "";
+    setTimeout(() => { a.textContent = texte; }, 30);
+  }
+  let minuterieToast = 0;
+  function toast(texte) {
+    const t = $(".toast");
+    t.textContent = texte;
+    t.hidden = false;
+    t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+    clearTimeout(minuterieToast);
+    minuterieToast = setTimeout(() => { t.hidden = true; }, 2600);
+  }
+
+  /* ---------------- Mascotte ---------------- */
+  function installerMascottes() {
+    const modele = $("#modele-mascotte");
+    $$(".mascotte-place").forEach(p => { p.innerHTML = ""; p.appendChild(modele.content.cloneNode(true)); });
+  }
+  function humeur(place, h) {
+    place.dataset.humeur = "neutre";
+    void place.offsetWidth; // relance l'animation
+    place.dataset.humeur = h;
+  }
+
+  /* ---------------- Photos ---------------- */
+  function initiales(nom) {
+    return nom.split(/[\s-]+/).filter(Boolean).slice(0, 2).map(m => m[0].toUpperCase()).join("");
+  }
+  function precharger(personne) {
+    if (personne && personne.photo) { const i = new Image(); i.src = personne.photo; }
+  }
+
+  /* ---------------- État de la partie ---------------- */
+  const etat = {
+    mode: "classique", categorie: "Tous",
+    file: [], index: 0, personne: null,
+    score: 0, serie: 0, meilleureSerie: 0, exacts: 0, ecarts: [],
+    coeurs: 3, tempsRestant: 60, minuterie: 0,
+    debutQuestion: 0, valeur: AGE_DEPART,
+    phase: "menu", pause: false, nouveauxBadges: [], parties: 0, suivantAuto: 0
+  };
+
+  function fileDeQuestions(mode, categorie) {
+    if (mode === "defi") {
+      const hasard = generateur(hachage("devine-age-" + aujourdhui()));
+      const triees = PERSONNES.slice().sort((a, b) => (a.id < b.id ? -1 : 1));
+      return melanger(triees, hasard).slice(0, MODES.defi.nb);
+    }
+    const choix = categorie === "Tous" ? PERSONNES : PERSONNES.filter(p => p.categorie === categorie);
+    const melange = melanger(choix.slice());
+    return mode === "classique" ? melange.slice(0, MODES.classique.nb) : melange;
+  }
+
+  async function lancerPartie(mode, categorie) {
+    if (etat.parties > 0) await Poki.pub(); // une pub entre deux parties
+    etat.parties++;
+    Object.assign(etat, {
+      mode, categorie: mode === "defi" ? "Tous" : categorie,
+      file: fileDeQuestions(mode, categorie), index: 0,
+      score: 0, serie: 0, meilleureSerie: 0, exacts: 0, ecarts: [],
+      coeurs: MODES.survie.coeurs, tempsRestant: MODES.chrono.duree,
+      phase: "choix", pause: false, nouveauxBadges: []
+    });
+    if (mode !== "defi" && categorie !== "Tous" && !sauvegarde.categories.includes(categorie)) {
+      sauvegarde.categories.push(categorie);
+      enregistrer();
+      if (["Sport", "Musique", "Cinéma et télé", "Internet", "Divers"].every(c => sauvegarde.categories.includes(c))) debloquer("categories");
+    }
+    $(".hud-mode").textContent = MODES[mode].nom + (etat.categorie !== "Tous" ? " · " + etat.categorie : "");
+    $(".combo").hidden = true;
+    $(".pause-fond").hidden = true;
+    majScore(false);
+    afficher("jeu");
+    Poki.debutJeu();
+    if (mode === "chrono") demarrerMinuterie();
+    poserQuestion();
+  }
+
+  function partieFinie() {
+    if (etat.mode === "chrono") return etat.tempsRestant <= 0;
+    if (etat.mode === "survie") return etat.coeurs <= 0 || etat.index >= etat.file.length;
+    return etat.index >= etat.file.length;
+  }
+
+  function poserQuestion() {
+    if (partieFinie()) return terminer();
+    if (etat.mode === "chrono" && etat.index >= etat.file.length) {
+      etat.file = etat.file.concat(fileDeQuestions("chrono", etat.categorie));
+    }
+    const p = etat.file[etat.index];
+    etat.personne = p;
+    etat.phase = "choix";
+
+    const carte = $(".carte");
+    const img = $(".photo");
+    const avatar = $(".avatar");
+    carte.classList.add("retournee");
+    $(".panneau-revelation").hidden = true;
+    $(".panneau-choix").hidden = false;
+
+    setTimeout(() => {
+      $(".nom").textContent = p.nom;
+      $(".description").textContent = p.description;
+      $(".annee-photo").textContent = p.annee_photo ? `Photo : ${p.annee_photo}` : "";
+      avatar.hidden = true;
+      img.hidden = false;
+      img.alt = `Photo de ${p.nom}`;
+      const montrer = () => { carte.classList.remove("retournee"); };
+      img.onload = montrer;
+      img.onerror = () => {
+        img.hidden = true;
+        avatar.hidden = false;
+        avatar.textContent = initiales(p.nom);
+        avatar.style.background = COULEURS_AVATAR[hachage(p.nom) % COULEURS_AVATAR.length];
+        avatar.setAttribute("role", "img");
+        avatar.setAttribute("aria-label", `Initiales de ${p.nom}`);
+        montrer();
+      };
+      if (p.photo) img.src = p.photo; else img.onerror();
+      if (img.complete && img.naturalWidth) montrer();
+      precharger(etat.file[etat.index + 1]);
+    }, 220);
+
+    regler(AGE_DEPART, false);
+    majProgression();
+    etat.debutQuestion = performance.now();
+    annoncer(`Question ${etat.index + 1}. ${p.nom}, ${p.description}. Quel âge a cette personne ?`);
+    setTimeout(() => { if (etat.phase === "choix") $(".curseur").focus({ preventScroll: true }); }, 260);
+  }
+
+  function regler(valeur, animer = true) {
+    const v = Math.max(1, Math.min(100, Math.round(valeur)));
+    const change = v !== etat.valeur;
+    etat.valeur = v;
+    $(".valeur-age span").textContent = v;
+    const c = $(".curseur");
+    c.value = v;
+    c.setAttribute("aria-valuetext", `${v} ans`);
+    if (animer && change) {
+      const o = $(".valeur-age");
+      o.classList.remove("bouge"); void o.offsetWidth; o.classList.add("bouge");
+    }
+  }
+
+  function valider() {
+    if (etat.phase !== "choix" || etat.pause || ecranCourant !== "jeu") return;
+    etat.phase = "revelation";
+    const p = etat.personne;
+    const vrai = ageLe(p.naissance);
+    const ecart = Math.abs(etat.valeur - vrai);
+    const base = pointsPourEcart(ecart);
+    const bon = ecart <= 2;
+    etat.serie = bon ? etat.serie + 1 : 0;
+    etat.meilleureSerie = Math.max(etat.meilleureSerie, etat.serie);
+    const mult = bon ? multiplicateur(etat.serie) : 1;
+    let bonus = 0;
+    if (etat.mode === "chrono" && base > 0) {
+      const secondes = (performance.now() - etat.debutQuestion) / 1000;
+      bonus = Math.round(base * 0.5 * Math.max(0, 1 - secondes / 8));
+    }
+    const gain = Math.round(base * mult) + bonus;
+    etat.score += gain;
+    etat.ecarts.push(ecart);
+    if (ecart === 0) etat.exacts++;
+    if (etat.mode === "survie" && ecart > 5) etat.coeurs--;
+    etat.index++;
+
+    if (ecart === 0) debloquer("exact");
+    if (etat.serie >= 5) debloquer("serie5");
+    if (etat.score >= 1000) debloquer("mille");
+
+    // Affichage de la révélation
+    $(".panneau-choix").hidden = true;
+    const panneau = $(".panneau-revelation");
+    panneau.hidden = false;
+    const msg = $(".message");
+    msg.textContent = messagePourEcart(ecart);
+    msg.classList.toggle("exact", ecart === 0);
+    $(".naissance").textContent = `${p.genre === "F" ? "Née" : "Né"} le ${dateLisible(p.naissance)}`;
+    $(".ton-choix").textContent = `Tu as dit ${etat.valeur} ans · ${ecart === 0 ? "aucun écart" : ecart + (ecart > 1 ? " ans" : " an") + " d'écart"}`;
+    let texteGain = gain > 0 ? `+${gain} points` : "0 point";
+    if (mult > 1) texteGain += ` (série ×${String(mult).replace(".", ",")})`;
+    if (bonus > 0) texteGain += ` · dont ${bonus} de rapidité`;
+    if (etat.mode === "survie" && ecart > 5) texteGain += " · −1 cœur";
+    $(".gain").textContent = texteGain;
+    humeur($(".panneau-revelation .mascotte-place"), ecart === 0 ? "contente" : ecart <= 2 ? "contente" : ecart <= 5 ? "surprise" : "triste");
+    compterJusqua(etat.valeur, vrai);
+    majScore(gain > 0);
+    majProgression();
+    majCombo();
+
+    if (ecart === 0) { Son.jouer("exact"); confettis(); }
+    else if (ecart <= 2) Son.jouer("bonne");
+    else if (ecart <= 5) Son.jouer("clic");
+    else Son.jouer("mauvaise");
+    if (ecart >= 10) secouer();
+
+    annoncer(`${messagePourEcart(ecart)} ${p.nom} a ${vrai} ans. ${texteGain}.`);
+
+    const bouton = $(".bouton-suivant");
+    bouton.textContent = partieFinie() ? "Voir le résultat" : "Suivant →";
+    if (etat.mode === "chrono") {
+      bouton.hidden = true;
+      clearTimeout(etat.suivantAuto);
+      etat.suivantAuto = setTimeout(suivant, 1500);
+    } else {
+      bouton.hidden = false;
+      setTimeout(() => bouton.focus({ preventScroll: true }), 50);
+    }
+  }
+
+  function suivant() {
+    if (etat.phase !== "revelation" || etat.pause) return;
+    clearTimeout(etat.suivantAuto);
+    Son.jouer("clic");
+    poserQuestion();
+  }
+
+  function compterJusqua(depart, arrivee) {
+    const el = $(".compteur span");
+    const debut = performance.now();
+    const duree = 900;
+    const pas = t => {
+      const k = Math.min(1, (t - debut) / duree);
+      const e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(depart + (arrivee - depart) * e);
+      if (k < 1 && etat.phase === "revelation") requestAnimationFrame(pas);
+      else el.textContent = arrivee;
+    };
+    el.textContent = depart;
+    requestAnimationFrame(pas);
+  }
+
+  /* ---------------- HUD ---------------- */
+  function majScore(anime) {
+    $(".hud-score-valeur").textContent = etat.score;
+    if (anime) { const s = $(".hud-score"); s.classList.remove("gagne"); void s.offsetWidth; s.classList.add("gagne"); }
+  }
+  function majCombo() {
+    const c = $(".combo");
+    const m = multiplicateur(etat.serie);
+    if (m > 1) { c.hidden = false; c.textContent = `Série ${etat.serie} · ×${String(m).replace(".", ",")}`; }
+    else c.hidden = true;
+  }
+  function majProgression() {
+    const el = $(".hud-progression");
+    el.classList.remove("urgent");
+    if (etat.mode === "chrono") {
+      const s = Math.ceil(etat.tempsRestant);
+      el.textContent = `0:${String(s).padStart(2, "0")}`;
+      el.classList.toggle("urgent", s <= 10);
+      el.setAttribute("aria-label", `${s} secondes restantes`);
+    } else if (etat.mode === "survie") {
+      el.innerHTML = "";
+      for (let i = 0; i < MODES.survie.coeurs; i++) {
+        const img = document.createElement("img");
+        img.src = ICONES.coeur; img.alt = "";
+        if (i >= etat.coeurs) img.className = "perdu";
+        el.appendChild(img);
+      }
+      el.setAttribute("aria-label", `${etat.coeurs} cœur${etat.coeurs > 1 ? "s" : ""} restant${etat.coeurs > 1 ? "s" : ""}`);
+    } else {
+      const n = Math.min(etat.index + (etat.phase === "choix" ? 1 : 0), etat.file.length);
+      el.textContent = `${n} / ${etat.file.length}`;
+      el.setAttribute("aria-label", `Question ${n} sur ${etat.file.length}`);
+    }
+  }
+
+  /* ---------------- Minuterie (contre-la-montre) ---------------- */
+  function demarrerMinuterie() {
+    arreterMinuterie();
+    let precedent = performance.now();
+    etat.minuterie = setInterval(() => {
+      const maintenant = performance.now();
+      if (etat.phase === "choix" && !etat.pause) {
+        etat.tempsRestant = Math.max(0, etat.tempsRestant - (maintenant - precedent) / 1000);
+        majProgression();
+        if (etat.tempsRestant <= 0) terminer();
+      }
+      precedent = maintenant;
+    }, 100);
+  }
+  function arreterMinuterie() { clearInterval(etat.minuterie); etat.minuterie = 0; }
+
+  /* ---------------- Pause ---------------- */
+  function mettreEnPause() {
+    if (ecranCourant !== "jeu" || etat.pause || etat.phase === "fin") return;
+    etat.pause = true;
+    clearTimeout(etat.suivantAuto);
+    $(".pause-fond").hidden = false;
+    Poki.finJeu();
+    setTimeout(() => $('[data-action="reprendre"]').focus(), 30);
+  }
+  function reprendre() {
+    if (!etat.pause) return;
+    etat.pause = false;
+    $(".pause-fond").hidden = true;
+    Poki.debutJeu();
+    if (etat.phase === "revelation") {
+      if (etat.mode === "chrono") etat.suivantAuto = setTimeout(suivant, 800);
+      else $(".bouton-suivant").focus();
+    } else $(".curseur").focus();
+  }
+  function quitterPartie() {
+    etat.pause = false;
+    etat.phase = "menu";
+    arreterMinuterie();
+    clearTimeout(etat.suivantAuto);
+    $(".pause-fond").hidden = true;
+    Poki.finJeu();
+    afficherAccueil();
+  }
+
+  /* ---------------- Fin de partie ---------------- */
+  function terminer() {
+    if (etat.phase === "fin") return;
+    etat.phase = "fin";
+    arreterMinuterie();
+    clearTimeout(etat.suivantAuto);
+    Poki.finJeu();
+
+    const seuils = MODES[etat.mode].etoiles;
+    const etoiles = etat.score >= seuils[1] ? 3 : etat.score >= seuils[0] ? 2 : 1;
+    const cleRecord = etat.mode + (etat.mode !== "defi" && etat.categorie !== "Tous" ? ":" + etat.categorie : "");
+    const ancien = sauvegarde.meilleurs[cleRecord] || 0;
+    const record = etat.score > ancien;
+    if (record) sauvegarde.meilleurs[cleRecord] = etat.score;
+    if (etat.mode === "defi") {
+      const j = aujourdhui();
+      sauvegarde.defis = { [j]: Math.max(etat.score, (sauvegarde.defis || {})[j] || 0) };
+    }
+    enregistrer();
+
+    $(".titre-fin").textContent = etat.mode === "survie" && etat.coeurs <= 0 ? "Plus de cœurs !" : etat.mode === "chrono" ? "Temps écoulé !" : "Partie terminée !";
+    const zoneEtoiles = $(".etoiles");
+    zoneEtoiles.innerHTML = "";
+    for (let i = 0; i < 3; i++) {
+      const img = document.createElement("img");
+      img.src = ICONES.etoile; img.alt = "";
+      if (i < etoiles) img.className = "gagnee";
+      zoneEtoiles.appendChild(img);
+    }
+    zoneEtoiles.setAttribute("aria-label", `${etoiles} étoile${etoiles > 1 ? "s" : ""} sur 3`);
+    $(".score-fin span").textContent = etat.score;
+    $(".record-fin").textContent = record && etat.score > 0 ? "Nouveau record !" : `Meilleur score : ${Math.max(ancien, etat.score)}`;
+    $(".stat-exacts").textContent = etat.exacts;
+    const moyenne = etat.ecarts.length ? etat.ecarts.reduce((a, b) => a + b, 0) / etat.ecarts.length : 0;
+    $(".stat-ecart").textContent = etat.ecarts.length ? `${moyenne.toFixed(1).replace(".", ",")} an${moyenne >= 2 ? "s" : ""}` : "–";
+    $(".stat-serie").textContent = etat.meilleureSerie;
+    const zoneBadges = $(".nouveaux-badges");
+    zoneBadges.innerHTML = "";
+    for (const id of etat.nouveauxBadges) {
+      const b = BADGES.find(x => x.id === id);
+      const span = document.createElement("span");
+      span.className = "pastille-badge";
+      span.innerHTML = `<img src="${b.icone}" alt=""> Badge : ${b.nom}`;
+      zoneBadges.appendChild(span);
+    }
+    Son.jouer("fin");
+    if (etoiles === 3 || record) setTimeout(confettis, 300);
+    afficher("fin");
+    annoncer(`Partie terminée. ${etat.score} points, ${etoiles} étoiles sur 3.`);
+  }
+
+  /* ---------------- Badges ---------------- */
+  function debloquer(id) {
+    if (sauvegarde.badges[id]) return;
+    sauvegarde.badges[id] = aujourdhui();
+    enregistrer();
+    etat.nouveauxBadges.push(id);
+    const b = BADGES.find(x => x.id === id);
+    toast(`Badge débloqué : ${b.nom} !`);
+  }
+  function remplirBadges() {
+    const ul = $(".liste-badges");
+    ul.innerHTML = "";
+    for (const b of BADGES) {
+      const li = document.createElement("li");
+      const obtenu = !!sauvegarde.badges[b.id];
+      li.className = obtenu ? "obtenu" : "";
+      li.innerHTML = `<img src="${b.icone}" alt=""><div><strong>${b.nom}</strong><span>${b.texte}${obtenu ? "" : " (à débloquer)"}</span></div>`;
+      ul.appendChild(li);
+    }
+    const r = $(".records");
+    r.innerHTML = "";
+    for (const [cle, m] of Object.entries(MODES)) {
+      const span = document.createElement("span");
+      span.textContent = `${m.nom} : ${sauvegarde.meilleurs[cle] || 0}`;
+      r.appendChild(span);
+    }
+  }
+
+  /* ---------------- Crédits ---------------- */
+  function remplirCredits() {
+    const ul = $(".liste-credits");
+    if (ul.childElementCount) return;
+    const triees = PERSONNES.slice().sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+    for (const p of triees) {
+      const li = document.createElement("li");
+      const strong = document.createElement("strong");
+      strong.textContent = p.nom;
+      li.appendChild(strong);
+      if (p.photo_source) {
+        li.appendChild(document.createTextNode(` — photo : ${p.auteur}, ${p.licence}${p.annee_photo ? ", " + p.annee_photo : ""}. `));
+        const small = document.createElement("small");
+        small.textContent = `Wikimedia Commons, fichier « ${p.photo_source} »`;
+        li.appendChild(small);
+      } else {
+        li.appendChild(document.createTextNode(" — pas de photo (avatar)"));
+      }
+      ul.appendChild(li);
+    }
+  }
+
+  /* ---------------- Accueil et modes ---------------- */
+  function afficherAccueil() {
+    const fait = (sauvegarde.defis || {})[aujourdhui()];
+    $(".defi-etat").textContent = fait !== undefined ? `(${fait} pts)` : "";
+    const meilleurs = Object.entries(MODES).map(([k]) => sauvegarde.meilleurs[k] || 0);
+    const max = Math.max(...meilleurs);
+    $(".record-accueil").textContent = max > 0 ? `Ton meilleur score : ${max} points` : "";
+    humeur($("#ecran-accueil .mascotte-place"), "contente");
+    afficher("accueil");
+  }
+  function remplirCategories() {
+    const zone = $(".puces");
+    zone.setAttribute("role", "radiogroup");
+    zone.setAttribute("aria-label", "Catégorie");
+    for (const c of CATEGORIES) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "puce";
+      b.textContent = c;
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(c === etat.categorie));
+      b.addEventListener("click", () => {
+        etat.categorie = c;
+        $$(".puce").forEach(x => x.setAttribute("aria-checked", String(x === b)));
+        Son.jouer("clic");
+      });
+      zone.appendChild(b);
+    }
+  }
+
+  /* ---------------- Effets : confettis et secousse ---------------- */
+  const toile = $("#confettis");
+  const ctx = toile.getContext("2d");
+  let morceaux = [];
+  let animConfettis = 0;
+  function confettis() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    toile.width = innerWidth * dpr; toile.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const couleurs = ["#ffd23f", "#ff4fa3", "#2ee6c9", "#ffffff", "#6c3bf5"];
+    for (let i = 0; i < 140; i++) {
+      morceaux.push({
+        x: innerWidth / 2 + (Math.random() - .5) * innerWidth * .3, y: innerHeight * .35,
+        vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4,
+        t: 6 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+        c: couleurs[i % couleurs.length], vie: 0
+      });
+    }
+    if (!animConfettis) animConfettis = requestAnimationFrame(dessinerConfettis);
+  }
+  function dessinerConfettis() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    morceaux = morceaux.filter(m => m.y < innerHeight + 40 && m.vie < 240);
+    for (const m of morceaux) {
+      m.vie++; m.vy += .35; m.vx *= .99; m.x += m.vx; m.y += m.vy; m.r += m.vr;
+      ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.r);
+      ctx.fillStyle = m.c; ctx.fillRect(-m.t / 2, -m.t / 4, m.t, m.t / 2);
+      ctx.restore();
+    }
+    if (morceaux.length) animConfettis = requestAnimationFrame(dessinerConfettis);
+    else { animConfettis = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  function secouer() {
+    const app = $("#app");
+    app.classList.remove("secousse"); void app.offsetWidth; app.classList.add("secousse");
+    if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) { /* rien */ } }
+  }
+
+  /* ---------------- Commandes ---------------- */
+  function rebond(el) { el.classList.remove("rebond"); void el.offsetWidth; el.classList.add("rebond"); }
+
+  function brancherCommandes() {
+    document.addEventListener("pointerdown", e => {
+      const b = e.target.closest(".bouton, .icone-bouton, .bouton-rond, .carte-mode, .puce");
+      if (b) rebond(b);
+    });
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-action]");
+      if (!b) return;
+      Son.jouer("clic");
+      switch (b.dataset.action) {
+        case "modes": afficher("modes"); break;
+        case "accueil": afficherAccueil(); break;
+        case "defi": lancerPartie("defi", "Tous"); break;
+        case "badges": remplirBadges(); afficher("badges"); break;
+        case "credits": remplirCredits(); afficher("credits"); break;
+        case "rejouer": lancerPartie(etat.mode, etat.categorie); break;
+        case "reprendre": reprendre(); break;
+        case "quitter": quitterPartie(); break;
+      }
+    });
+    $$(".carte-mode").forEach(c => c.addEventListener("click", () => { Son.jouer("clic"); lancerPartie(c.dataset.mode, etat.categorie); }));
+    $$(".bouton-son").forEach(b => b.addEventListener("click", () => Son.basculer()));
+    $(".bouton-pause").addEventListener("click", mettreEnPause);
+    $(".bouton-valider").addEventListener("click", valider);
+    $(".bouton-suivant").addEventListener("click", suivant);
+    $(".curseur").addEventListener("input", e => regler(Number(e.target.value)));
+
+    // Boutons + et − (maintenir appuyé pour aller plus vite)
+    $$(".bouton-rond").forEach(b => {
+      let attente = 0, repete = 0;
+      const pas = Number(b.dataset.pas);
+      const stop = () => { clearTimeout(attente); clearInterval(repete); };
+      b.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        regler(etat.valeur + pas); Son.jouer("clic");
+        attente = setTimeout(() => { repete = setInterval(() => regler(etat.valeur + pas), 70); }, 380);
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(t => b.addEventListener(t, stop));
+      b.addEventListener("click", e => { if (e.detail === 0) regler(etat.valeur + pas); }); // clavier
+    });
+
+    // Clavier
+    document.addEventListener("keydown", e => {
+      if (ecranCourant === "jeu") {
+        if (e.key === "Escape" || e.key === "p" || e.key === "P") {
+          e.preventDefault();
+          etat.pause ? reprendre() : mettreEnPause();
+          return;
+        }
+        if (etat.pause) return;
+        if (etat.phase === "choix") {
+          const sauts = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10 };
+          if (e.key in sauts) { e.preventDefault(); regler(etat.valeur + sauts[e.key] * (e.shiftKey ? 5 : 1)); return; }
+          if (e.key === "Home") { e.preventDefault(); regler(1); return; }
+          if (e.key === "End") { e.preventDefault(); regler(100); return; }
+          if (e.key === "Enter" && !e.target.closest(".bouton-rond, .icone-bouton")) { e.preventDefault(); valider(); return; }
+        } else if (etat.phase === "revelation" && e.key === "Enter") {
+          e.preventDefault(); suivant(); return;
+        }
+      } else if (e.key === "Escape" && ["modes", "badges", "credits"].includes(ecranCourant)) {
+        afficherAccueil();
+      }
+    });
+
+    // Onglet caché : pause automatique
+    document.addEventListener("visibilitychange", () => { if (document.hidden) mettreEnPause(); });
+  }
+
+  /* ---------------- Chargement ---------------- */
+  function progression(p) {
+    const barre = $(".barre");
+    barre.setAttribute("aria-valuenow", String(Math.round(p)));
+    $("span", barre).style.width = p + "%";
+  }
+
+  async function demarrer() {
+    installerMascottes();
+    majBoutonsSon();
+    progression(10);
+    const sdk = Poki.charger();
+    Son.init();
+    try {
+      const donnees = await chargerDonnees();
+      PERSONNES = donnees.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p.naissance) && ageLe(p.naissance) >= 1 && ageLe(p.naissance) <= 100);
+    } catch (e) {
+      $("#ecran-chargement .petit").textContent = "Impossible de charger les personnalités.";
+      return;
+    }
+    progression(45);
+    const police = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("600 1em Fredoka"), document.fonts.load("700 1em Fredoka")]).catch(() => {}) : Promise.resolve();
+    const premieres = Promise.all(PERSONNES.slice(0, 0).map(precharger));
+    await Promise.race([Promise.all([police, premieres]), new Promise(r => setTimeout(r, 1500))]);
+    progression(75);
+    await sdk;
+    progression(100);
+    remplirCategories();
+    brancherCommandes();
+    Poki.chargementTermine();
+    setTimeout(afficherAccueil, 150);
+  }
+
+  // Petit accès pour les tests et la console
+  window.DevineAge = { etat, ageLe, pointsPourEcart, multiplicateur, fileDeQuestions, lancerPartie, valider, regler, suivant, terminer, get personnes() { return PERSONNES; } };
+
+  demarrer();
+})();

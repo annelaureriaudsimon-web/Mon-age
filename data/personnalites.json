@@ -368,20 +368,20 @@
     "annee_photo": 2023
   },
   {
-    "id": "sylvie-vartan",
-    "nom": "Sylvie Vartan",
+    "id": "shakira",
+    "nom": "Shakira",
     "categorie": "Musique",
-    "naissance": "1944-08-15",
+    "naissance": "1977-02-02",
     "genre": "F",
-    "description": "Chanteuse française, icône des années yéyé",
-    "wikidata": "Q240885",
-    "photo": "images/sylvie-vartan.webp",
-    "photo_source": "Sylvie Vartan 2026.jpg",
-    "auteur": "ManoSolo13241324",
-    "licence": "CC0",
-    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "page_photo": "https://commons.wikimedia.org/wiki/File:Sylvie_Vartan_2026.jpg",
-    "annee_photo": 2026
+    "description": "Chanteuse colombienne aux tubes planétaires",
+    "wikidata": "Q34424",
+    "photo": "images/shakira.webp",
+    "photo_source": "2023-11-16 Gala de los Latin Grammy, 03 (cropped)01.jpg",
+    "auteur": "Junta de Andalucía",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page_photo": "https://commons.wikimedia.org/wiki/File:2023-11-16_Gala_de_los_Latin_Grammy,_03_(cropped)01.jpg",
+    "annee_photo": 2023
   },
   {
     "id": "beyonce",
@@ -424,12 +424,12 @@
     "description": "Chanteur belge, auteur d'« Alors on danse »",
     "wikidata": "Q313453",
     "photo": "images/stromae.webp",
-    "photo_source": "Stromae, Rock en Seine Festival 2022, Paris (52391716210).jpg",
-    "auteur": "Drew de F Fawkes from Guildford, United Kingdom",
-    "licence": "CC BY 2.0",
-    "licence_url": "https://creativecommons.org/licenses/by/2.0/",
-    "page_photo": "https://commons.wikimedia.org/wiki/File:Stromae,_Rock_en_Seine_Festival_2022,_Paris_(52391716210).jpg",
-    "annee_photo": 2022
+    "photo_source": "Stromae 2011 cropped.jpg",
+    "auteur": "Georges Biard, Steffen Schmitz (Carschten)",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page_photo": "https://commons.wikimedia.org/wiki/File:Stromae_2011_cropped.jpg",
+    "annee_photo": 2011
   },
   {
     "id": "ed-sheeran",
@@ -536,12 +536,12 @@
     "description": "Rappeur français originaire de Caen",
     "wikidata": "Q2813374",
     "photo": "images/orelsan.webp",
-    "photo_source": "Orelsan 2025 1.jpg",
-    "auteur": "ManoSolo13241324",
-    "licence": "CC0",
-    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "page_photo": "https://commons.wikimedia.org/wiki/File:Orelsan_2025_1.jpg",
-    "annee_photo": 2025
+    "photo_source": "Orelsan Deauville 2019.jpg",
+    "auteur": "Georges Biard",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page_photo": "https://commons.wikimedia.org/wiki/File:Orelsan_Deauville_2019.jpg",
+    "annee_photo": 2019
   },
   {
     "id": "marion-cotillard",
@@ -712,12 +712,12 @@
     "description": "Acteur français oscarisé pour « The Artist »",
     "wikidata": "Q189422",
     "photo": "images/jean-dujardin.webp",
-    "photo_source": "Jean Dujardin 2026.jpg",
-    "auteur": "ManoSolo13241324",
-    "licence": "CC0",
-    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "page_photo": "https://commons.wikimedia.org/wiki/File:Jean_Dujardin_2026.jpg",
-    "annee_photo": 2026
+    "photo_source": "Christophe Lambert et Jean Dujardin (Cropped).jpg",
+    "auteur": "Georges Biard",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+    "page_photo": "https://commons.wikimedia.org/wiki/File:Christophe_Lambert_et_Jean_Dujardin_(Cropped).jpg",
+    "annee_photo": 2019
   },
   {
     "id": "tom-cruise",
@@ -872,12 +872,12 @@
     "description": "Star américaine de la téléréalité",
     "wikidata": "Q186304",
     "photo": "images/kim-kardashian.webp",
-    "photo_source": "Guests at the 2026 Met Gala 391.jpg",
-    "auteur": "SWinxy",
-    "licence": "CC BY 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-    "page_photo": "https://commons.wikimedia.org/wiki/File:Guests_at_the_2026_Met_Gala_391.jpg",
-    "annee_photo": 2026
+    "photo_source": "Kim Kardashian West 2014.jpg",
+    "auteur": "Eva Rinaldi",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page_photo": "https://commons.wikimedia.org/wiki/File:Kim_Kardashian_West_2014.jpg",
+    "annee_photo": 2014
   },
   {
     "id": "charli-damelio",

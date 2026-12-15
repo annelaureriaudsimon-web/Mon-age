@@ -1,5 +1,118 @@
-# camera-app
+# Devine l'âge 🎂
 
-L'ancienne application caméra a été retirée de ce dépôt (elle reste visible dans l'historique Git).
+Un jeu web en français : on voit la photo et le nom d'une personnalité célèbre, et on devine son âge.
+Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, téléphone et tablette.
 
-Ce dépôt accueillera bientôt le jeu « Devine l'âge ».
+- **80 personnalités vivantes** : 40 femmes et 40 hommes, de 21 à 89 ans, de toutes nationalités. Elles sont réparties en 5 catégories : Sport, Musique, Cinéma et télé, Internet et Divers.
+- **4 modes** : Classique (10 stars), Contre-la-montre (60 secondes), Survie (3 cœurs) et Défi du jour (les mêmes 5 stars pour tout le monde).
+- **Points** : 100 pour l'âge exact, puis 80, 60, 45, 30, 20 et 10 selon l'écart. Une série de bonnes réponses multiplie les points par 1,5 puis par 2. Le jeu compte aussi les étoiles, les records et 4 badges.
+- L'âge est **calculé automatiquement** à partir de la date de naissance et de la date du jour. Il reste donc juste chaque année.
+
+---
+
+## Ce qu'il y a dans le dossier
+
+| Fichier ou dossier | À quoi ça sert |
+|---|---|
+| `index.html` | La page du jeu (c'est elle qu'on ouvre) |
+| `style.css` | Les couleurs, les formes, les animations |
+| `js/game.js` | Toute la logique du jeu |
+| `data/personnalites.json` | La liste des personnalités : nom, catégorie, date de naissance, description, identifiant Wikidata, photo, auteur, licence, lien |
+| `data/personnalites.js` | Une copie automatique de la liste. Elle sert quand on ouvre `index.html` sans serveur. |
+| `images/` | Les photos (WebP, 400 × 400, moins de 40 Ko chacune), le logo et `ui/` pour les icônes |
+| `fonts/` | La police Fredoka (licence libre OFL) |
+| `sons/` | Les 5 bruitages (fabriqués avec sfxr) |
+| `outils/verifier-dates.js` | Revérifie les dates de naissance sur Wikidata |
+| `outils/photos.tsv` + `.github/workflows/ressources.yml` | Le téléchargement automatique des photos depuis Wikimedia Commons (fait par GitHub) |
+
+Le jeu ne se connecte à aucun autre site, sauf au SDK de Poki. Si ce dernier ne charge pas (bloqueur de pub ou jeu hébergé ailleurs que sur Poki), le jeu marche quand même.
+
+---
+
+## Les étapes, dans l'ordre
+
+### 1. Jouer tout de suite
+Ouvre l'adresse Render du jeu (voir l'étape 3). Tu peux aussi double-cliquer sur `index.html` après avoir récupéré le dossier sur ton ordinateur (étape 4).
+
+### 2. Le code est sur GitHub
+Tout est dans le dépôt **annelaureriaudsimon-web/Mon-age**. Chaque modification y est enregistrée, et on peut revenir en arrière à tout moment.
+
+### 3. Mettre le jeu en ligne avec Render (gratuit)
+1. Va sur dashboard.render.com, puis **New → Static Site**.
+2. Choisis le dépôt **Mon-age**.
+3. Laisse **Build Command** vide.
+4. Dans **Publish Directory**, écris `.` (un point).
+5. Clique sur **Create Static Site**. Au bout d'une minute, Render donne une adresse en `onrender.com`.
+
+Ensuite, chaque fois que le dépôt GitHub change, Render remet le jeu à jour tout seul.
+
+### 4. Récupérer le jeu sur ton ordinateur (GitHub Desktop)
+1. Installe **GitHub Desktop** (desktop.github.com) et connecte-toi avec ton compte GitHub.
+2. Va dans **File → Clone repository**, choisis **Mon-age** et un dossier sur ton ordinateur, puis clique sur **Clone**.
+3. Le dossier du jeu est maintenant sur ton ordinateur.
+
+### 5. Modifier le jeu (Visual Studio Code)
+1. Installe **Visual Studio Code** (code.visualstudio.com).
+2. Dans GitHub Desktop, clique sur **Open in Visual Studio Code**.
+3. Pour voir le jeu pendant que tu le modifies, installe l'extension **Live Server**. Fais ensuite un clic droit sur `index.html`, puis **Open with Live Server**.
+4. Quelques exemples de modifications faciles :
+   - **Changer une description** : dans `data/personnalites.json`, modifie le texte de `"description"`.
+   - **Changer le nombre de questions du mode Classique** : dans `js/game.js`, ligne `classique: { nom: "Classique", nb: 10, …`.
+   - **Changer les couleurs** : en haut de `style.css`, dans `:root`.
+5. Une fois tes modifications faites, retourne dans GitHub Desktop. Écris un petit résumé en bas à gauche, clique sur **Commit to main**, puis sur **Push origin**. Render mettra le jeu à jour.
+
+Si tu modifies `data/personnalites.json`, lance aussi `node outils/verifier-dates.js` (étape 6). Cela met à jour la copie `data/personnalites.js`.
+
+### 6. Revérifier les dates de naissance (de temps en temps)
+Il faut **Node.js** (gratuit, sur nodejs.org). Dans Visual Studio Code, ouvre **Terminal → New Terminal**, puis tape :
+
+```
+node outils/verifier-dates.js
+```
+
+Le script compare chaque date avec Wikidata et signale les personnes décédées. Pour appliquer les corrections (dates mises à jour, personnes décédées retirées du jeu), tape :
+
+```
+node outils/verifier-dates.js --corriger
+```
+
+### 7. Ajouter ou remplacer une personnalité
+1. Ajoute une ligne dans `data/personnalites.json`, en copiant le modèle d'une autre personnalité. La photo doit venir de **Wikimedia Commons**, sous licence CC BY, CC BY-SA, CC0 ou domaine public. Note l'auteur, la licence et le lien.
+2. Ajoute aussi une ligne dans `outils/photos.tsv`, au format `identifiant-1` + tabulation + nom exact du fichier sur Commons. GitHub téléchargera la photo tout seul sur la branche `ressources-brutes`.
+3. Recadre la photo en carré de 400 × 400 (Photopea, par exemple), puis convertis-la en WebP de moins de 40 Ko (Squoosh, par exemple). Enregistre-la sous `images/identifiant.webp`.
+4. S'il n'y a pas de photo, le jeu affiche un avatar coloré avec les initiales.
+
+### 8. Envoyer le jeu à Poki
+Tout est préparé dans **POKI.md** : le texte de présentation, la liste des fichiers à envoyer et les points à vérifier. Tu dois créer ton compte sur developers.poki.com et envoyer le jeu toi-même.
+
+---
+
+## Liste de vérification (à tester toi-même)
+
+**Sur ordinateur (Chrome ou Firefox)**
+- [ ] Le jeu s'affiche en moins de 3 secondes, et le logo apparaît pendant le chargement.
+- [ ] Les 4 modes se jouent jusqu'au bout, avec ou sans catégorie choisie.
+- [ ] Tout se joue au clavier : Tab pour se déplacer, flèches pour l'âge, Entrée pour valider, Échap pour la pause.
+- [ ] Le bouton son coupe le son et s'en souvient après un rechargement de la page.
+- [ ] Après une partie, le meilleur score et les badges sont toujours là quand on recharge la page.
+- [ ] L'écran Crédits liste bien toutes les photos.
+
+**Sur téléphone (en portrait puis en paysage)**
+- [ ] Le jeu remplit tout l'écran, sans bande blanche ni défilement.
+- [ ] Le curseur se règle bien au doigt, et les boutons + et − accélèrent quand on reste appuyé.
+- [ ] Les photos et les textes restent lisibles.
+- [ ] Le son marche après le premier toucher (c'est normal qu'il soit muet avant).
+
+**Dans Microsoft Edge**
+- [ ] Le jeu s'ouvre, les polices et les photos s'affichent.
+- [ ] Une partie complète fonctionne, avec les confettis et la secousse.
+- [ ] Avec le bloqueur de pub d'Edge activé, le jeu fonctionne toujours.
+
+---
+
+## Crédits
+- Dates de naissance : Wikidata (CC0).
+- Photos : Wikimedia Commons. Chaque auteur et chaque licence sont listés dans le jeu (écran **Crédits**) et dans `data/personnalites.json`.
+- Police Fredoka : SIL Open Font License (`fonts/OFL.txt`).
+- Icônes : Kenney (kenney.nl), CC0 (`images/ui/LICENCE-Kenney.txt`). Le cœur et la mascotte ont été dessinés pour le jeu.
+- Bruitages : fabriqués avec sfxr (bibliothèque jsfxr).
