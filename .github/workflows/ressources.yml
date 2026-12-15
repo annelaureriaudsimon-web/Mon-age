@@ -6,7 +6,7 @@ name: Télécharger les ressources
 on:
   push:
     branches: [main]
-    paths: [outils/photos.tsv, .github/workflows/ressources.yml]
+    paths: [outils/photos.tsv, outils/kenney-liens.txt, .github/workflows/ressources.yml]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +17,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Icônes Kenney (CC0)
+        run: |
+          mkdir -p brut/kenney brut/photos
+          # Liens signés (valables peu de temps) copiés depuis kenney.nl dans outils/kenney-liens.txt
+          if [ -f outils/kenney-liens.txt ]; then
+            while read -r pack url; do
+              [ -z "$pack" ] && continue
+              curl -sSfL -A "Mozilla/5.0" -o "brut/kenney/$pack.zip" "$url" || echo "ECHEC kenney $pack" >> brut/echecs.txt
+            done < outils/kenney-liens.txt
+          fi
+          ls -la brut/kenney
 
       - name: Photos depuis Wikimedia Commons
         run: |
@@ -29,16 +41,6 @@ jobs:
             sleep 1
           done < outils/photos.tsv
           ls -la brut/photos | head -200
-
-      - name: Icônes Kenney (CC0)
-        run: |
-          mkdir -p brut/kenney
-          for pack in game-icons ui-pack; do
-            hex=$(printf 'assets/%s' "$pack" | xxd -p | tr -d '\n')
-            url=$(curl -sSf "https://kenney.nl/download-link/$hex" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("url",""))' || true)
-            if [ -n "$url" ]; then curl -sSfL -o "brut/kenney/$pack.zip" "$url" || echo "ECHEC kenney $pack" >> brut/echecs.txt; else echo "ECHEC lien kenney $pack" >> brut/echecs.txt; fi
-          done
-          ls -la brut/kenney
 
       - name: Ranger sur la branche ressources-brutes
         run: |
