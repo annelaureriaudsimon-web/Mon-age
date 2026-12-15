@@ -1,0 +1,51 @@
+# Télécharge les photos (Wikimedia Commons) et les icônes (Kenney, CC0)
+# listées dans outils/photos.tsv, puis les range sur la branche « ressources-brutes ».
+# Se lance tout seul quand outils/photos.tsv change, ou à la main depuis l'onglet « Actions ».
+name: Télécharger les ressources
+
+on:
+  push:
+    branches: [main]
+    paths: [outils/photos.tsv, .github/workflows/ressources.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  telecharger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Photos depuis Wikimedia Commons
+        run: |
+          mkdir -p brut/photos
+          UA="DevineLAge/1.0 (https://github.com/${GITHUB_REPOSITORY}; jeu educatif)"
+          while IFS=$'\t' read -r id fichier; do
+            [ -z "$id" ] && continue
+            url="https://commons.wikimedia.org/wiki/Special:FilePath/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$fichier")?width=1000"
+            curl -sSfL -A "$UA" --retry 3 --retry-delay 3 -o "brut/photos/$id" "$url" || echo "ECHEC $id $fichier" | tee -a brut/echecs.txt
+            sleep 1
+          done < outils/photos.tsv
+          ls -la brut/photos | head -200
+
+      - name: Icônes Kenney (CC0)
+        run: |
+          mkdir -p brut/kenney
+          for pack in game-icons ui-pack; do
+            hex=$(printf 'assets/%s' "$pack" | xxd -p | tr -d '\n')
+            url=$(curl -sSf "https://kenney.nl/download-link/$hex" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("url",""))' || true)
+            if [ -n "$url" ]; then curl -sSfL -o "brut/kenney/$pack.zip" "$url" || echo "ECHEC kenney $pack" >> brut/echecs.txt; else echo "ECHEC lien kenney $pack" >> brut/echecs.txt; fi
+          done
+          ls -la brut/kenney
+
+      - name: Ranger sur la branche ressources-brutes
+        run: |
+          cd brut
+          git init -q -b ressources-brutes
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Ressources téléchargées ($(date -u +%F))"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ressources-brutes
