@@ -1,0 +1,55 @@
+# Télécharge des données ouvertes de la Banque mondiale (superficie des pays)
+# pour les pays de data/pays.json, puis les range sur la branche « donnees-brutes ».
+# Se lance tout seul quand ce fichier change, ou à la main depuis l'onglet « Actions ».
+name: Télécharger les données
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/donnees.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  telecharger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Superficie (AG.SRF.TOTL.K2, licence CC BY 4.0)
+        run: |
+          mkdir -p brut
+          python3 - <<'EOF'
+          import json, urllib.request, time
+          codes = [p["iso3"] for p in json.load(open("data/pays.json", encoding="utf-8"))]
+          resultat, echecs = {}, []
+          for i in range(0, len(codes), 25):
+              lot = ";".join(codes[i:i + 25])
+              url = f"https://api.worldbank.org/v2/country/{lot}/indicator/AG.SRF.TOTL.K2?format=json&mrnev=1&per_page=100"
+              for essai in range(4):
+                  try:
+                      with urllib.request.urlopen(url, timeout=60) as r:
+                          donnees = json.load(r)
+                      for x in donnees[1] or []:
+                          resultat[x["countryiso3code"]] = {"valeur": x["value"], "annee": x["date"]}
+                      break
+                  except Exception as err:
+                      time.sleep(5)
+              else:
+                  echecs.append(lot)
+          json.dump({"indicateur": "AG.SRF.TOTL.K2", "resultat": resultat, "echecs": echecs},
+                    open("brut/superficie.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(len(resultat), "pays,", len(echecs), "lots en échec")
+          EOF
+
+      - name: Ranger sur la branche donnees-brutes
+        run: |
+          cd brut
+          git init -q -b donnees-brutes
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Données téléchargées ($(date -u +%F))"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" donnees-brutes
