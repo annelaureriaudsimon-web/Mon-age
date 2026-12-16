@@ -1,12 +1,12 @@
 # Télécharge les photos (Wikimedia Commons) et les icônes (Kenney, CC0)
-# listées dans outils/photos.tsv, puis les range sur la branche « ressources-brutes ».
+# listées dans outils/photos.tsv et outils/photos-prix.tsv, puis les range sur la branche « ressources-brutes ».
 # Se lance tout seul quand outils/photos.tsv change, ou à la main depuis l'onglet « Actions ».
 name: Télécharger les ressources
 
 on:
   push:
     branches: [main]
-    paths: [outils/photos.tsv, outils/kenney-liens.txt, .github/workflows/ressources.yml]
+    paths: [outils/photos.tsv, outils/photos-prix.tsv, .github/workflows/ressources.yml]
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
             url="https://commons.wikimedia.org/wiki/Special:FilePath/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$fichier")?width=1000"
             curl -sSfL -A "$UA" --retry 3 --retry-delay 3 -o "brut/photos/$id" "$url" || echo "ECHEC $id $fichier" | tee -a brut/echecs.txt
             sleep 1
-          done < outils/photos.tsv
+          done < <(cat outils/photos.tsv outils/photos-prix.tsv)
           ls -la brut/photos | head -200
 
       - name: Ranger sur la branche ressources-brutes
