@@ -234,6 +234,80 @@
       </div>
     </section>
 
+    <!-- Plus ou moins : choix du thème -->
+    <section id="ecran-pm" class="ecran" aria-label="Plus ou moins">
+      <div class="barre-haut">
+        <button class="bouton bouton-blanc bouton-petit" type="button" data-action="accueil">← Accueil</button>
+        <h1>Plus ou moins</h1>
+        <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
+      </div>
+      <p class="slogan">La deuxième carte est-elle au-dessus ou en dessous&nbsp;? Une seule erreur et c'est fini&nbsp;!</p>
+      <div class="trois-choix">
+        <button class="grand-choix choix-pm pays" type="button" data-pm-theme="pays" data-focus>
+          <span class="pictos-choix" aria-hidden="true"><span><svg viewBox="0 0 40 40" width="1em" height="1em"><circle cx="20" cy="20" r="16" fill="#2ee6c9" stroke="#1d0b4a" stroke-width="3"/><ellipse cx="20" cy="20" rx="7" ry="16" fill="none" stroke="#1d0b4a" stroke-width="2.5"/><line x1="4" y1="20" x2="36" y2="20" stroke="#1d0b4a" stroke-width="2.5"/></svg></span></span>
+          <strong>Population des pays</strong><span>Quel pays compte le plus d'habitants&nbsp;?</span>
+        </button>
+        <button class="grand-choix choix-pm prix" type="button" data-pm-theme="prix">
+          <span class="pictos-choix" aria-hidden="true"><span>€</span></span>
+          <strong>Prix</strong><span>Plus cher ou moins cher&nbsp;? Les vrais prix moyens en France</span>
+        </button>
+        <button class="grand-choix choix-pm age" type="button" data-pm-theme="age">
+          <span class="pictos-choix" aria-hidden="true"><span>★</span></span>
+          <strong>Âge des stars</strong><span>Plus âgé ou plus jeune&nbsp;?</span>
+        </button>
+      </div>
+      <p class="petit source-prix pm-records"></p>
+    </section>
+
+    <!-- Plus ou moins : partie -->
+    <section id="ecran-pm-jeu" class="ecran ecran-partie" aria-label="Partie de Plus ou moins">
+      <div class="hud">
+        <div class="hud-gauche">
+          <span class="hud-mode"></span>
+          <span class="hud-record petit"></span>
+        </div>
+        <div class="hud-score"><span class="hud-score-valeur">0</span><small>d'affilée</small></div>
+        <div class="hud-droite">
+          <button class="icone-bouton bouton-pause-pm" type="button" aria-label="Pause"><img src="images/ui/pause.png" alt=""></button>
+          <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
+        </div>
+      </div>
+      <div class="duel">
+        <div class="carte-pm carte-a">
+          <div class="image-pm"><img alt=""></div>
+          <div class="texte-pm">
+            <h2 class="nom-pm"></h2>
+            <p class="detail-pm"></p>
+            <p class="valeur-pm"></p>
+            <p class="precis-pm petit"></p>
+          </div>
+        </div>
+        <div class="vs" aria-hidden="true">VS</div>
+        <div class="carte-pm carte-b">
+          <div class="image-pm"><img alt=""></div>
+          <div class="texte-pm">
+            <h2 class="nom-pm"></h2>
+            <p class="detail-pm"></p>
+            <p class="question-pm"></p>
+            <div class="boutons-pm">
+              <button class="bouton bouton-plus" type="button"><span class="fleche">▲</span> <span class="texte-plus">Plus</span></button>
+              <button class="bouton bouton-moins" type="button"><span class="fleche">▼</span> <span class="texte-moins">Moins</span></button>
+            </div>
+            <p class="valeur-pm" hidden></p>
+            <p class="precis-pm petit" hidden></p>
+          </div>
+        </div>
+      </div>
+      <p class="aide-clavier petit aide-pm">Clavier : flèche haut = plus, flèche bas = moins</p>
+      <div class="pause-fond" hidden>
+        <div class="boite" role="dialog" aria-modal="true" aria-labelledby="titre-pause-pm">
+          <h2 id="titre-pause-pm">Pause</h2>
+          <button class="bouton bouton-geant" type="button" data-pm-action="reprendre">Reprendre</button>
+          <button class="bouton bouton-blanc" type="button" data-pm-action="quitter">Quitter la partie</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Fin de partie -->
     <section id="ecran-fin" class="ecran" aria-label="Fin de partie">
       <div class="boite boite-fin">
@@ -281,6 +355,7 @@
         <ul class="liste-credits"></ul>
         <p><strong>Devine le prix</strong> : prix moyens de vente au détail en France métropolitaine publiés par l'<strong>Insee</strong> (novembre 2026). Photos issues de Wikimedia Commons :</p>
         <ul class="liste-credits liste-credits-prix"></ul>
+        <p><strong>Plus ou moins</strong> : population 2025 des pays d'après la <strong>Banque mondiale</strong> (Indicateurs du développement dans le monde, SP.POP.TOTL, licence CC BY 4.0). Drapeaux issus de Wikimedia Commons, pour la plupart dans le domaine public (le drapeau d'Oman est sous licence OGL-om 1.0).</p>
       </div>
     </section>
 
@@ -313,5 +388,6 @@
 
   <script src="js/game.js"></script>
   <script src="js/prix.js"></script>
+  <script src="js/plusmoins.js"></script>
 </body>
 </html>
