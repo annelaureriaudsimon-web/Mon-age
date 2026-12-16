@@ -3,8 +3,10 @@
    - Chaque partie ajoute son score à la cagnotte (points à dépenser)
      et au total gagné (qui fait monter le niveau, et ne baisse jamais).
    - La boutique vend des accessoires pour la mascotte, des fonds d'écran,
-     des thèmes d'interface, des effets de victoire, des catégories drôles
-     dans chaque jeu et des jokers (50/50, bouclier de série, points ×2).
+     des thèmes d'interface, des effets de victoire et des jokers
+     (50/50, bouclier de série, points ×2).
+   - Dans chaque jeu, une « catégorie drôle » mystère s'ouvre comme un cadeau :
+     on paie sans savoir ce qu'on va gagner, puis la catégorie apparaît.
    Idées reprises des jeux du même style : power-ups de Trivia Crack,
    tenues de la mascotte de Duolingo, niveaux d'expérience de GeoGuessr.
    ========================================================== */
@@ -77,17 +79,17 @@
       { id: "coeurs",    nom: "Cœurs",           texte: "Des cœurs partout", prix: 1000 },
       { id: "pieces",    nom: "Pièces d'or",     texte: "Une pluie de pièces", prix: 2500, niveau: 3 }
     ],
-    // Catégories drôles à débloquer dans chaque jeu
+    // Catégories drôles : gagnées en ouvrant la boîte mystère de chaque jeu
     cat: [
-      { id: "age-flou",      jeu: "age",     nom: "Photos floues",          texte: "La photo devient nette petit à petit", prix: 1500, variante: "flou",   image: "images/kylian-mbappe.webp" },
-      { id: "age-envers",    jeu: "age",     nom: "Têtes à l'envers",       texte: "Toutes les photos sont retournées", prix: 2000, variante: "envers", image: "images/lionel-messi.webp" },
-      { id: "prix-flou",     jeu: "prix",    nom: "Photos floues",          texte: "Devine le prix d'un objet flou", prix: 1500, variante: "flou",   image: "images/prix/tomates.webp" },
-      { id: "prix-zoom",     jeu: "prix",    nom: "Zoom mystère",           texte: "La photo dézoome petit à petit", prix: 2000, variante: "zoom",   image: "images/prix/avocat.webp" },
-      { id: "pm-superficie", jeu: "pm",      nom: "Superficie des pays",    texte: "Le plus grand ou le plus petit ?", prix: 2000, theme: "superficie", image: "images/drapeaux/ru.webp" },
-      { id: "pm-densite",    jeu: "pm",      nom: "Pays les plus entassés", texte: "Combien d'habitants au km² ?", prix: 3000, niveau: 3, theme: "densite", image: "images/drapeaux/mc.webp" },
-      { id: "dr-animaux",    jeu: "drapeau", nom: "Drapeaux d'animaux",     texte: "Aigles, lions, dragons, perroquets…", prix: 2000, zone: "Animaux", image: "images/drapeaux/bt.webp" },
-      { id: "dr-zoom",       jeu: "drapeau", nom: "Zoom mystère",           texte: "Le drapeau dézoome petit à petit", prix: 2000, variante: "zoom", image: "images/drapeaux/br.webp" },
-      { id: "dr-nb",         jeu: "drapeau", nom: "Noir et blanc",          texte: "Les drapeaux sans leurs couleurs", prix: 3000, niveau: 4, variante: "nb", image: "images/drapeaux/de.webp" }
+      { id: "age-flou",      jeu: "age",     nom: "Photos floues",          texte: "La photo devient nette petit à petit", variante: "flou",   image: "images/kylian-mbappe.webp" },
+      { id: "age-envers",    jeu: "age",     nom: "Têtes à l'envers",       texte: "Toutes les photos sont retournées", variante: "envers", image: "images/lionel-messi.webp" },
+      { id: "prix-flou",     jeu: "prix",    nom: "Photos floues",          texte: "Devine le prix d'un objet flou", variante: "flou",   image: "images/prix/tomates.webp" },
+      { id: "prix-zoom",     jeu: "prix",    nom: "Zoom mystère",           texte: "La photo dézoome petit à petit", variante: "zoom",   image: "images/prix/avocat.webp" },
+      { id: "pm-superficie", jeu: "pm",      nom: "Superficie des pays",    texte: "Le plus grand ou le plus petit ?", theme: "superficie", image: "images/drapeaux/ru.webp" },
+      { id: "pm-densite",    jeu: "pm",      nom: "Pays les plus entassés", texte: "Combien d'habitants au km² ?", theme: "densite", image: "images/drapeaux/mc.webp" },
+      { id: "dr-animaux",    jeu: "drapeau", nom: "Drapeaux d'animaux",     texte: "Aigles, lions, dragons, perroquets…", zone: "Animaux", image: "images/drapeaux/bt.webp" },
+      { id: "dr-zoom",       jeu: "drapeau", nom: "Zoom mystère",           texte: "Le drapeau dézoome petit à petit", variante: "zoom", image: "images/drapeaux/br.webp" },
+      { id: "dr-nb",         jeu: "drapeau", nom: "Noir et blanc",          texte: "Les drapeaux sans leurs couleurs", variante: "nb", image: "images/drapeaux/de.webp" }
     ],
     joker: [
       { id: "cinquante", nom: "50/50 (×3)", texte: "Devine le drapeau : enlève 2 mauvaises réponses. Touche J.", prix: 500, quantite: 3 },
@@ -172,10 +174,8 @@
     acc: [["acc", ""]],
     fond: [["fond", ""]],
     interface: [["theme", "Thème de l'interface"], ["effet", "Effet de victoire"]],
-    cat: [["cat", ""]],
     joker: [["joker", ""]]
   };
-  const NOMS_JEUX = { age: "Devine l'âge", prix: "Devine le prix", pm: "Plus ou moins", drapeau: "Devine le drapeau" };
 
   function etatArticle(type, a) {
     if (type === "joker") return { possede: false, porte: false };
@@ -200,11 +200,7 @@
     zone.innerHTML = "";
     for (const [type, titre] of ONGLETS[onglet]) {
       if (titre) zone.appendChild(titreRubrique(titre));
-      let jeuPrecedent = null;
-      for (const a of ARTICLES[type]) {
-        if (type === "cat" && a.jeu !== jeuPrecedent) { zone.appendChild(titreRubrique(NOMS_JEUX[a.jeu])); jeuPrecedent = a.jeu; }
-        zone.appendChild(carteArticle(type, a, nv));
-      }
+      for (const a of ARTICLES[type]) zone.appendChild(carteArticle(type, a, nv));
     }
     // les aperçus de mascotte reçoivent leur dessin
     const modele = $("#modele-mascotte");
@@ -303,58 +299,110 @@
     else if (a.jeu === "pm" && pm) pm.lancer(a.theme);
     else if (a.jeu === "drapeau" && dr) dr.lancer(a.zone || "Monde", a.variante);
   }
-  // Ajoute les cases « catégorie drôle » d'un jeu dans un conteneur (débloquées ou à débloquer)
+  // Prix de la boîte mystère : de plus en plus cher à chaque ouverture dans un même jeu
+  const PRIX_MYSTERE = [2000, 3000, 4000];
+  const SVG_CADEAU = '<svg viewBox="0 0 60 60"><rect x="8" y="26" width="44" height="29" rx="4" fill="#ff4fa3" stroke="#1d0b4a" stroke-width="4"/><rect x="4" y="17" width="52" height="12" rx="3" fill="#ff7ab8" stroke="#1d0b4a" stroke-width="4"/><rect x="26" y="17" width="8" height="38" fill="#ffd23f" stroke="#1d0b4a" stroke-width="3"/><path d="M30 17 C21 3 7 8 15 17 Z M30 17 C39 3 53 8 45 17 Z" fill="#ffd23f" stroke="#1d0b4a" stroke-width="3" stroke-linejoin="round"/><text x="30" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#1d0b4a">?</text></svg>';
+  function dejaGagnees(jeu) { return categoriesDe(jeu).filter(a => S.boutique.possede.includes(a.id)); }
+  function prixMystere(jeu) { return PRIX_MYSTERE[Math.min(dejaGagnees(jeu).length, PRIX_MYSTERE.length - 1)]; }
+
+  // Ajoute dans un jeu : les catégories drôles déjà gagnées, puis la case mystère (s'il en reste)
   function remplirDroles(conteneur, jeu) {
     if (!conteneur) return;
     $$(".case-drole", conteneur).forEach(b => b.remove());
-    const nv = niveau();
-    for (const a of categoriesDe(jeu)) {
-      const possede = S.boutique.possede.includes(a.id);
-      const verrou = a.niveau && nv.n < a.niveau;
+    for (const a of dejaGagnees(jeu)) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "case-categorie case-drole" + (possede ? "" : " verrouillee");
-      b.innerHTML = `<span class="mini-drole"><img src="${a.image}" alt="" data-apercu="${a.variante || a.theme || a.zone}"></span><strong></strong><span class="texte-drole"></span><span class="etiquette-drole"></span>`;
+      b.className = "case-categorie case-drole";
+      b.innerHTML = `<span class="mini-drole"><img src="${a.image}" alt="" data-apercu="${a.variante || a.theme || a.zone}"></span><strong></strong><span class="texte-drole"></span><span class="etiquette-drole">Catégorie drôle</span>`;
       $("strong", b).textContent = a.nom;
       $(".texte-drole", b).textContent = a.texte;
-      $(".etiquette-drole", b).textContent = possede ? "Catégorie drôle" : verrou ? `Niveau ${a.niveau} requis` : `À débloquer · ★ ${fmt(a.prix)}`;
-      b.setAttribute("aria-label", `${a.nom} : ${a.texte}. ${possede ? "Jouer" : `À débloquer pour ${fmt(a.prix)} points`}`);
-      b.addEventListener("click", () => {
-        D.Son.jouer("clic");
-        if (possede) { jouerCategorie(a); return; }
-        proposer(a, () => remplirDroles(conteneur, jeu));
-      });
+      b.setAttribute("aria-label", `Catégorie drôle : ${a.nom}. ${a.texte}. Jouer`);
+      b.addEventListener("click", () => { D.Son.jouer("clic"); jouerCategorie(a); });
       conteneur.appendChild(b);
     }
+    if (dejaGagnees(jeu).length >= categoriesDe(jeu).length) return; // tout est déjà gagné
+    const prix = prixMystere(jeu);
+    const m = document.createElement("button");
+    m.type = "button";
+    m.className = "case-categorie case-drole case-mystere";
+    m.innerHTML = `<span class="mini-cadeau" aria-hidden="true">${SVG_CADEAU}</span><strong>Catégorie drôle</strong><s class="nom-cache" aria-hidden="true">??????? ??????</s><span class="etiquette-drole">★ ${fmt(prix)} points</span>`;
+    m.setAttribute("aria-label", `Catégorie drôle mystère : on ne sait pas encore ce que c'est. Coûte ${fmt(prix)} points.`);
+    m.addEventListener("click", () => { D.Son.jouer("clic"); preparerOuverture(jeu, conteneur); });
+    conteneur.appendChild(m);
   }
 
-  /* ---------------- Fenêtre « Débloquer ? » ---------------- */
-  const fenetre = $(".fenetre-achat");
-  let achatEnCours = null;
-  function proposer(a, apres) {
-    const nv = niveau();
-    if (a.niveau && nv.n < a.niveau) { D.Son.jouer("mauvaise"); D.toast(`Atteins le niveau ${a.niveau} pour débloquer « ${a.nom} ».`); return; }
-    const manque = a.prix - S.points.solde;
-    $("#titre-achat").textContent = a.nom;
-    $(".texte-achat", fenetre).textContent = manque > 0
-      ? `${a.texte}. Il faut ${fmt(a.prix)} points : il t'en manque ${fmt(manque)}. Joue encore un peu pour remplir ta cagnotte !`
-      : `${a.texte}. Débloquer cette catégorie pour ${fmt(a.prix)} points ? Il te restera ${fmt(S.points.solde - a.prix)} points.`;
-    const ok = $(".bouton-confirmer-achat", fenetre);
-    ok.hidden = manque > 0;
-    $(".bouton-annuler-achat", fenetre).textContent = manque > 0 ? "D'accord" : "Plus tard";
-    achatEnCours = { a, apres };
-    fenetre.hidden = false;
-    setTimeout(() => (manque > 0 ? $(".bouton-annuler-achat", fenetre) : ok).focus(), 30);
+  /* ---------------- Ouverture de la boîte mystère ---------------- */
+  const scene = $(".ouverture");
+  let ouverture = null;
+  function preparerOuverture(jeu, conteneur) {
+    const prix = prixMystere(jeu);
+    const manque = prix - S.points.solde;
+    ouverture = { jeu, conteneur, prix, gagne: null };
+    scene.dataset.etape = "attente";
+    $(".revelation-cadeau", scene).hidden = true;
+    $(".titre-cadeau", scene).textContent = "Catégorie drôle mystère";
+    $(".message-cadeau", scene).textContent = manque > 0
+      ? `Il faut ${fmt(prix)} points pour l'ouvrir : il t'en manque ${fmt(manque)}. Joue encore un peu !`
+      : `Qu'est-ce qui se cache dedans ? Tu as ${fmt(S.points.solde)} points.`;
+    const ouvrir = $(".bouton-ouvrir", scene);
+    ouvrir.hidden = manque > 0;
+    ouvrir.textContent = `Ouvrir · ★ ${fmt(prix)}`;
+    $(".bouton-jouer-cadeau", scene).hidden = true;
+    $(".bouton-fermer-cadeau", scene).textContent = manque > 0 ? "D'accord" : "Plus tard";
+    scene.hidden = false;
+    setTimeout(() => (manque > 0 ? $(".bouton-fermer-cadeau", scene) : ouvrir).focus(), 30);
   }
-  function fermerFenetre() { fenetre.hidden = true; achatEnCours = null; }
-  $(".bouton-confirmer-achat", fenetre).addEventListener("click", () => {
-    if (!achatEnCours) return;
-    const { a, apres } = achatEnCours;
-    fermerFenetre();
-    if (acheter("cat", a, false, a.prix - S.points.solde) && apres) apres();
-  });
-  $(".bouton-annuler-achat", fenetre).addEventListener("click", () => { D.Son.jouer("clic"); fermerFenetre(); });
-  document.addEventListener("keydown", ev => { if (!fenetre.hidden && ev.key === "Escape") { ev.stopImmediatePropagation(); fermerFenetre(); } }, true);
+  function ouvrirCadeau() {
+    if (!ouverture || ouverture.gagne || scene.dataset.etape !== "attente") return;
+    const restantes = categoriesDe(ouverture.jeu).filter(a => !S.boutique.possede.includes(a.id));
+    if (!restantes.length || S.points.solde < ouverture.prix) return;
+    // on paie et on tire au sort une catégorie pas encore gagnée
+    const a = restantes[Math.floor(Math.random() * restantes.length)];
+    S.points.solde -= ouverture.prix;
+    S.boutique.possede.push(a.id);
+    D.enregistrer();
+    majProfil();
+    ouverture.gagne = a;
+    $(".bouton-ouvrir", scene).hidden = true;
+    $(".bouton-fermer-cadeau", scene).hidden = true;
+    $(".message-cadeau", scene).textContent = "…";
+    const lent = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scene.dataset.etape = "secoue";
+    D.Son.jouer("clic");
+    setTimeout(() => {
+      scene.dataset.etape = "ouvert";
+      D.Son.jouer("exact");
+      D.confettis();
+      const img = $(".revelation-cadeau img", scene);
+      img.src = a.image;
+      img.dataset.apercu = a.variante || a.theme || a.zone;
+      $(".nom-cadeau", scene).textContent = a.nom;
+      $(".texte-cadeau", scene).textContent = a.texte;
+      $(".titre-cadeau", scene).textContent = "Nouvelle catégorie drôle !";
+      $(".revelation-cadeau", scene).hidden = false;
+      $(".message-cadeau", scene).textContent = "Elle est maintenant dans le jeu.";
+      D.annoncer(`Nouvelle catégorie drôle : ${a.nom}. ${a.texte}.`);
+      const jouer = $(".bouton-jouer-cadeau", scene);
+      jouer.hidden = false;
+      const fermer = $(".bouton-fermer-cadeau", scene);
+      fermer.hidden = false;
+      fermer.textContent = "Plus tard";
+      jouer.focus();
+    }, lent ? 1300 : 200);
+  }
+  function fermerOuverture(lancer) {
+    if (!ouverture || scene.dataset.etape === "secoue") return;
+    const { jeu, conteneur, gagne } = ouverture;
+    scene.hidden = true;
+    ouverture = null;
+    remplirDroles(conteneur, jeu);
+    if (lancer && gagne) jouerCategorie(gagne);
+  }
+  $(".bouton-ouvrir", scene).addEventListener("click", ouvrirCadeau);
+  $(".cadeau", scene).addEventListener("click", ouvrirCadeau);
+  $(".bouton-jouer-cadeau", scene).addEventListener("click", () => { D.Son.jouer("clic"); fermerOuverture(true); });
+  $(".bouton-fermer-cadeau", scene).addEventListener("click", () => { D.Son.jouer("clic"); fermerOuverture(false); });
+  document.addEventListener("keydown", ev => { if (!scene.hidden && ev.key === "Escape") { ev.stopImmediatePropagation(); fermerOuverture(false); } }, true);
 
   /* ---------------- Effets visuels des catégories drôles ---------------- */
   // flou, envers, zoom, nb : posés sur l'image d'une question, enlevés quand on révèle la réponse
@@ -372,6 +420,6 @@
   $$("[data-onglet]").forEach(b => b.addEventListener("click", () => { D.Son.jouer("clic"); onglet = b.dataset.onglet; remplir(); }));
 
   appliquer();
-  window.DevineBoutique = { ouvrir, crediter, bouclier, utiliserJoker, majProfil, niveau, appliquer, remplirDroles, proposer,
-    jouerCategorie, nomCategorie, poserVariante, revelerVariante, ARTICLES, NIVEAUX };
+  window.DevineBoutique = { ouvrir, crediter, bouclier, utiliserJoker, majProfil, niveau, appliquer, remplirDroles, prixMystere,
+    ouvrirCadeau, jouerCategorie, nomCategorie, poserVariante, revelerVariante, ARTICLES, NIVEAUX };
 })();

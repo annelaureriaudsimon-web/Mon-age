@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Devine l'âge</title>
-  <meta name="claude:search" content="Site de jeux de devinettes en français : l'accueil affiche des cases colorées, une par jeu. Quatre jeux sont jouables : Devine l'âge (photo d'une personne célèbre ou inconnue, on devine son âge avec un grand curseur), Devine le prix (vrais prix moyens Insee, pavé numérique) et Plus ou moins (deux cartes : pays les plus peuplés avec drapeaux, prix ou âge des stars ; 10 questions par partie, bonus de série) et Devine le drapeau (un grand drapeau, 4 noms de pays au choix, par continent selon l'ONU). Les points gagnés vont dans une cagnotte affichée à l'accueil avec un niveau ; une boutique vend des accessoires pour la mascotte, des fonds d'écran, des thèmes d'interface, des effets de victoire, des catégories drôles à débloquer dans chaque jeu (photos floues, têtes à l'envers, zoom mystère, drapeaux d'animaux, noir et blanc, superficie et densité des pays) et des jokers (50/50, bouclier de série, points ×2). Style cartoon violet, rose, jaune et turquoise avec une mascotte, façon jeux Poki.">
+  <meta name="claude:search" content="Site de jeux de devinettes en français : l'accueil affiche des cases colorées, une par jeu. Quatre jeux sont jouables : Devine l'âge (photo d'une personne célèbre ou inconnue, on devine son âge avec un grand curseur), Devine le prix (vrais prix moyens Insee, pavé numérique) et Plus ou moins (deux cartes : pays les plus peuplés avec drapeaux, prix ou âge des stars ; 10 questions par partie, bonus de série) et Devine le drapeau (un grand drapeau, 4 noms de pays au choix, par continent selon l'ONU). Les points gagnés vont dans une cagnotte affichée à l'accueil avec un niveau ; une boutique vend des accessoires pour la mascotte, des fonds d'écran, des thèmes d'interface, des effets de victoire, et, dans chaque jeu, une catégorie drôle mystère qui s'ouvre comme un cadeau (photos floues, têtes à l'envers, zoom mystère, drapeaux d'animaux, noir et blanc, superficie et densité des pays) et des jokers (50/50, bouclier de série, points ×2). Style cartoon violet, rose, jaune et turquoise avec une mascotte, façon jeux Poki.">
   <meta name="description" content="Devine l'âge des célébrités ! Un jeu rapide et coloré : sport, musique, cinéma, internet…">
   <meta name="theme-color" content="#6c3bf5">
   <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -74,6 +74,7 @@
           <span>Des vraies personnes que personne ne connaît : devine rien qu'au visage</span>
         </button>
       </div>
+      <div class="rangee-droles" data-jeu="age" aria-label="Catégories drôles"></div>
       <div class="ligne-boutons">
         <button class="bouton bouton-rose" type="button" data-action="defi">Défi du jour <span class="defi-etat"></span></button>
       </div>
@@ -389,7 +390,6 @@
         <button class="puce" type="button" role="radio" data-onglet="acc" aria-checked="true">Mascotte</button>
         <button class="puce" type="button" role="radio" data-onglet="fond" aria-checked="false">Fonds d'écran</button>
         <button class="puce" type="button" role="radio" data-onglet="interface" aria-checked="false">Interface</button>
-        <button class="puce" type="button" role="radio" data-onglet="cat" aria-checked="false">Catégories drôles</button>
         <button class="puce" type="button" role="radio" data-onglet="joker" aria-checked="false">Jokers</button>
       </div>
       <div class="articles"></div>
@@ -450,12 +450,28 @@
 
   </main>
 
-  <div class="fenetre-achat" hidden>
-    <div class="boite" role="dialog" aria-modal="true" aria-labelledby="titre-achat">
-      <h2 id="titre-achat"></h2>
-      <p class="texte-achat"></p>
-      <button class="bouton bouton-geant bouton-confirmer-achat" type="button">Débloquer</button>
-      <button class="bouton bouton-blanc bouton-annuler-achat" type="button">Plus tard</button>
+  <!-- Ouverture de la boîte mystère (catégories drôles) -->
+  <div class="ouverture" data-etape="attente" hidden>
+    <div class="boite boite-cadeau" role="dialog" aria-modal="true" aria-labelledby="titre-cadeau">
+      <h2 id="titre-cadeau" class="titre-cadeau">Catégorie drôle mystère</h2>
+      <div class="scene-cadeau">
+        <span class="rayons" aria-hidden="true"></span>
+        <button class="cadeau" type="button" aria-label="Ouvrir le cadeau">
+          <span class="couvercle"><span class="noeud"></span></span>
+          <span class="corps-cadeau"></span>
+        </button>
+        <div class="revelation-cadeau" hidden>
+          <span class="apercu-cat"><img src="" alt=""></span>
+          <strong class="nom-cadeau"></strong>
+          <span class="texte-cadeau petit"></span>
+        </div>
+      </div>
+      <p class="message-cadeau" aria-live="polite"></p>
+      <div class="ligne-boutons">
+        <button class="bouton bouton-geant bouton-ouvrir" type="button">Ouvrir</button>
+        <button class="bouton bouton-geant bouton-jouer-cadeau" type="button" hidden>Jouer ▶</button>
+        <button class="bouton bouton-blanc bouton-fermer-cadeau" type="button">Plus tard</button>
+      </div>
     </div>
   </div>
   <div class="toast" role="status" aria-live="polite" hidden></div>

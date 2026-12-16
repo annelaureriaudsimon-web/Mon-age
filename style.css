@@ -675,7 +675,7 @@ body[data-fond="nuit"] #fond span { opacity: .18; }
 [data-apercu="envers"] { transform: rotate(180deg); }
 [data-apercu="zoom"] { transform: scale(2.4); }
 [data-apercu="nb"] { filter: grayscale(1); }
-.rangee-droles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8em; margin: .8em 0 .4em; }
+.rangee-droles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: .8em; margin: .8em 0 .4em; }
 .rangee-droles:empty { display: none; }
 .rangee-droles .case-drole { min-height: 0; flex-direction: row; align-items: center; flex-wrap: wrap; gap: .1em .7em; padding: .5em .8em; }
 .rangee-droles .mini-drole { margin: 0; flex: 0 0 auto; }
@@ -683,11 +683,6 @@ body[data-fond="nuit"] #fond span { opacity: .18; }
 .rangee-droles .texte-drole { flex: 1 1 100%; order: 3; }
 .rangee-droles .etiquette-drole { order: 4; margin: 0; }
 @media (orientation: portrait) { .rangee-droles { grid-template-columns: 1fr; gap: .5em; } }
-
-/* ----- Fenêtre « Débloquer ? » ----- */
-.fenetre-achat { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1em; background: rgba(29, 11, 74, .6); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
-.fenetre-achat .boite { max-width: min(92vw, 30em); }
-.texte-achat { line-height: 1.35; }
 
 /* ----- Boutique : rubriques et aperçus ----- */
 .titre-rubrique { grid-column: 1 / -1; margin: .4em 0 0; font-size: 1.15em; text-shadow: 0 2px 0 var(--encre); }
@@ -715,3 +710,45 @@ body[data-theme="neon"] :is(h1, .titre-hub, .titre-niveau) { text-shadow: 0 0 10
 body[data-theme="neon"] :is(.bouton, .case-jeu, .case-categorie, .grand-choix, .article, .carte-pm, .reponse) { box-shadow: 0 0 0 2px var(--encre), 0 0 16px rgba(255, 43, 214, .55); }
 .toast { pointer-events: none; } /* un message ne doit jamais bloquer un clic */
 .mini-drole { flex-shrink: 0; } /* la vignette ne doit pas être écrasée dans les cases */
+
+/* ----- Catégorie drôle mystère (case barrée) ----- */
+.case-mystere { --couleur: #ffd23f; background-image: radial-gradient(circle at 88% 22%, rgba(255, 255, 255, .6) 0 9%, transparent 10%), repeating-linear-gradient(135deg, rgba(255, 79, 163, .22) 0 12px, transparent 12px 24px); animation: mystere 2.4s ease-in-out infinite; }
+@keyframes mystere { 50% { transform: rotate(-1.2deg) scale(1.02); } }
+.case-mystere:hover { animation-play-state: paused; }
+.mini-cadeau { display: block; flex-shrink: 0; width: 2.8em; height: 2.8em; margin-bottom: auto; }
+.mini-cadeau svg { width: 100%; height: 100%; font-family: inherit; }
+.nom-cache { font-weight: 700; letter-spacing: .12em; opacity: .6; text-decoration-thickness: 3px; text-decoration-color: var(--encre); }
+.rangee-droles .mini-cadeau { margin: 0; }
+.rangee-droles .nom-cache { flex: 1 1 100%; order: 3; }
+#ecran-age .rangee-droles { margin-top: .9em; }
+
+/* ----- Ouverture du cadeau ----- */
+.ouverture { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1em; background: rgba(29, 11, 74, .72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.boite-cadeau { width: min(92vw, 28em); overflow: hidden; }
+.titre-cadeau { font-size: 1.6em; color: var(--jaune); text-shadow: 0 3px 0 var(--encre); }
+.scene-cadeau { position: relative; width: 100%; height: 12.5em; display: grid; place-items: center; }
+.cadeau { position: relative; width: 8.5em; height: 8.5em; padding: 0; border: 0; background: none; animation: cadeau-attente 1.6s ease-in-out infinite; }
+.corps-cadeau { position: absolute; left: .7em; right: .7em; bottom: 0; height: 5.4em; background: linear-gradient(90deg, transparent 42%, var(--jaune) 42% 58%, transparent 58%), var(--rose); border: 4px solid var(--encre); border-radius: .5em; box-shadow: var(--ombre); transition: transform .5s .15s, opacity .5s .15s; }
+.couvercle { position: absolute; left: 0; right: 0; top: 1.5em; height: 1.9em; z-index: 2; background: linear-gradient(90deg, transparent 42%, var(--jaune) 42% 58%, transparent 58%), #ff7ab8; border: 4px solid var(--encre); border-radius: .5em; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), opacity .6s; }
+.noeud { position: absolute; left: 50%; top: -1.55em; width: 3.6em; height: 1.6em; transform: translateX(-50%); }
+.noeud::before, .noeud::after { content: ""; position: absolute; top: 0; width: 1.7em; height: 1.4em; background: var(--jaune); border: 4px solid var(--encre); border-radius: 50% 50% 15% 50%; }
+.noeud::before { left: 0; transform: rotate(-18deg); }
+.noeud::after { right: 0; transform: rotate(18deg) scaleX(-1); }
+.rayons { position: absolute; left: 50%; top: 50%; width: 22em; height: 22em; margin: -11em 0 0 -11em; border-radius: 50%; opacity: 0; scale: .3;
+  background: repeating-conic-gradient(rgba(255, 210, 63, .6) 0 10deg, transparent 10deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 68%); mask-image: radial-gradient(circle, #000 30%, transparent 68%);
+  transition: opacity .5s, scale .6s; animation: tourne-rayons 10s linear infinite; }
+@keyframes tourne-rayons { to { rotate: 360deg; } }
+@keyframes cadeau-attente { 50% { transform: translateY(-7px) rotate(-2deg); } }
+@keyframes cadeau-secoue { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg) translateX(-4px); } 75% { transform: rotate(9deg) translateX(4px); } }
+.ouverture[data-etape="secoue"] .cadeau { animation: cadeau-secoue .22s linear infinite; }
+.ouverture[data-etape="ouvert"] .cadeau { animation: none; pointer-events: none; }
+.ouverture[data-etape="ouvert"] .couvercle { transform: translateY(-6em) rotate(-28deg); opacity: 0; }
+.ouverture[data-etape="ouvert"] .corps-cadeau { transform: scale(.3); opacity: 0; }
+.ouverture[data-etape="ouvert"] .rayons { opacity: 1; scale: 1; }
+.revelation-cadeau { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35em; animation: revele-cadeau .6s .1s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes revele-cadeau { from { transform: scale(.2) rotate(-12deg); opacity: 0; } }
+.revelation-cadeau .apercu-cat { width: 8em; height: 5.6em; box-shadow: var(--ombre); }
+.nom-cadeau { font-size: 1.6em; line-height: 1.1; color: var(--jaune); text-shadow: 0 3px 0 var(--encre), 0 0 14px rgba(255, 210, 63, .5); }
+.message-cadeau { min-height: 1.3em; }
+@media (prefers-reduced-motion: reduce) { .cadeau, .rayons, .case-mystere { animation: none !important; } }

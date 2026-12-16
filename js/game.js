@@ -734,6 +734,7 @@
     $(".defi-etat").textContent = fait !== undefined ? `(${fait} pts)` : "";
     $$("[data-choix-mode]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.choixMode === etat.modeChoisi)));
     $(".aide-mode").textContent = AIDE_MODES[etat.modeChoisi];
+    if (window.DevineBoutique) window.DevineBoutique.remplirDroles($('.rangee-droles[data-jeu="age"]'), "age");
     afficher("age");
   }
   function remplirCases() {
@@ -862,9 +863,7 @@
       switch (b.dataset.action) {
         case "accueil": afficherAccueil(); break;
         case "age": afficherAge(); break;
-        case "celebres":
-          if (window.DevineBoutique) window.DevineBoutique.remplirDroles($("#ecran-categories .cases-categories"), "age");
-          afficher("categories"); break;
+        case "celebres": afficher("categories"); break;
         case "inconnus": lancerPartie(etat.modeChoisi, "Inconnus"); break;
         case "defi": lancerPartie("defi", "Tous"); break;
         case "badges": remplirBadges(); afficher("badges"); break;
