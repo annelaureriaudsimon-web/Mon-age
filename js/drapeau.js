@@ -34,6 +34,14 @@
     ["hn", "ni", "sv", "gt", "ar"], ["ht", "li"], ["ne", "in"], ["tr", "tn"], ["us", "lr", "my"],
     ["cl", "cu"], ["mx", "it"], ["be", "de"], ["bo", "gh"], ["ga", "sl"], ["fm", "so"]
   ];
+  // Catégorie drôle « Drapeaux d'animaux » : ce que montre chaque drapeau
+  const ANIMAUX = {
+    al: "un aigle à deux têtes", bt: "un dragon, le Druk", mx: "un aigle qui mange un serpent", lk: "un lion qui tient une épée",
+    ug: "une grue royale", zm: "un aigle pêcheur", dm: "un perroquet, l'amazone impériale", ki: "une frégate, un oiseau de mer",
+    pg: "un oiseau de paradis", md: "un aigle sur le blason", me: "un aigle à deux têtes et un lion", rs: "un aigle à deux têtes",
+    eg: "l'aigle de Saladin", ec: "un condor des Andes", kz: "un aigle des steppes", fj: "un lion et une colombe sur le blason",
+    zw: "l'oiseau du Zimbabwe", gt: "un quetzal, oiseau national"
+  };
   const sosiesDe = id => SOSIES.filter(g => g.includes(id)).flat().filter(x => x !== id);
 
   const ENTIER = new Intl.NumberFormat("fr-FR");
@@ -90,13 +98,19 @@
       b.addEventListener("click", () => { D.Son.jouer("clic"); lancer(z.id); });
       zone.appendChild(b);
     }
+    if (window.DevineBoutique) window.DevineBoutique.remplirDroles(zone, "drapeau");
     $(".drapeau-records").textContent = "Drapeaux : Wikimedia Commons. Continents : classement de l'ONU (la Turquie, Chypre et le Caucase y sont rangés en Asie).";
     D.afficher("drapeau");
   }
 
   /* ---------------- Préparation d'une partie ---------------- */
+  function paysDe(zone) {
+    if (zone === "Monde") return PAYS;
+    if (zone === "Animaux") return PAYS.filter(p => ANIMAUX[p.id]);
+    return PAYS.filter(p => p.continent === zone);
+  }
   function fileDeQuestions(zone) {
-    const pool = D.melanger((zone === "Monde" ? PAYS : PAYS.filter(p => p.continent === zone)).slice());
+    const pool = D.melanger(paysDe(zone).slice());
     const faciles = pool.filter(p => FACILES.has(p.id));
     const moyens = pool.filter(p => !FACILES.has(p.id) && RANG.get(p.id) < 100);
     const durs = pool.filter(p => !FACILES.has(p.id) && RANG.get(p.id) >= 100);
@@ -111,13 +125,13 @@
   }
 
   function choixPour(p, i) {
-    const memeZone = PAYS.filter(x => x !== p && x.continent === p.continent);
+    const memeZone = e.zone === "Animaux" ? paysDe("Animaux").filter(x => x !== p) : PAYS.filter(x => x !== p && x.continent === p.continent);
     let candidats = e.zone === "Monde" && i < 3 ? PAYS.filter(x => x !== p) : memeZone;
     const pris = [];
     if (i >= 4) {
       // fin de partie : on glisse des drapeaux qui se ressemblent
       const sosies = D.melanger(sosiesDe(p.id).map(id => PAYS.find(x => x.id === id))
-        .filter(x => x && (e.zone === "Monde" || x.continent === e.zone)));
+        .filter(x => x && paysDe(e.zone).includes(x)));
       pris.push(...sosies.slice(0, i >= 7 ? 2 : 1));
     }
     for (const x of D.melanger(candidats.slice())) {
@@ -127,14 +141,15 @@
     return D.melanger([p, ...pris.slice(0, 3)]);
   }
 
-  async function lancer(zone) {
+  async function lancer(zone, variante = null) {
     try { await charger(); } catch (err) { D.toast("Impossible de charger les pays."); return; }
     if (D.partiesJouees() > 0) await D.Poki.pub(); // une pub entre deux parties, tous jeux confondus
     e.parties++;
     clearTimeout(e.attente);
     Object.assign(e, { zone, file: fileDeQuestions(zone), index: 0, bonnes: 0, score: 0, serie: 0, meilleureSerie: 0,
-                       phase: "choix", pause: false, nouveauxBadges: [] });
-    ici(".hud-mode").textContent = "Devine le drapeau · " + zone;
+                       phase: "choix", pause: false, nouveauxBadges: [], variante });
+    const nomDrole = window.DevineBoutique ? window.DevineBoutique.nomCategorie("drapeau", variante || zone) : "";
+    ici(".hud-mode").textContent = "Devine le drapeau · " + (nomDrole || zone);
     ici(".pause-fond").hidden = true;
     majScore(false);
     majCombo();
@@ -150,6 +165,7 @@
     e.phase = "choix";
     const img = ici(".image-drapeau");
     img.classList.remove("entre"); void img.offsetWidth; img.classList.add("entre");
+    if (window.DevineBoutique) window.DevineBoutique.poserVariante(img, e.variante);
     img.src = p.drapeau;
     // on prépare le drapeau suivant pour qu'il s'affiche sans attendre
     const suivant = e.file[e.index + 1];
@@ -183,6 +199,7 @@
       else b.classList.add("eteinte");
     });
     const info = ici(".info-drapeau");
+    if (window.DevineBoutique) window.DevineBoutique.revelerVariante(ici(".image-drapeau"));
     if (juste) {
       e.bonnes++;
       e.serie++;
@@ -195,13 +212,13 @@
       const flottant = ici(".bonus-vitesse");
       flottant.textContent = `+${gain}`;
       flottant.classList.remove("montre"); void flottant.offsetWidth; flottant.classList.add("montre");
-      info.textContent = `${p.nom} · ${p.continent} · ${habitants(p.population)}`;
+      info.textContent = ANIMAUX[p.id] && e.zone === "Animaux" ? `${p.nom} · on y voit ${ANIMAUX[p.id]}` : `${p.nom} · ${p.continent} · ${habitants(p.population)}`;
       D.Son.jouer(e.serie % 5 === 0 ? "exact" : "bonne");
       if (e.serie % 5 === 0) D.confettis();
       D.annoncer(`Bravo, c'est ${p.nom} ! Plus ${gain} points.`);
     } else {
       if (!(window.DevineBoutique && window.DevineBoutique.bouclier(e.serie))) e.serie = 0; // bouclier de la boutique
-      info.textContent = `C'était : ${p.nom} · ${p.continent}`;
+      info.textContent = ANIMAUX[p.id] && e.zone === "Animaux" ? `C'était : ${p.nom} · ${ANIMAUX[p.id]}` : `C'était : ${p.nom} · ${p.continent}`;
       D.Son.jouer("mauvaise");
       D.secouer();
       D.annoncer(`Raté ! C'était ${p.nom}.`);
@@ -288,14 +305,14 @@
       titre: e.bonnes === TOTAL ? "Sans faute !" : e.bonnes >= 7 ? "Bravo !" : e.bonnes >= 4 ? "Pas mal !" : "Partie terminée",
       score: e.score,
       seuils: [700, 1500],
-      cleRecord: "drapeau:" + e.zone,
+      cleRecord: "drapeau:" + e.zone + (e.variante ? ":" + e.variante : ""),
       stats: [
         ["Bonnes réponses", `${e.bonnes}/${TOTAL}`],
         ["Meilleure série", e.meilleureSerie],
-        ["Zone", e.zone]
+        ["Zone", (window.DevineBoutique && window.DevineBoutique.nomCategorie("drapeau", e.variante || e.zone)) || e.zone]
       ],
       badges: e.nouveauxBadges,
-      rejouer: () => lancer(e.zone),
+      rejouer: () => lancer(e.zone, e.variante),
       changer: ouvrir,
       texteChanger: "Changer de zone"
     });

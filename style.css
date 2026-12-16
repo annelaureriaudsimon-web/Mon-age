@@ -648,3 +648,70 @@ body[data-fond="nuit"] #fond span { opacity: .18; }
   .boite-fin .nouveaux-badges { font-size: .85em; }
   .boite-fin .record-fin { font-size: .9em; }
 }
+
+/* ----- Catégories drôles : effets sur l'image de la question ----- */
+.photo[data-variante="flou"] { animation: v-flou 9s ease-in forwards; }
+@keyframes v-flou { from { filter: blur(22px); } to { filter: blur(0); } }
+.photo[data-variante="envers"] { transform: rotate(180deg); }
+.photo[data-variante="zoom"], .image-drapeau[data-variante="zoom"] { animation: v-zoom 9s ease-in-out forwards; transform-origin: var(--zx, 50%) var(--zy, 50%); }
+@keyframes v-zoom { from { transform: scale(3.6); } to { transform: scale(1); } }
+.image-drapeau[data-variante="nb"] { filter: grayscale(1) contrast(1.15) drop-shadow(4px 0 0 var(--encre)) drop-shadow(-4px 0 0 var(--encre)) drop-shadow(0 4px 0 var(--encre)) drop-shadow(0 -4px 0 var(--encre)) drop-shadow(0 8px 0 rgba(29, 11, 74, .55)); }
+.photo[data-variante][data-revele] { animation: none; filter: none; transform: none; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
+.image-drapeau[data-variante][data-revele] { animation: none; transform: none; transition: transform .5s; }
+.image-drapeau[data-variante="nb"][data-revele] { filter: drop-shadow(4px 0 0 var(--encre)) drop-shadow(-4px 0 0 var(--encre)) drop-shadow(0 4px 0 var(--encre)) drop-shadow(0 -4px 0 var(--encre)) drop-shadow(0 8px 0 rgba(29, 11, 74, .55)); }
+.cadre-drapeau { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .photo[data-variante="flou"] { animation-duration: 6s; } }
+
+/* ----- Cases « catégorie drôle » dans les jeux ----- */
+.case-drole { position: relative; --couleur: #fff3a3; background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .35) 0 12px, transparent 12px 24px); }
+.case-drole.verrouillee { --couleur: #d9d4ee; }
+.case-drole.verrouillee .mini-drole img { filter: grayscale(.7) blur(1px); }
+.mini-drole { display: block; width: 3.2em; height: 2.4em; margin-bottom: auto; border: 3px solid var(--encre); border-radius: .5em; overflow: hidden; background: var(--blanc); }
+.mini-drole img, .apercu-cat img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.etiquette-drole { align-self: flex-start; margin-top: .2em; padding: .05em .6em; border-radius: 999px; background: var(--encre); color: var(--jaune); font-size: .72em; font-weight: 700; }
+.texte-drole { font-weight: 400; font-size: .8em; }
+/* aperçus figés des effets */
+[data-apercu="flou"] { filter: blur(3px); }
+[data-apercu="envers"] { transform: rotate(180deg); }
+[data-apercu="zoom"] { transform: scale(2.4); }
+[data-apercu="nb"] { filter: grayscale(1); }
+.rangee-droles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8em; margin: .8em 0 .4em; }
+.rangee-droles:empty { display: none; }
+.rangee-droles .case-drole { min-height: 0; flex-direction: row; align-items: center; flex-wrap: wrap; gap: .1em .7em; padding: .5em .8em; }
+.rangee-droles .mini-drole { margin: 0; flex: 0 0 auto; }
+.rangee-droles .case-drole strong { flex: 1 1 8em; }
+.rangee-droles .texte-drole { flex: 1 1 100%; order: 3; }
+.rangee-droles .etiquette-drole { order: 4; margin: 0; }
+@media (orientation: portrait) { .rangee-droles { grid-template-columns: 1fr; gap: .5em; } }
+
+/* ----- Fenêtre « Débloquer ? » ----- */
+.fenetre-achat { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1em; background: rgba(29, 11, 74, .6); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.fenetre-achat .boite { max-width: min(92vw, 30em); }
+.texte-achat { line-height: 1.35; }
+
+/* ----- Boutique : rubriques et aperçus ----- */
+.titre-rubrique { grid-column: 1 / -1; margin: .4em 0 0; font-size: 1.15em; text-shadow: 0 2px 0 var(--encre); }
+.titre-rubrique:first-child { margin-top: 0; }
+.apercu-cat { display: block; width: 100%; height: 100%; border: 3px solid var(--encre); border-radius: calc(var(--rayon) * .6); overflow: hidden; background: var(--blanc); }
+.apercu-theme { display: flex; align-items: center; justify-content: center; gap: .4em; width: 100%; height: 100%; border: 3px solid var(--encre); border-radius: var(--rayon); background: var(--violet); box-shadow: var(--ombre); }
+.apercu-theme i { width: 1.4em; height: 1.4em; border-radius: 50%; border: 3px solid var(--encre); }
+.apercu-theme i:nth-child(1) { background: var(--jaune); } .apercu-theme i:nth-child(2) { background: var(--rose); } .apercu-theme i:nth-child(3) { background: var(--turquoise); }
+.apercu-effet { position: relative; display: block; width: 100%; height: 100%; border-radius: calc(var(--rayon) * .6); background: var(--violet-fonce); border: 3px solid var(--encre); overflow: hidden; }
+.apercu-effet i { position: absolute; width: .7em; height: .35em; background: var(--jaune); transform: rotate(25deg); }
+.apercu-effet i:nth-child(1) { left: 15%; top: 20%; background: var(--rose); } .apercu-effet i:nth-child(2) { left: 45%; top: 55%; }
+.apercu-effet i:nth-child(3) { left: 70%; top: 25%; background: var(--turquoise); transform: rotate(-30deg); } .apercu-effet i:nth-child(4) { left: 28%; top: 68%; background: #fff; }
+.apercu-effet i:nth-child(5) { left: 80%; top: 65%; background: var(--rose); transform: rotate(60deg); }
+.apercu-effet[data-effet="etoiles"] i { width: 1.1em; height: 1.1em; background: #ffd23f; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.apercu-effet[data-effet="coeurs"] i { width: 1em; height: 1em; background: #ff4fa3; transform: none; clip-path: path("M8 15 C-4 7 2 -2 8 4 C14 -2 20 7 8 15 Z"); }
+.apercu-effet[data-effet="pieces"] i { width: 1em; height: 1em; border-radius: 50%; background: #ffd23f; box-shadow: inset 0 0 0 2px #b8860b; }
+
+/* ----- Thèmes d'interface (boutique) ----- */
+[data-theme="bonbon"] { --violet: #a78bfa; --violet-fonce: #7c5cc4; --rose: #ff9ed2; --jaune: #ffe27a; --turquoise: #8ef0dd; --rayon: clamp(20px, calc(var(--u) * 3.6), 44px); }
+[data-theme="retro"] { --violet: #5b4bdb; --violet-fonce: #2f2580; --rose: #ff6f61; --jaune: #ffcc00; --turquoise: #4ecdc4; --rayon: 6px; --ombre: 5px 5px 0 var(--encre); }
+[data-theme="neon"] { --violet: #2a0a5e; --violet-fonce: #12042e; --rose: #ff2bd6; --jaune: #39ff14; --turquoise: #00f0ff; --encre: #0a0618; --ombre: 0 0 0 2px var(--encre), 0 0 14px rgba(0, 240, 255, .8); }
+body[data-theme="retro"] :is(.bouton, .puce, .solde, .profil-hub, .combo, .hud-score, .icone-bouton, .etiquette-drole, .nb-joker, .aller-boutique) { border-radius: 8px; }
+body[data-theme="retro"] .barre-niveau { border-radius: 2px; }
+body[data-theme="neon"] :is(h1, .titre-hub, .titre-niveau) { text-shadow: 0 0 10px var(--turquoise), 0 0 22px var(--rose) !important; }
+body[data-theme="neon"] :is(.bouton, .case-jeu, .case-categorie, .grand-choix, .article, .carte-pm, .reponse) { box-shadow: 0 0 0 2px var(--encre), 0 0 16px rgba(255, 43, 214, .55); }
+.toast { pointer-events: none; } /* un message ne doit jamais bloquer un clic */
+.mini-drole { flex-shrink: 0; } /* la vignette ne doit pas être écrasée dans les cases */

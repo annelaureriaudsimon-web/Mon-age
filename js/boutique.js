@@ -2,8 +2,9 @@
    Cagnotte, niveaux et boutique.
    - Chaque partie ajoute son score à la cagnotte (points à dépenser)
      et au total gagné (qui fait monter le niveau, et ne baisse jamais).
-   - La boutique vend des accessoires pour la mascotte, des fonds d'écran
-     et des jokers (50/50, bouclier de série, points ×2).
+   - La boutique vend des accessoires pour la mascotte, des fonds d'écran,
+     des thèmes d'interface, des effets de victoire, des catégories drôles
+     dans chaque jeu et des jokers (50/50, bouclier de série, points ×2).
    Idées reprises des jeux du même style : power-ups de Trivia Crack,
    tenues de la mascotte de Duolingo, niveaux d'expérience de GeoGuessr.
    ========================================================== */
@@ -18,7 +19,7 @@
 
   /* ---------------- Sauvegarde (valeurs par défaut pour les anciennes sauvegardes) ---------------- */
   S.points = Object.assign({ solde: 0, total: 0 }, S.points);
-  S.boutique = Object.assign({ possede: ["fete", "aucun", "violet"], acc: "fete", fond: "violet" }, S.boutique);
+  S.boutique = Object.assign({ possede: ["fete", "aucun", "violet"], acc: "fete", fond: "violet", theme: "classique", effet: "confettis" }, S.boutique);
   S.jokers = Object.assign({ cinquante: 0, bouclier: 0, double: 0 }, S.jokers);
   const BIENVENUE = 1000; // cadeau de bienvenue, pour pouvoir essayer la boutique tout de suite
   if (!S.bienvenue) { S.points.solde += BIENVENUE; S.bienvenue = "a-afficher"; D.enregistrer(); }
@@ -64,6 +65,30 @@
       { id: "nuit",    nom: "Nuit étoilée",      texte: "Bleu nuit", prix: 5000, niveau: 5 },
       { id: "arc",     nom: "Arc-en-ciel",       texte: "Toutes les couleurs", prix: 8000, niveau: 7 }
     ],
+    theme: [
+      { id: "classique", nom: "Classique",    texte: "Les couleurs d'origine", prix: 0 },
+      { id: "bonbon",    nom: "Bonbon",       texte: "Couleurs pastel et coins tout ronds", prix: 1500 },
+      { id: "retro",     nom: "Rétro carré",  texte: "Coins carrés, ombres décalées", prix: 2000 },
+      { id: "neon",      nom: "Néon",         texte: "Couleurs fluo qui brillent", prix: 4000, niveau: 4 }
+    ],
+    effet: [
+      { id: "confettis", nom: "Confettis",       texte: "L'effet d'origine", prix: 0 },
+      { id: "etoiles",   nom: "Pluie d'étoiles", texte: "Des étoiles à chaque victoire", prix: 1000 },
+      { id: "coeurs",    nom: "Cœurs",           texte: "Des cœurs partout", prix: 1000 },
+      { id: "pieces",    nom: "Pièces d'or",     texte: "Une pluie de pièces", prix: 2500, niveau: 3 }
+    ],
+    // Catégories drôles à débloquer dans chaque jeu
+    cat: [
+      { id: "age-flou",      jeu: "age",     nom: "Photos floues",          texte: "La photo devient nette petit à petit", prix: 1500, variante: "flou",   image: "images/kylian-mbappe.webp" },
+      { id: "age-envers",    jeu: "age",     nom: "Têtes à l'envers",       texte: "Toutes les photos sont retournées", prix: 2000, variante: "envers", image: "images/lionel-messi.webp" },
+      { id: "prix-flou",     jeu: "prix",    nom: "Photos floues",          texte: "Devine le prix d'un objet flou", prix: 1500, variante: "flou",   image: "images/prix/tomates.webp" },
+      { id: "prix-zoom",     jeu: "prix",    nom: "Zoom mystère",           texte: "La photo dézoome petit à petit", prix: 2000, variante: "zoom",   image: "images/prix/avocat.webp" },
+      { id: "pm-superficie", jeu: "pm",      nom: "Superficie des pays",    texte: "Le plus grand ou le plus petit ?", prix: 2000, theme: "superficie", image: "images/drapeaux/ru.webp" },
+      { id: "pm-densite",    jeu: "pm",      nom: "Pays les plus entassés", texte: "Combien d'habitants au km² ?", prix: 3000, niveau: 3, theme: "densite", image: "images/drapeaux/mc.webp" },
+      { id: "dr-animaux",    jeu: "drapeau", nom: "Drapeaux d'animaux",     texte: "Aigles, lions, dragons, perroquets…", prix: 2000, zone: "Animaux", image: "images/drapeaux/bt.webp" },
+      { id: "dr-zoom",       jeu: "drapeau", nom: "Zoom mystère",           texte: "Le drapeau dézoome petit à petit", prix: 2000, variante: "zoom", image: "images/drapeaux/br.webp" },
+      { id: "dr-nb",         jeu: "drapeau", nom: "Noir et blanc",          texte: "Les drapeaux sans leurs couleurs", prix: 3000, niveau: 4, variante: "nb", image: "images/drapeaux/de.webp" }
+    ],
     joker: [
       { id: "cinquante", nom: "50/50 (×3)", texte: "Devine le drapeau : enlève 2 mauvaises réponses. Touche J.", prix: 500, quantite: 3 },
       { id: "bouclier",  nom: "Bouclier",   texte: "Tous les jeux : ta prochaine erreur ne casse pas ta série.", prix: 400, quantite: 1 },
@@ -75,6 +100,8 @@
   function appliquer() {
     document.body.dataset.acc = S.boutique.acc;
     document.body.dataset.fond = S.boutique.fond;
+    document.body.dataset.theme = S.boutique.theme;
+    document.body.dataset.effet = S.boutique.effet;
   }
 
   /* ---------------- Gagner et dépenser ---------------- */
@@ -140,10 +167,28 @@
     D.afficher("boutique");
   }
 
+  // Chaque onglet de la boutique : une ou plusieurs rubriques [type d'article, titre]
+  const ONGLETS = {
+    acc: [["acc", ""]],
+    fond: [["fond", ""]],
+    interface: [["theme", "Thème de l'interface"], ["effet", "Effet de victoire"]],
+    cat: [["cat", ""]],
+    joker: [["joker", ""]]
+  };
+  const NOMS_JEUX = { age: "Devine l'âge", prix: "Devine le prix", pm: "Plus ou moins", drapeau: "Devine le drapeau" };
+
   function etatArticle(type, a) {
     if (type === "joker") return { possede: false, porte: false };
     const possede = a.prix === 0 || S.boutique.possede.includes(a.id);
-    return { possede, porte: S.boutique[type] === a.id };
+    return { possede, porte: type !== "cat" && S.boutique[type] === a.id };
+  }
+  function apercu(type, a) {
+    if (type === "acc") return `<span class="mascotte-place apercu-acc" data-acc="${a.id}" data-humeur="neutre"></span>`;
+    if (type === "fond") return `<span class="apercu-fond" data-fond="${a.id}"></span>`;
+    if (type === "theme") return `<span class="apercu-theme" data-theme="${a.id}"><i></i><i></i><i></i></span>`;
+    if (type === "effet") return `<span class="apercu-effet" data-effet="${a.id}"><i></i><i></i><i></i><i></i><i></i></span>`;
+    if (type === "cat") return `<span class="apercu-cat"><img src="${a.image}" alt="" data-apercu="${a.variante || a.theme || a.zone}"></span>`;
+    return `<span class="apercu-joker">${ICONE_JOKER[a.id]}</span>`;
   }
 
   function remplir() {
@@ -153,79 +198,180 @@
     majProfil();
     const zone = $(".articles");
     zone.innerHTML = "";
-    for (const a of ARTICLES[onglet]) {
-      const { possede, porte } = etatArticle(onglet, a);
-      const carte = document.createElement("div");
-      carte.className = "article" + (porte ? " porte" : "");
-      let apercu;
-      if (onglet === "acc") apercu = `<span class="mascotte-place apercu-acc" data-acc="${a.id}" data-humeur="neutre"></span>`;
-      else if (onglet === "fond") apercu = `<span class="apercu-fond" data-fond="${a.id}"></span>`;
-      else apercu = `<span class="apercu-joker">${ICONE_JOKER[a.id]}</span>`;
-      carte.innerHTML = `<div class="apercu">${apercu}</div><strong></strong><span class="petit description"></span><span class="petit detail"></span><button class="bouton bouton-petit" type="button"></button>`;
-      $("strong", carte).textContent = a.nom;
-      $(".description", carte).textContent = a.texte;
-      const detail = $(".detail", carte), bouton = $("button", carte);
-      const verrou = a.niveau && nv.n < a.niveau;
-      const manque = a.prix - S.points.solde;
-      if (onglet === "joker") {
-        detail.textContent = `Tu en as : ${S.jokers[a.id]}`;
-        bouton.textContent = `★ ${fmt(a.prix)}`;
-        if (manque > 0) { bouton.setAttribute("aria-disabled", "true"); detail.textContent += ` · il te manque ${fmt(manque)} points`; }
-        bouton.setAttribute("aria-label", `Acheter ${a.nom} pour ${fmt(a.prix)} points`);
-      } else if (porte) {
-        bouton.textContent = onglet === "acc" ? "Porté ✓" : "Choisi ✓";
-        bouton.classList.add("bouton-blanc");
-        bouton.setAttribute("aria-disabled", "true");
-      } else if (possede) {
-        bouton.textContent = onglet === "acc" ? "Mettre" : "Choisir";
-        bouton.classList.add("bouton-blanc");
-      } else if (verrou) {
-        bouton.textContent = `Niveau ${a.niveau} requis`;
-        bouton.setAttribute("aria-disabled", "true");
-        detail.textContent = `${fmt(a.prix)} points, à partir du niveau ${a.niveau}`;
-      } else {
-        bouton.textContent = `★ ${fmt(a.prix)}`;
-        if (manque > 0) { bouton.setAttribute("aria-disabled", "true"); detail.textContent = `Il te manque ${fmt(manque)} points`; }
-        bouton.setAttribute("aria-label", `Acheter ${a.nom} pour ${fmt(a.prix)} points`);
+    for (const [type, titre] of ONGLETS[onglet]) {
+      if (titre) zone.appendChild(titreRubrique(titre));
+      let jeuPrecedent = null;
+      for (const a of ARTICLES[type]) {
+        if (type === "cat" && a.jeu !== jeuPrecedent) { zone.appendChild(titreRubrique(NOMS_JEUX[a.jeu])); jeuPrecedent = a.jeu; }
+        zone.appendChild(carteArticle(type, a, nv));
       }
-      bouton.addEventListener("click", () => action(a, { possede, porte, verrou, manque }));
-      zone.appendChild(carte);
     }
     // les aperçus de mascotte reçoivent leur dessin
     const modele = $("#modele-mascotte");
     $$(".apercu-acc", zone).forEach(p => p.appendChild(modele.content.cloneNode(true)));
   }
+  function titreRubrique(texte) {
+    const h = document.createElement("h2");
+    h.className = "titre-rubrique";
+    h.textContent = texte;
+    return h;
+  }
+  function carteArticle(type, a, nv) {
+    const { possede, porte } = etatArticle(type, a);
+    const carte = document.createElement("div");
+    carte.className = "article" + (porte ? " porte" : "");
+    carte.innerHTML = `<div class="apercu">${apercu(type, a)}</div><strong></strong><span class="petit description"></span><span class="petit detail"></span><button class="bouton bouton-petit" type="button"></button>`;
+    $("strong", carte).textContent = a.nom;
+    $(".description", carte).textContent = a.texte;
+    const detail = $(".detail", carte), bouton = $("button", carte);
+    const verrou = a.niveau && nv.n < a.niveau;
+    const manque = a.prix - S.points.solde;
+    if (type === "joker") {
+      detail.textContent = `Tu en as : ${S.jokers[a.id]}`;
+      bouton.textContent = `★ ${fmt(a.prix)}`;
+      if (manque > 0) { bouton.setAttribute("aria-disabled", "true"); detail.textContent += ` · il te manque ${fmt(manque)} points`; }
+      bouton.setAttribute("aria-label", `Acheter ${a.nom} pour ${fmt(a.prix)} points`);
+    } else if (porte) {
+      bouton.textContent = type === "acc" ? "Porté ✓" : "Choisi ✓";
+      bouton.classList.add("bouton-blanc");
+      bouton.setAttribute("aria-disabled", "true");
+    } else if (possede) {
+      bouton.textContent = type === "cat" ? "Jouer ▶" : type === "acc" ? "Mettre" : "Choisir";
+      if (type === "cat") detail.textContent = "Débloquée ✓"; else bouton.classList.add("bouton-blanc");
+    } else if (verrou) {
+      bouton.textContent = `Niveau ${a.niveau} requis`;
+      bouton.setAttribute("aria-disabled", "true");
+      detail.textContent = `${fmt(a.prix)} points, à partir du niveau ${a.niveau}`;
+    } else {
+      bouton.textContent = `★ ${fmt(a.prix)}`;
+      if (manque > 0) { bouton.setAttribute("aria-disabled", "true"); detail.textContent = `Il te manque ${fmt(manque)} points`; }
+      bouton.setAttribute("aria-label", `Acheter ${a.nom} pour ${fmt(a.prix)} points`);
+    }
+    bouton.addEventListener("click", () => action(type, a, { possede, porte, verrou, manque }));
+    return carte;
+  }
 
-  function action(a, { possede, porte, verrou, manque }) {
-    if (onglet !== "joker" && porte) return;
-    if (onglet !== "joker" && possede) {
-      S.boutique[onglet] = a.id;
+  function action(type, a, { possede, porte, verrou, manque }) {
+    if (type !== "joker" && porte) return;
+    if (type === "cat" && possede) { jouerCategorie(a); return; }
+    if (type !== "joker" && possede) {
+      S.boutique[type] = a.id;
       D.enregistrer();
       appliquer();
       D.Son.jouer("clic");
       remplir();
       return;
     }
-    if (verrou) { D.Son.jouer("mauvaise"); D.toast(`Atteins le niveau ${a.niveau} pour débloquer cet article.`); return; }
-    if (manque > 0) { D.Son.jouer("mauvaise"); D.toast(`Il te manque ${fmt(manque)} points : joue encore un peu !`); return; }
-    S.points.solde -= a.prix;
-    if (onglet === "joker") {
-      S.jokers[a.id] += a.quantite;
-      D.toast(`${a.nom} : acheté !`);
-    } else {
-      S.boutique.possede.push(a.id);
-      S.boutique[onglet] = a.id;   // on l'équipe tout de suite
-      appliquer();
-      D.toast(`${a.nom} : acheté et ${onglet === "acc" ? "porté" : "choisi"} !`);
-    }
-    D.enregistrer();
-    D.Son.jouer("exact");
-    D.confettis();
+    if (!acheter(type, a, verrou, manque)) return;
     remplir();
   }
+
+  // Achat commun (boutique et cases verrouillées des jeux) ; renvoie true si c'est acheté
+  function acheter(type, a, verrou, manque) {
+    if (verrou) { D.Son.jouer("mauvaise"); D.toast(`Atteins le niveau ${a.niveau} pour débloquer « ${a.nom} ».`); return false; }
+    if (manque > 0) { D.Son.jouer("mauvaise"); D.toast(`Il te manque ${fmt(manque)} points : joue encore un peu !`); return false; }
+    S.points.solde -= a.prix;
+    if (type === "joker") {
+      S.jokers[a.id] += a.quantite;
+      D.toast(`${a.nom} : acheté !`);
+    } else if (type === "cat") {
+      S.boutique.possede.push(a.id);
+      D.toast(`« ${a.nom} » débloquée !`);
+    } else {
+      S.boutique.possede.push(a.id);
+      S.boutique[type] = a.id;   // on l'équipe tout de suite
+      appliquer();
+      D.toast(`${a.nom} : acheté et ${type === "acc" ? "porté" : "choisi"} !`);
+    }
+    D.enregistrer();
+    majProfil();
+    D.Son.jouer("exact");
+    D.confettis();
+    return true;
+  }
+
+  /* ---------------- Catégories drôles dans les jeux ---------------- */
+  function categoriesDe(jeu) { return ARTICLES.cat.filter(a => a.jeu === jeu); }
+  function nomCategorie(jeu, cle) {
+    const a = ARTICLES.cat.find(x => x.jeu === jeu && (x.variante === cle || x.theme === cle || x.zone === cle));
+    return a ? a.nom : "";
+  }
+  function jouerCategorie(a) {
+    const age = window.DevineAge, prix = window.DevinePrix, pm = window.DevinePM, dr = window.DevineDrapeau;
+    if (a.jeu === "age" && age) age.lancerPartie(age.etat.modeChoisi || "classique", "Tous", a.variante);
+    else if (a.jeu === "prix" && prix) prix.lancer("classique", a.variante);
+    else if (a.jeu === "pm" && pm) pm.lancer(a.theme);
+    else if (a.jeu === "drapeau" && dr) dr.lancer(a.zone || "Monde", a.variante);
+  }
+  // Ajoute les cases « catégorie drôle » d'un jeu dans un conteneur (débloquées ou à débloquer)
+  function remplirDroles(conteneur, jeu) {
+    if (!conteneur) return;
+    $$(".case-drole", conteneur).forEach(b => b.remove());
+    const nv = niveau();
+    for (const a of categoriesDe(jeu)) {
+      const possede = S.boutique.possede.includes(a.id);
+      const verrou = a.niveau && nv.n < a.niveau;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "case-categorie case-drole" + (possede ? "" : " verrouillee");
+      b.innerHTML = `<span class="mini-drole"><img src="${a.image}" alt="" data-apercu="${a.variante || a.theme || a.zone}"></span><strong></strong><span class="texte-drole"></span><span class="etiquette-drole"></span>`;
+      $("strong", b).textContent = a.nom;
+      $(".texte-drole", b).textContent = a.texte;
+      $(".etiquette-drole", b).textContent = possede ? "Catégorie drôle" : verrou ? `Niveau ${a.niveau} requis` : `À débloquer · ★ ${fmt(a.prix)}`;
+      b.setAttribute("aria-label", `${a.nom} : ${a.texte}. ${possede ? "Jouer" : `À débloquer pour ${fmt(a.prix)} points`}`);
+      b.addEventListener("click", () => {
+        D.Son.jouer("clic");
+        if (possede) { jouerCategorie(a); return; }
+        proposer(a, () => remplirDroles(conteneur, jeu));
+      });
+      conteneur.appendChild(b);
+    }
+  }
+
+  /* ---------------- Fenêtre « Débloquer ? » ---------------- */
+  const fenetre = $(".fenetre-achat");
+  let achatEnCours = null;
+  function proposer(a, apres) {
+    const nv = niveau();
+    if (a.niveau && nv.n < a.niveau) { D.Son.jouer("mauvaise"); D.toast(`Atteins le niveau ${a.niveau} pour débloquer « ${a.nom} ».`); return; }
+    const manque = a.prix - S.points.solde;
+    $("#titre-achat").textContent = a.nom;
+    $(".texte-achat", fenetre).textContent = manque > 0
+      ? `${a.texte}. Il faut ${fmt(a.prix)} points : il t'en manque ${fmt(manque)}. Joue encore un peu pour remplir ta cagnotte !`
+      : `${a.texte}. Débloquer cette catégorie pour ${fmt(a.prix)} points ? Il te restera ${fmt(S.points.solde - a.prix)} points.`;
+    const ok = $(".bouton-confirmer-achat", fenetre);
+    ok.hidden = manque > 0;
+    $(".bouton-annuler-achat", fenetre).textContent = manque > 0 ? "D'accord" : "Plus tard";
+    achatEnCours = { a, apres };
+    fenetre.hidden = false;
+    setTimeout(() => (manque > 0 ? $(".bouton-annuler-achat", fenetre) : ok).focus(), 30);
+  }
+  function fermerFenetre() { fenetre.hidden = true; achatEnCours = null; }
+  $(".bouton-confirmer-achat", fenetre).addEventListener("click", () => {
+    if (!achatEnCours) return;
+    const { a, apres } = achatEnCours;
+    fermerFenetre();
+    if (acheter("cat", a, false, a.prix - S.points.solde) && apres) apres();
+  });
+  $(".bouton-annuler-achat", fenetre).addEventListener("click", () => { D.Son.jouer("clic"); fermerFenetre(); });
+  document.addEventListener("keydown", ev => { if (!fenetre.hidden && ev.key === "Escape") { ev.stopImmediatePropagation(); fermerFenetre(); } }, true);
+
+  /* ---------------- Effets visuels des catégories drôles ---------------- */
+  // flou, envers, zoom, nb : posés sur l'image d'une question, enlevés quand on révèle la réponse
+  function poserVariante(img, v) {
+    img.removeAttribute("data-revele");
+    img.removeAttribute("data-variante");
+    if (!v) return;
+    void img.offsetWidth; // relance l'animation à chaque question
+    img.style.setProperty("--zx", `${30 + Math.random() * 40}%`);
+    img.style.setProperty("--zy", `${30 + Math.random() * 40}%`);
+    img.dataset.variante = v;
+  }
+  function revelerVariante(img) { if (img.dataset.variante) img.dataset.revele = "1"; }
 
   $$("[data-onglet]").forEach(b => b.addEventListener("click", () => { D.Son.jouer("clic"); onglet = b.dataset.onglet; remplir(); }));
 
   appliquer();
-  window.DevineBoutique = { ouvrir, crediter, bouclier, utiliserJoker, majProfil, niveau, appliquer, ARTICLES, NIVEAUX };
+  window.DevineBoutique = { ouvrir, crediter, bouclier, utiliserJoker, majProfil, niveau, appliquer, remplirDroles, proposer,
+    jouerCategorie, nomCategorie, poserVariante, revelerVariante, ARTICLES, NIVEAUX };
 })();

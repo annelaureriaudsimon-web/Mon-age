@@ -330,7 +330,7 @@
       .reduce((n, x) => n + ((x && (x.etat || x).parties) || 0), 0);
   }
 
-  async function lancerPartie(mode, categorie) {
+  async function lancerPartie(mode, categorie, variante = null) {
     if (partiesJouees() > 0) await Poki.pub(); // une pub entre deux parties
     etat.parties++;
     Object.assign(etat, {
@@ -338,14 +338,16 @@
       file: fileDeQuestions(mode, categorie), index: 0,
       score: 0, serie: 0, meilleureSerie: 0, exacts: 0, ecarts: [],
       coeurs: MODES.survie.coeurs, tempsRestant: MODES.chrono.duree,
-      phase: "choix", pause: false, nouveauxBadges: []
+      phase: "choix", pause: false, nouveauxBadges: [],
+      variante: mode === "defi" ? null : variante   // catégorie drôle de la boutique (flou, envers)
     });
     if (mode !== "defi" && categorie !== "Tous" && !sauvegarde.categories.includes(categorie)) {
       sauvegarde.categories.push(categorie);
       enregistrer();
       if (CATEGORIES.slice(1).every(c => sauvegarde.categories.includes(c))) debloquer("categories");
     }
-    $(".hud-mode").textContent = MODES[mode].nom + " · " + (etat.categorie === "Tous" ? "Personnes célèbres" : etat.categorie);
+    const nomVariante = etat.variante && window.DevineBoutique ? window.DevineBoutique.nomCategorie("age", etat.variante) : "";
+    $(".hud-mode").textContent = MODES[mode].nom + " · " + (nomVariante || (etat.categorie === "Tous" ? "Personnes célèbres" : etat.categorie));
     $(".combo").hidden = true;
     $(".pause-fond").hidden = true;
     majScore(false);
@@ -394,6 +396,7 @@
         avatar.setAttribute("aria-label", `Initiales de ${p.nom}`);
         montrer();
       };
+      if (window.DevineBoutique) window.DevineBoutique.poserVariante(img, etat.variante);
       if (p.photo) img.src = p.photo; else img.onerror();
       if (img.complete && img.naturalWidth) montrer();
       precharger(etat.file[etat.index + 1]);
@@ -423,6 +426,7 @@
   function valider() {
     if (etat.phase !== "choix" || etat.pause || ecranCourant !== "jeu") return;
     etat.phase = "revelation";
+    if (window.DevineBoutique) window.DevineBoutique.revelerVariante($(".photo"));
     const p = etat.personne;
     const plage = ageSurPhoto(p);
     const ecart = etat.valeur < plage.min ? plage.min - etat.valeur : etat.valeur > plage.max ? etat.valeur - plage.max : 0;
@@ -611,14 +615,14 @@
       titre: etat.mode === "survie" && etat.coeurs <= 0 ? "Plus de cœurs !" : etat.mode === "chrono" ? "Temps écoulé !" : "Partie terminée !",
       score: etat.score,
       seuils: MODES[etat.mode].etoiles,
-      cleRecord: etat.mode + (etat.mode !== "defi" && etat.categorie !== "Tous" ? ":" + etat.categorie : ""),
+      cleRecord: etat.mode + (etat.mode !== "defi" && etat.categorie !== "Tous" ? ":" + etat.categorie : "") + (etat.variante ? ":" + etat.variante : ""),
       stats: [
         ["Âges exacts", etat.exacts],
         ["Écart moyen", etat.ecarts.length ? `${moyenne.toFixed(1).replace(".", ",")} an${moyenne >= 2 ? "s" : ""}` : "–"],
         ["Meilleure série", etat.meilleureSerie]
       ],
       badges: etat.nouveauxBadges,
-      rejouer: () => lancerPartie(etat.mode, etat.categorie),
+      rejouer: () => lancerPartie(etat.mode, etat.categorie, etat.variante),
       changer: afficherAge,
       texteChanger: etat.mode === "defi" ? "Autre partie" : "Changer de catégorie"
     });
@@ -788,16 +792,41 @@
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     toile.width = innerWidth * dpr; toile.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const couleurs = ["#ffd23f", "#ff4fa3", "#2ee6c9", "#ffffff", "#6c3bf5"];
+    const effet = document.body.dataset.effet || "confettis";
+    const couleurs = { etoiles: ["#ffd23f", "#fff3a3", "#ffffff", "#ffb703"], coeurs: ["#ff4fa3", "#ff6b6b", "#ffb3d9", "#e11d48"],
+                       pieces: ["#ffd23f", "#f5b800", "#ffe680"] }[effet] || ["#ffd23f", "#ff4fa3", "#2ee6c9", "#ffffff", "#6c3bf5"];
     for (let i = 0; i < 140; i++) {
       morceaux.push({
         x: innerWidth / 2 + (Math.random() - .5) * innerWidth * .3, y: innerHeight * .35,
         vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4,
         t: 6 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
-        c: couleurs[i % couleurs.length], vie: 0
+        c: couleurs[i % couleurs.length], vie: 0, forme: effet
       });
     }
     if (!animConfettis) animConfettis = requestAnimationFrame(dessinerConfettis);
+  }
+  // forme d'un morceau selon l'effet choisi dans la boutique
+  function dessinerMorceau(m) {
+    const t = m.t * 1.4;
+    if (m.forme === "etoiles") {
+      ctx.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const r = k % 2 ? t * .45 : t, a = Math.PI / 5 * k - Math.PI / 2;
+        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath(); ctx.fill();
+    } else if (m.forme === "coeurs") {
+      ctx.beginPath();
+      ctx.moveTo(0, t * .7);
+      ctx.bezierCurveTo(-t * 1.2, -t * .1, -t * .5, -t * .9, 0, -t * .3);
+      ctx.bezierCurveTo(t * .5, -t * .9, t * 1.2, -t * .1, 0, t * .7);
+      ctx.fill();
+    } else if (m.forme === "pieces") {
+      ctx.beginPath(); ctx.ellipse(0, 0, t * .8, t * .8 * Math.abs(Math.cos(m.r)) + 1, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#b8860b"; ctx.lineWidth = 1.5; ctx.stroke();
+    } else {
+      ctx.fillRect(-m.t / 2, -m.t / 4, m.t, m.t / 2);
+    }
   }
   function dessinerConfettis() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
@@ -805,7 +834,8 @@
     for (const m of morceaux) {
       m.vie++; m.vy += .35; m.vx *= .99; m.x += m.vx; m.y += m.vy; m.r += m.vr;
       ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.r);
-      ctx.fillStyle = m.c; ctx.fillRect(-m.t / 2, -m.t / 4, m.t, m.t / 2);
+      ctx.fillStyle = m.c;
+      dessinerMorceau(m);
       ctx.restore();
     }
     if (morceaux.length) animConfettis = requestAnimationFrame(dessinerConfettis);
@@ -832,7 +862,9 @@
       switch (b.dataset.action) {
         case "accueil": afficherAccueil(); break;
         case "age": afficherAge(); break;
-        case "celebres": afficher("categories"); break;
+        case "celebres":
+          if (window.DevineBoutique) window.DevineBoutique.remplirDroles($("#ecran-categories .cases-categories"), "age");
+          afficher("categories"); break;
         case "inconnus": lancerPartie(etat.modeChoisi, "Inconnus"); break;
         case "defi": lancerPartie("defi", "Tous"); break;
         case "badges": remplirBadges(); afficher("badges"); break;

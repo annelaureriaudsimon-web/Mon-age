@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Devine l'âge</title>
-  <meta name="claude:search" content="Site de jeux de devinettes en français : l'accueil affiche des cases colorées, une par jeu. Quatre jeux sont jouables : Devine l'âge (photo d'une personne célèbre ou inconnue, on devine son âge avec un grand curseur), Devine le prix (vrais prix moyens Insee, pavé numérique) et Plus ou moins (deux cartes : pays les plus peuplés avec drapeaux, prix ou âge des stars ; 10 questions par partie, bonus de série) et Devine le drapeau (un grand drapeau, 4 noms de pays au choix, par continent selon l'ONU). Les points gagnés vont dans une cagnotte affichée à l'accueil avec un niveau ; une boutique vend des accessoires pour la mascotte, des fonds d'écran et des jokers (50/50, bouclier de série, points ×2). Style cartoon violet, rose, jaune et turquoise avec une mascotte, façon jeux Poki.">
+  <meta name="claude:search" content="Site de jeux de devinettes en français : l'accueil affiche des cases colorées, une par jeu. Quatre jeux sont jouables : Devine l'âge (photo d'une personne célèbre ou inconnue, on devine son âge avec un grand curseur), Devine le prix (vrais prix moyens Insee, pavé numérique) et Plus ou moins (deux cartes : pays les plus peuplés avec drapeaux, prix ou âge des stars ; 10 questions par partie, bonus de série) et Devine le drapeau (un grand drapeau, 4 noms de pays au choix, par continent selon l'ONU). Les points gagnés vont dans une cagnotte affichée à l'accueil avec un niveau ; une boutique vend des accessoires pour la mascotte, des fonds d'écran, des thèmes d'interface, des effets de victoire, des catégories drôles à débloquer dans chaque jeu (photos floues, têtes à l'envers, zoom mystère, drapeaux d'animaux, noir et blanc, superficie et densité des pays) et des jokers (50/50, bouclier de série, points ×2). Style cartoon violet, rose, jaune et turquoise avec une mascotte, façon jeux Poki.">
   <meta name="description" content="Devine l'âge des célébrités ! Un jeu rapide et coloré : sport, musique, cinéma, internet…">
   <meta name="theme-color" content="#6c3bf5">
   <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -181,6 +181,7 @@
           <strong>Survie</strong><span>3 cœurs : plus de 35 % d'écart, un cœur en moins</span>
         </button>
       </div>
+      <div class="rangee-droles" data-jeu="prix" aria-label="Catégories drôles"></div>
       <p class="petit source-prix">Source : Insee, prix moyens de vente au détail en France métropolitaine, novembre 2026.</p>
     </section>
 
@@ -266,6 +267,7 @@
           <strong>Âge des stars</strong><span>Plus âgé ou plus jeune&nbsp;?</span>
         </button>
       </div>
+      <div class="rangee-droles" data-jeu="pm" aria-label="Catégories drôles"></div>
       <p class="petit source-prix pm-records"></p>
     </section>
 
@@ -386,6 +388,8 @@
       <div class="puces onglets" role="radiogroup" aria-label="Rayon">
         <button class="puce" type="button" role="radio" data-onglet="acc" aria-checked="true">Mascotte</button>
         <button class="puce" type="button" role="radio" data-onglet="fond" aria-checked="false">Fonds d'écran</button>
+        <button class="puce" type="button" role="radio" data-onglet="interface" aria-checked="false">Interface</button>
+        <button class="puce" type="button" role="radio" data-onglet="cat" aria-checked="false">Catégories drôles</button>
         <button class="puce" type="button" role="radio" data-onglet="joker" aria-checked="false">Jokers</button>
       </div>
       <div class="articles"></div>
@@ -440,12 +444,20 @@
         <ul class="liste-credits"></ul>
         <p><strong>Devine le prix</strong> : prix moyens de vente au détail en France métropolitaine publiés par l'<strong>Insee</strong> (novembre 2026). Photos issues de Wikimedia Commons :</p>
         <ul class="liste-credits liste-credits-prix"></ul>
-        <p><strong>Plus ou moins</strong> et <strong>Devine le drapeau</strong> : population 2025 des pays d'après la <strong>Banque mondiale</strong> (Indicateurs du développement dans le monde, SP.POP.TOTL, licence CC BY 4.0). Continents : classement géographique M49 de la <strong>Division de statistique des Nations unies</strong>. Drapeaux issus de Wikimedia Commons, pour la plupart dans le domaine public (le drapeau d'Oman est sous licence OGL-om 1.0).</p>
+        <p><strong>Plus ou moins</strong> et <strong>Devine le drapeau</strong> : population 2025 des pays d'après la <strong>Banque mondiale</strong> (Indicateurs du développement dans le monde, SP.POP.TOTL, licence CC BY 4.0) . Superficies : <strong>CIA World Factbook</strong> (domaine public), sauf le Maroc (sans le Sahara occidental) et la Palestine, d'après la Banque mondiale (AG.SRF.TOTL.K2, licence CC BY 4.0). Continents : classement géographique M49 de la <strong>Division de statistique des Nations unies</strong>. Drapeaux issus de Wikimedia Commons, pour la plupart dans le domaine public (le drapeau d'Oman est sous licence OGL-om 1.0).</p>
       </div>
     </section>
 
   </main>
 
+  <div class="fenetre-achat" hidden>
+    <div class="boite" role="dialog" aria-modal="true" aria-labelledby="titre-achat">
+      <h2 id="titre-achat"></h2>
+      <p class="texte-achat"></p>
+      <button class="bouton bouton-geant bouton-confirmer-achat" type="button">Débloquer</button>
+      <button class="bouton bouton-blanc bouton-annuler-achat" type="button">Plus tard</button>
+    </div>
+  </div>
   <div class="toast" role="status" aria-live="polite" hidden></div>
   <div id="annonce" class="lecteur-ecran" aria-live="assertive"></div>
   <canvas id="confettis" aria-hidden="true"></canvas>

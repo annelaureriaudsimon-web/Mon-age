@@ -62,20 +62,22 @@
   /* ---------------- Écrans ---------------- */
   function ouvrir() {
     charger().catch(() => D.toast("Impossible de charger les prix."));
+    if (window.DevineBoutique) window.DevineBoutique.remplirDroles($('.rangee-droles[data-jeu="prix"]'), "prix");
     D.afficher("prix");
   }
 
-  async function lancer(mode) {
+  async function lancer(mode, variante = null) {
     await charger();
     if (D.partiesJouees() > 0) await D.Poki.pub(); // une pub entre deux parties, tous jeux confondus
     e.parties++;
     Object.assign(e, {
       mode, file: D.melanger(OBJETS.slice()), index: 0, saisie: "",
       score: 0, serie: 0, meilleureSerie: 0, justes: 0, ecarts: [], coeurs: MODES.survie.coeurs, temps: MODES.chrono.duree,
-      phase: "choix", pause: false, nouveauxBadges: []
+      phase: "choix", pause: false, nouveauxBadges: [],
+      variante   // catégorie drôle de la boutique (flou, zoom)
     });
     if (mode === "classique") e.file = e.file.slice(0, MODES.classique.nb);
-    ici(".hud-mode").textContent = "Devine le prix · " + MODES[mode].nom;
+    ici(".hud-mode").textContent = "Devine le prix · " + ((variante && window.DevineBoutique && window.DevineBoutique.nomCategorie("prix", variante)) || MODES[mode].nom);
     ici(".combo").hidden = true;
     ici(".pause-fond").hidden = true;
     majScore(false);
@@ -108,6 +110,7 @@
       img.alt = `Photo : ${o.nom.toLowerCase()} (${o.quantite})`;
       img.onload = () => carte.classList.remove("retournee");
       img.onerror = () => carte.classList.remove("retournee");
+      if (window.DevineBoutique) window.DevineBoutique.poserVariante(img, e.variante);
       img.src = o.photo;
       if (img.complete && img.naturalWidth) carte.classList.remove("retournee");
       const suivant = e.file[e.index + 1];
@@ -147,6 +150,7 @@
     const v = valeurSaisie();
     if (v <= 0) { D.toast("Tape un prix d'abord !"); return; }
     e.phase = "revelation";
+    if (window.DevineBoutique) window.DevineBoutique.revelerVariante(ici(".photo"));
     const o = e.objet;
     const r = Math.abs(v - o.prix) / o.prix;
     const base = pointsPourEcart(r);
@@ -308,14 +312,14 @@
       titre: e.mode === "survie" && e.coeurs <= 0 ? "Plus de cœurs !" : e.mode === "chrono" ? "Temps écoulé !" : "Partie terminée !",
       score: e.score,
       seuils: MODES[e.mode].etoiles,
-      cleRecord: "prix:" + e.mode,
+      cleRecord: "prix:" + e.mode + (e.variante ? ":" + e.variante : ""),
       stats: [
         ["Justes prix", e.justes],
         ["Écart moyen", e.ecarts.length ? `${Math.round(moyenne * 100)} %` : "–"],
         ["Meilleure série", e.meilleureSerie]
       ],
       badges: e.nouveauxBadges,
-      rejouer: () => lancer(e.mode),
+      rejouer: () => lancer(e.mode, e.variante),
       changer: () => D.afficher("prix"),
       texteChanger: "Changer de mode"
     });

@@ -24,6 +24,9 @@
     return ENTIER.format(n);
   }
 
+  function kilometres(n) { return `${(n < 100 ? UN : ENTIER).format(n)} km²`; }
+  function densiteTexte(d) { return (d < 10 ? UN : ENTIER).format(d); }
+
   /* Chaque thème dit comment charger ses cartes, comparer et afficher */
   const THEMES = {
     pays: {
@@ -47,6 +50,29 @@
       precis: () => "Prix moyen en France (Insee)",
       detail: o => o.quantite,
       image: o => o.photo
+    },
+    // Catégories drôles (boutique) : superficie et densité, mêmes pays et drapeaux
+    superficie: {
+      nom: "Superficie des pays",
+      question: "Plus grand ou plus petit ?",
+      plus: "Plus grand", moins: "Plus petit",
+      charger: async () => (await chargerJson("data/pays.json", "data/pays.js", "PAYS")).filter(p => p.superficie > 0),
+      valeur: p => p.superficie,
+      texte: p => kilometres(p.superficie),
+      precis: p => p.iso3 === "FRA" ? "Avec l'outre-mer (551 500 km² en métropole)" : p.iso3 === "MAR" ? "Sans le Sahara occidental" : "Superficie totale (terres et lacs)",
+      detail: () => "",
+      image: p => p.drapeau, drapeau: true
+    },
+    densite: {
+      nom: "Pays les plus entassés",
+      question: "Plus ou moins d'habitants au km² ?",
+      plus: "Plus entassé", moins: "Moins entassé",
+      charger: async () => (await chargerJson("data/pays.json", "data/pays.js", "PAYS")).filter(p => p.superficie > 0),
+      valeur: p => p.population / p.superficie,
+      texte: p => `${densiteTexte(p.population / p.superficie)} hab./km²`,
+      precis: p => `${habitants(p.population)}${p.population >= 1e6 ? " d'habitants" : " habitants"} sur ${kilometres(p.superficie)}`,
+      detail: () => "",
+      image: p => p.drapeau, drapeau: true
     },
     age: {
       nom: "Âge des stars",
@@ -86,7 +112,8 @@
   /* ---------------- Écrans ---------------- */
   function ouvrir() {
     const r = D.sauvegarde.meilleurs;
-    $(".pm-records").textContent = `Records : pays ${r["pm10:pays"] || 0} pts · prix ${r["pm10:prix"] || 0} pts · âge ${r["pm10:age"] || 0} pts. Sources : Banque mondiale (2025), Insee (novembre 2026), Wikidata.`;
+    $(".pm-records").textContent = `Records : pays ${r["pm10:pays"] || 0} pts · prix ${r["pm10:prix"] || 0} pts · âge ${r["pm10:age"] || 0} pts. Sources : Banque mondiale, Insee (novembre 2026), Wikidata.`;
+    if (window.DevineBoutique) window.DevineBoutique.remplirDroles($('.rangee-droles[data-jeu="pm"]'), "pm");
     D.afficher("pm");
   }
 
