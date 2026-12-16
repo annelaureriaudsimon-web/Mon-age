@@ -103,8 +103,7 @@
     let cartes;
     try { cartes = await T.charger(); } catch (err) { D.toast("Impossible de charger les données."); return; }
     if (!cartes || cartes.length < 2) { D.toast("Pas assez de cartes pour ce thème."); return; }
-    const autres = (window.DevineAge ? window.DevineAge.etat.parties : 0) + (window.DevinePrix ? window.DevinePrix.etat.parties : 0);
-    if (e.parties > 0 || autres > 0) await D.Poki.pub();
+    if (D.partiesJouees() > 0) await D.Poki.pub(); // une pub entre deux parties, tous jeux confondus
     e.parties++;
     clearTimeout(e.attente);
     Object.assign(e, { theme, cartes, pile: [], a: null, b: null, n: 0, bonnes: 0, score: 0, serie: 0, meilleureSerie: 0, phase: "choix", pause: false, nouveauxBadges: [] });

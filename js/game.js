@@ -29,7 +29,7 @@
     { id: "age",       nom: "Devine l'âge",        texte: "Quel âge avait-il sur la photo ?",        couleur: "#ffd23f", jouable: true, picto: '<div class="mascotte-place" data-humeur="contente"></div>' },
     { id: "prix",      nom: "Devine le prix",      texte: "Le juste prix des objets du quotidien",   couleur: "#ff8a3d", jouable: true, picto: "€?" },
     { id: "plusmoins", nom: "Plus ou moins",       texte: "Le plus cher, le plus peuplé, le plus vieux ?", couleur: "#2ee6c9", jouable: true, picto: "▲▼" },
-    { id: "drapeau",   nom: "Devine le drapeau",   texte: "Reconnais les drapeaux du monde",         couleur: "#5b9bff", picto: '<span class="drapeau"><i style="background:#2ecc71"></i><i style="background:#fff"></i><i style="background:#ff6b6b"></i></span>' },
+    { id: "drapeau",   nom: "Devine le drapeau",   texte: "Reconnais les drapeaux du monde",         couleur: "#5b9bff", jouable: true, picto: '<span class="drapeau"><i style="background:#2ecc71"></i><i style="background:#fff"></i><i style="background:#ff6b6b"></i></span>' },
     { id: "pays",      nom: "Devine le pays",      texte: "Trouve le pays grâce à sa forme",         couleur: "#3ccf7a", picto: SVG_PAYS },
     { id: "mot",       nom: "Le mot du jour",      texte: "Un mot de 5 lettres en 6 essais",         couleur: "#ffffff", picto: '<span class="lettres"><i class="v">M</i><i class="j">O</i><i>T</i></span>' },
     { id: "lieu",      nom: "Devine le lieu",      texte: "Où a été prise cette photo ?",            couleur: "#ff6b6b", picto: SVG_LIEU },
@@ -50,7 +50,8 @@
     { id: "mille",      nom: "Mille points",  texte: "Marquer 1000 points dans une partie",          icone: "images/ui/badge-mille.png" },
     { id: "categories", nom: "Touche-à-tout", texte: "Jouer une partie dans chacune des 7 catégories", icone: "images/ui/badge-categories.png" },
     { id: "justeprix",  nom: "Le juste prix", texte: "Devine le prix : trouver un prix à 2 % près",  icone: "images/ui/badge-prix.png" },
-    { id: "pm10",       nom: "Sans faute",    texte: "Plus ou moins : 10 bonnes réponses sur 10",   icone: "images/ui/badge-pm.png" }
+    { id: "pm10",       nom: "Sans faute",    texte: "Plus ou moins : 10 bonnes réponses sur 10",   icone: "images/ui/badge-pm.png" },
+    { id: "drapeau10",  nom: "Globe-trotteur", texte: "Devine le drapeau : 10 drapeaux sur 10",      icone: "images/ui/badge-drapeau.png" }
   ];
   const ICONES = { son: "images/ui/son.png", sonCoupe: "images/ui/son-coupe.png", coeur: "images/ui/coeur.svg", etoile: "images/ui/etoile.png" };
   const COULEURS_AVATAR = ["#6c3bf5", "#ff4fa3", "#14b8a6", "#f59e0b", "#3b82f6", "#e11d48"];
@@ -323,8 +324,14 @@
     return mode === "classique" ? melange.slice(0, MODES.classique.nb) : melange;
   }
 
+  // nombre de parties jouées depuis l'ouverture, tous jeux confondus
+  function partiesJouees() {
+    return [etat, window.DevinePrix, window.DevinePM, window.DevineDrapeau]
+      .reduce((n, x) => n + ((x && (x.etat || x).parties) || 0), 0);
+  }
+
   async function lancerPartie(mode, categorie) {
-    if (etat.parties > 0) await Poki.pub(); // une pub entre deux parties
+    if (partiesJouees() > 0) await Poki.pub(); // une pub entre deux parties
     etat.parties++;
     Object.assign(etat, {
       mode, categorie: mode === "defi" ? "Tous" : categorie,
@@ -734,6 +741,7 @@
         if (j.id === "age") afficherAge();
         else if (j.id === "prix" && window.DevinePrix) window.DevinePrix.ouvrir();
         else if (j.id === "plusmoins" && window.DevinePM) window.DevinePM.ouvrir();
+        else if (j.id === "drapeau" && window.DevineDrapeau) window.DevineDrapeau.ouvrir();
         else toast(`${j.nom} : bientôt disponible !`);
       });
       zone.appendChild(b);
@@ -912,7 +920,7 @@
   }
 
   // Petit accès pour les tests et la console
-  window.Devine = { $, $$, afficher, annoncer, toast, humeur, Son, Poki, sauvegarde, enregistrer, melanger, hachage, aujourdhui, ageLe, dateLisible,
+  window.Devine = { partiesJouees, $, $$, afficher, annoncer, toast, humeur, Son, Poki, sauvegarde, enregistrer, melanger, hachage, aujourdhui, ageLe, dateLisible,
     confettis, secouer, debloquer, afficherFin, afficherAccueil, multiplicateur, ICONES, get ecranCourant() { return ecranCourant; } };
   window.DevineAge = { etat, ageLe, ageSurPhoto, pointsPourEcart, multiplicateur, fileDeQuestions, lancerPartie, valider, regler, suivant, terminer, get personnes() { return PERSONNES; } };
 

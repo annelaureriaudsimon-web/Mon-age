@@ -67,8 +67,7 @@
 
   async function lancer(mode) {
     await charger();
-    const autresParties = window.DevineAge ? window.DevineAge.etat.parties : 0;
-    if (e.parties > 0 || autresParties > 0) await D.Poki.pub();
+    if (D.partiesJouees() > 0) await D.Poki.pub(); // une pub entre deux parties, tous jeux confondus
     e.parties++;
     Object.assign(e, {
       mode, file: D.melanger(OBJETS.slice()), index: 0, saisie: "",

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Devine l'âge</title>
-  <meta name="claude:search" content="Site de jeux de devinettes en français : l'accueil affiche des cases colorées, une par jeu. Trois jeux sont jouables : Devine l'âge (photo d'une personne célèbre ou inconnue, on devine son âge avec un grand curseur), Devine le prix (vrais prix moyens Insee, pavé numérique) et Plus ou moins (deux cartes : pays les plus peuplés avec drapeaux, prix ou âge des stars ; 10 questions par partie, bonus de série). Style cartoon violet, rose, jaune et turquoise avec une mascotte, façon jeux Poki.">
+  <meta name="claude:search" content="Site de jeux de devinettes en français : l'accueil affiche des cases colorées, une par jeu. Quatre jeux sont jouables : Devine l'âge (photo d'une personne célèbre ou inconnue, on devine son âge avec un grand curseur), Devine le prix (vrais prix moyens Insee, pavé numérique) et Plus ou moins (deux cartes : pays les plus peuplés avec drapeaux, prix ou âge des stars ; 10 questions par partie, bonus de série) et Devine le drapeau (un grand drapeau, 4 noms de pays au choix, par continent selon l'ONU). Style cartoon violet, rose, jaune et turquoise avec une mascotte, façon jeux Poki.">
   <meta name="description" content="Devine l'âge des célébrités ! Un jeu rapide et coloré : sport, musique, cinéma, internet…">
   <meta name="theme-color" content="#6c3bf5">
   <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -309,6 +309,58 @@
       </div>
     </section>
 
+    <!-- Devine le drapeau : choix de la zone -->
+    <section id="ecran-drapeau" class="ecran" aria-label="Devine le drapeau">
+      <div class="barre-haut">
+        <button class="bouton bouton-blanc bouton-petit" type="button" data-action="accueil">← Accueil</button>
+        <h1>Devine le drapeau</h1>
+        <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
+      </div>
+      <p class="slogan">À quel pays est ce drapeau&nbsp;? 10 drapeaux par partie, 4 réponses au choix. Choisis ta zone&nbsp;:</p>
+      <div class="cases-categories cases-zones"></div>
+      <p class="petit source-prix drapeau-records"></p>
+    </section>
+
+    <!-- Devine le drapeau : partie -->
+    <section id="ecran-drapeau-jeu" class="ecran ecran-partie" aria-label="Partie de Devine le drapeau">
+      <div class="hud">
+        <div class="hud-gauche">
+          <span class="hud-mode"></span>
+          <span class="hud-progression" aria-live="off"></span>
+        </div>
+        <div class="hud-score"><span class="hud-score-valeur">0</span><small>points</small></div>
+        <div class="hud-droite">
+          <span class="combo" hidden></span>
+          <button class="icone-bouton bouton-pause-drapeau" type="button" aria-label="Pause"><img src="images/ui/pause.png" alt=""></button>
+          <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
+        </div>
+      </div>
+      <div class="quiz-drapeau">
+        <div class="cadre-drapeau">
+          <img class="image-drapeau" src="" alt="Drapeau à deviner">
+          <p class="bonus-vitesse" aria-hidden="true"></p>
+        </div>
+        <div class="zone-reponses">
+          <p class="question-drapeau">À quel pays est ce drapeau&nbsp;?</p>
+          <div class="reponses-drapeau" role="group" aria-label="Réponses possibles">
+            <button class="bouton reponse" type="button" data-reponse="0"><span class="touche" aria-hidden="true">1</span><span class="nom-reponse"></span></button>
+            <button class="bouton reponse" type="button" data-reponse="1"><span class="touche" aria-hidden="true">2</span><span class="nom-reponse"></span></button>
+            <button class="bouton reponse" type="button" data-reponse="2"><span class="touche" aria-hidden="true">3</span><span class="nom-reponse"></span></button>
+            <button class="bouton reponse" type="button" data-reponse="3"><span class="touche" aria-hidden="true">4</span><span class="nom-reponse"></span></button>
+          </div>
+          <p class="info-drapeau petit" aria-hidden="true"></p>
+        </div>
+      </div>
+      <p class="aide-clavier petit">Clavier : touches 1, 2, 3, 4 pour répondre · Échap pour la pause</p>
+      <div class="pause-fond" hidden>
+        <div class="boite" role="dialog" aria-modal="true" aria-labelledby="titre-pause-drapeau">
+          <h2 id="titre-pause-drapeau">Pause</h2>
+          <button class="bouton bouton-geant" type="button" data-drapeau-action="reprendre">Reprendre</button>
+          <button class="bouton bouton-blanc" type="button" data-drapeau-action="quitter">Quitter la partie</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Fin de partie -->
     <section id="ecran-fin" class="ecran" aria-label="Fin de partie">
       <div class="boite boite-fin">
@@ -356,7 +408,7 @@
         <ul class="liste-credits"></ul>
         <p><strong>Devine le prix</strong> : prix moyens de vente au détail en France métropolitaine publiés par l'<strong>Insee</strong> (novembre 2026). Photos issues de Wikimedia Commons :</p>
         <ul class="liste-credits liste-credits-prix"></ul>
-        <p><strong>Plus ou moins</strong> : population 2025 des pays d'après la <strong>Banque mondiale</strong> (Indicateurs du développement dans le monde, SP.POP.TOTL, licence CC BY 4.0). Drapeaux issus de Wikimedia Commons, pour la plupart dans le domaine public (le drapeau d'Oman est sous licence OGL-om 1.0).</p>
+        <p><strong>Plus ou moins</strong> et <strong>Devine le drapeau</strong> : population 2025 des pays d'après la <strong>Banque mondiale</strong> (Indicateurs du développement dans le monde, SP.POP.TOTL, licence CC BY 4.0). Continents : classement géographique M49 de la <strong>Division de statistique des Nations unies</strong>. Drapeaux issus de Wikimedia Commons, pour la plupart dans le domaine public (le drapeau d'Oman est sous licence OGL-om 1.0).</p>
       </div>
     </section>
 
@@ -390,5 +442,6 @@
   <script src="js/game.js"></script>
   <script src="js/prix.js"></script>
   <script src="js/plusmoins.js"></script>
+  <script src="js/drapeau.js"></script>
 </body>
 </html>

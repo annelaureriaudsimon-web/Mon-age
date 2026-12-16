@@ -1,6 +1,6 @@
 # Devine l'âge 🎂
 
-Un site de jeux « Devine… » en français. L'accueil affiche une case par jeu. Trois jeux sont jouables. **Devine l'âge** : on voit la photo et le nom d'une personne, et on devine l'âge qu'elle avait sur cette photo. **Devine le prix** : on voit un produit ou un service (un kilo de tomates, une heure de plombier, 1 000 litres de fioul…) et on tape son prix sur un pavé numérique ; ce sont les vrais prix moyens en France relevés par l'Insee. **Plus ou moins** : deux cartes côte à côte ; la valeur de la première est affichée, il faut dire si la deuxième est au-dessus ou en dessous (pays les plus peuplés, prix, âge des stars). Une partie dure 10 questions ; une erreur ne l'arrête pas, mais elle remet la série à zéro. Les autres cases (Devine le drapeau, Devine le pays, Le mot du jour, Devine le lieu, Devine le film, Devine l'animal, Devine le personnage) sont marquées « Bientôt ».
+Un site de jeux « Devine… » en français. L'accueil affiche une case par jeu. Quatre jeux sont jouables. **Devine l'âge** : on voit la photo et le nom d'une personne, et on devine l'âge qu'elle avait sur cette photo. **Devine le prix** : on voit un produit ou un service (un kilo de tomates, une heure de plombier, 1 000 litres de fioul…) et on tape son prix sur un pavé numérique ; ce sont les vrais prix moyens en France relevés par l'Insee. **Plus ou moins** : deux cartes côte à côte ; la valeur de la première est affichée, il faut dire si la deuxième est au-dessus ou en dessous (pays les plus peuplés, prix, âge des stars). Une partie dure 10 questions ; une erreur ne l'arrête pas, mais elle remet la série à zéro. **Devine le drapeau** : un grand drapeau et 4 noms de pays au choix, 10 drapeaux par partie, pour le monde entier ou un seul continent (classement de l'ONU) ; on gagne plus de points en répondant vite. Les autres cases (Devine le pays, Le mot du jour, Devine le lieu, Devine le film, Devine l'animal, Devine le personnage) sont marquées « Bientôt ».
 Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, téléphone et tablette.
 
 - **120 personnes**, 60 femmes et 60 hommes, de toutes nationalités, en deux grands choix. **Personnes célèbres** : on choisit ensuite une catégorie (Tous, Sport, Musique, Cinéma et télé, Internet, Divers ou Personnages historiques, c'est-à-dire de grandes figures de l'histoire avec une photo de leur époque). **Inconnus** : la partie se lance tout de suite, avec des personnes réelles mais peu connues (il faut deviner rien qu'au visage).
@@ -20,7 +20,8 @@ Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, 
 | `js/game.js` | L'accueil, Devine l'âge et les outils communs (sons, badges, écran de fin, Poki) |
 | `js/prix.js` | Devine le prix |
 | `js/plusmoins.js` | Plus ou moins |
-| `data/pays.json` | Les 193 pays de Plus ou moins : nom, population 2025 (Banque mondiale), drapeau, licence (copie automatique dans `data/pays.js`) |
+| `js/drapeau.js` | Devine le drapeau |
+| `data/pays.json` | Les 193 pays de Plus ou moins et de Devine le drapeau : nom, population 2025 (Banque mondiale), continent (ONU), drapeau, licence (copie automatique dans `data/pays.js`) |
 | `data/prix.json` | Les objets de Devine le prix : nom, quantité, prix moyen Insee, numéro de série Insee, photo, auteur, licence (copie automatique dans `data/prix.js`) |
 | `data/personnalites.json` | La liste des personnalités : nom, catégorie, date de naissance, description, identifiant Wikidata, photo, date de la photo, auteur, licence, lien |
 | `data/personnalites.js` | Une copie automatique de la liste. Elle sert quand on ouvre `index.html` sans serveur. |
@@ -102,6 +103,7 @@ Tout est préparé dans **POKI.md** : le texte de présentation, la liste des fi
 - [ ] Après une partie, le meilleur score et les badges sont toujours là quand on recharge la page.
 - [ ] L'écran Crédits liste bien toutes les photos.
 - [ ] Plus ou moins : les 3 thèmes se lancent ; flèche haut = plus, flèche bas = moins ; la partie s'arrête après 10 questions, même avec des erreurs.
+- [ ] Devine le drapeau : les 6 zones se lancent ; les touches 1 à 4 répondent ; la bonne réponse s'affiche en vert après une erreur.
 
 **Sur téléphone (en portrait puis en paysage)**
 - [ ] Le jeu remplit tout l'écran, sans bande blanche ni défilement.
@@ -120,6 +122,7 @@ Tout est préparé dans **POKI.md** : le texte de présentation, la liste des fi
 - Dates de naissance : Wikidata (CC0).
 - Populations des pays : Banque mondiale, Indicateurs du développement dans le monde (SP.POP.TOTL), année 2025, licence CC BY 4.0.
 - Drapeaux : Wikimedia Commons, domaine public (drapeau d'Oman : licence OGL-om 1.0).
+- Continents : classement géographique M49 de la Division de statistique des Nations unies (le Kosovo, absent de cette liste, est rangé en Europe).
 - Photos : Wikimedia Commons. Chaque auteur et chaque licence sont listés dans le jeu (écran **Crédits**) et dans `data/personnalites.json`.
 - Police Fredoka : SIL Open Font License (`fonts/OFL.txt`).
 - Icônes : Kenney (kenney.nl), CC0 (`images/ui/LICENCE-Kenney.txt`). Le cœur et la mascotte ont été dessinés pour le jeu.

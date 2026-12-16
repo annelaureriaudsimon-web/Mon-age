@@ -9,7 +9,8 @@
     "drapeau": "images/drapeaux/ao.webp",
     "drapeau_source": "Flag of Angola.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Angola.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Angola.svg",
+    "continent": "Afrique"
   },
   {
     "id": "al",
@@ -21,7 +22,8 @@
     "drapeau": "images/drapeaux/al.webp",
     "drapeau_source": "Flag of Albania.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Albania.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Albania.svg",
+    "continent": "Europe"
   },
   {
     "id": "ad",
@@ -33,7 +35,8 @@
     "drapeau": "images/drapeaux/ad.webp",
     "drapeau_source": "Flag of Andorra.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Andorra.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Andorra.svg",
+    "continent": "Europe"
   },
   {
     "id": "ae",
@@ -45,7 +48,8 @@
     "drapeau": "images/drapeaux/ae.webp",
     "drapeau_source": "Flag of the United Arab Emirates.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Emirates.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Emirates.svg",
+    "continent": "Asie"
   },
   {
     "id": "ar",
@@ -57,7 +61,8 @@
     "drapeau": "images/drapeaux/ar.webp",
     "drapeau_source": "Flag of Argentina.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Argentina.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Argentina.svg",
+    "continent": "Amériques"
   },
   {
     "id": "am",
@@ -69,7 +74,8 @@
     "drapeau": "images/drapeaux/am.webp",
     "drapeau_source": "Flag of Armenia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Armenia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Armenia.svg",
+    "continent": "Asie"
   },
   {
     "id": "ag",
@@ -81,7 +87,8 @@
     "drapeau": "images/drapeaux/ag.webp",
     "drapeau_source": "Flag of Antigua and Barbuda.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Antigua_and_Barbuda.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Antigua_and_Barbuda.svg",
+    "continent": "Amériques"
   },
   {
     "id": "au",
@@ -93,7 +100,8 @@
     "drapeau": "images/drapeaux/au.webp",
     "drapeau_source": "Flag of Australia (converted).svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg",
+    "continent": "Océanie"
   },
   {
     "id": "at",
@@ -105,7 +113,8 @@
     "drapeau": "images/drapeaux/at.webp",
     "drapeau_source": "Flag of Austria.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Austria.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Austria.svg",
+    "continent": "Europe"
   },
   {
     "id": "az",
@@ -117,7 +126,8 @@
     "drapeau": "images/drapeaux/az.webp",
     "drapeau_source": "Flag of Azerbaijan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Azerbaijan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Azerbaijan.svg",
+    "continent": "Asie"
   },
   {
     "id": "bi",
@@ -129,7 +139,8 @@
     "drapeau": "images/drapeaux/bi.webp",
     "drapeau_source": "Flag of Burundi.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Burundi.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Burundi.svg",
+    "continent": "Afrique"
   },
   {
     "id": "be",
@@ -141,7 +152,8 @@
     "drapeau": "images/drapeaux/be.webp",
     "drapeau_source": "Flag of Belgium.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Belgium.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Belgium.svg",
+    "continent": "Europe"
   },
   {
     "id": "bj",
@@ -153,7 +165,8 @@
     "drapeau": "images/drapeaux/bj.webp",
     "drapeau_source": "Flag of Benin.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Benin.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Benin.svg",
+    "continent": "Afrique"
   },
   {
     "id": "bf",
@@ -165,7 +178,8 @@
     "drapeau": "images/drapeaux/bf.webp",
     "drapeau_source": "Flag of Burkina Faso.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Burkina_Faso.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Burkina_Faso.svg",
+    "continent": "Afrique"
   },
   {
     "id": "bd",
@@ -177,7 +191,8 @@
     "drapeau": "images/drapeaux/bd.webp",
     "drapeau_source": "Flag of Bangladesh.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bangladesh.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bangladesh.svg",
+    "continent": "Asie"
   },
   {
     "id": "bg",
@@ -189,7 +204,8 @@
     "drapeau": "images/drapeaux/bg.webp",
     "drapeau_source": "Flag of Bulgaria.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria.svg",
+    "continent": "Europe"
   },
   {
     "id": "bh",
@@ -201,7 +217,8 @@
     "drapeau": "images/drapeaux/bh.webp",
     "drapeau_source": "Flag of Bahrain.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bahrain.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bahrain.svg",
+    "continent": "Asie"
   },
   {
     "id": "bs",
@@ -213,7 +230,8 @@
     "drapeau": "images/drapeaux/bs.webp",
     "drapeau_source": "Flag of the Bahamas.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Bahamas.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Bahamas.svg",
+    "continent": "Amériques"
   },
   {
     "id": "ba",
@@ -225,7 +243,8 @@
     "drapeau": "images/drapeaux/ba.webp",
     "drapeau_source": "Flag of Bosnia and Herzegovina.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bosnia_and_Herzegovina.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bosnia_and_Herzegovina.svg",
+    "continent": "Europe"
   },
   {
     "id": "by",
@@ -237,7 +256,8 @@
     "drapeau": "images/drapeaux/by.webp",
     "drapeau_source": "Flag of Belarus.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Belarus.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Belarus.svg",
+    "continent": "Europe"
   },
   {
     "id": "bz",
@@ -249,7 +269,8 @@
     "drapeau": "images/drapeaux/bz.webp",
     "drapeau_source": "Flag of Belize.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Belize.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Belize.svg",
+    "continent": "Amériques"
   },
   {
     "id": "bo",
@@ -261,7 +282,8 @@
     "drapeau": "images/drapeaux/bo.webp",
     "drapeau_source": "Flag of Bolivia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bolivia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bolivia.svg",
+    "continent": "Amériques"
   },
   {
     "id": "br",
@@ -273,7 +295,8 @@
     "drapeau": "images/drapeaux/br.webp",
     "drapeau_source": "Flag of Brazil.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg",
+    "continent": "Amériques"
   },
   {
     "id": "bb",
@@ -285,7 +308,8 @@
     "drapeau": "images/drapeaux/bb.webp",
     "drapeau_source": "Flag of Barbados.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Barbados.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Barbados.svg",
+    "continent": "Amériques"
   },
   {
     "id": "bn",
@@ -297,7 +321,8 @@
     "drapeau": "images/drapeaux/bn.webp",
     "drapeau_source": "Flag of Brunei.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Brunei.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Brunei.svg",
+    "continent": "Asie"
   },
   {
     "id": "bt",
@@ -309,7 +334,8 @@
     "drapeau": "images/drapeaux/bt.webp",
     "drapeau_source": "Flag of Bhutan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bhutan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Bhutan.svg",
+    "continent": "Asie"
   },
   {
     "id": "bw",
@@ -321,7 +347,8 @@
     "drapeau": "images/drapeaux/bw.webp",
     "drapeau_source": "Flag of Botswana.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Botswana.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Botswana.svg",
+    "continent": "Afrique"
   },
   {
     "id": "cf",
@@ -333,7 +360,8 @@
     "drapeau": "images/drapeaux/cf.webp",
     "drapeau_source": "Flag of the Central African Republic.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Central_African_Republic.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Central_African_Republic.svg",
+    "continent": "Afrique"
   },
   {
     "id": "ca",
@@ -345,7 +373,8 @@
     "drapeau": "images/drapeaux/ca.webp",
     "drapeau_source": "Flag of Canada (Pantone).svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(Pantone).svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Canada_(Pantone).svg",
+    "continent": "Amériques"
   },
   {
     "id": "ch",
@@ -357,7 +386,8 @@
     "drapeau": "images/drapeaux/ch.webp",
     "drapeau_source": "Flag of Switzerland.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland.svg",
+    "continent": "Europe"
   },
   {
     "id": "cl",
@@ -369,7 +399,8 @@
     "drapeau": "images/drapeaux/cl.webp",
     "drapeau_source": "Flag of Chile.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg",
+    "continent": "Amériques"
   },
   {
     "id": "cn",
@@ -381,7 +412,8 @@
     "drapeau": "images/drapeaux/cn.webp",
     "drapeau_source": "Flag of the People's Republic of China.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_People's_Republic_of_China.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_People's_Republic_of_China.svg",
+    "continent": "Asie"
   },
   {
     "id": "ci",
@@ -393,7 +425,8 @@
     "drapeau": "images/drapeaux/ci.webp",
     "drapeau_source": "Flag of Côte d'Ivoire.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_C%C3%B4te_d'Ivoire.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_C%C3%B4te_d'Ivoire.svg",
+    "continent": "Afrique"
   },
   {
     "id": "cm",
@@ -405,7 +438,8 @@
     "drapeau": "images/drapeaux/cm.webp",
     "drapeau_source": "Flag of Cameroon.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Cameroon.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Cameroon.svg",
+    "continent": "Afrique"
   },
   {
     "id": "cd",
@@ -417,7 +451,8 @@
     "drapeau": "images/drapeaux/cd.webp",
     "drapeau_source": "Flag of the Democratic Republic of the Congo.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Democratic_Republic_of_the_Congo.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Democratic_Republic_of_the_Congo.svg",
+    "continent": "Afrique"
   },
   {
     "id": "cg",
@@ -429,7 +464,8 @@
     "drapeau": "images/drapeaux/cg.webp",
     "drapeau_source": "Flag of the Republic of the Congo.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_the_Congo.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_the_Congo.svg",
+    "continent": "Afrique"
   },
   {
     "id": "co",
@@ -441,7 +477,8 @@
     "drapeau": "images/drapeaux/co.webp",
     "drapeau_source": "Flag of Colombia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Colombia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Colombia.svg",
+    "continent": "Amériques"
   },
   {
     "id": "km",
@@ -453,7 +490,8 @@
     "drapeau": "images/drapeaux/km.webp",
     "drapeau_source": "Flag of the Comoros.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Comoros.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Comoros.svg",
+    "continent": "Afrique"
   },
   {
     "id": "cv",
@@ -465,7 +503,8 @@
     "drapeau": "images/drapeaux/cv.webp",
     "drapeau_source": "Flag of Cape Verde (10-17).svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Cape_Verde_(10-17).svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Cape_Verde_(10-17).svg",
+    "continent": "Afrique"
   },
   {
     "id": "cr",
@@ -477,7 +516,8 @@
     "drapeau": "images/drapeaux/cr.webp",
     "drapeau_source": "Flag of Costa Rica.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Costa_Rica.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Costa_Rica.svg",
+    "continent": "Amériques"
   },
   {
     "id": "cu",
@@ -489,7 +529,8 @@
     "drapeau": "images/drapeaux/cu.webp",
     "drapeau_source": "Flag of Cuba.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Cuba.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Cuba.svg",
+    "continent": "Amériques"
   },
   {
     "id": "cy",
@@ -501,7 +542,8 @@
     "drapeau": "images/drapeaux/cy.webp",
     "drapeau_source": "Flag of Cyprus.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Cyprus.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Cyprus.svg",
+    "continent": "Asie"
   },
   {
     "id": "cz",
@@ -513,7 +555,8 @@
     "drapeau": "images/drapeaux/cz.webp",
     "drapeau_source": "Flag of the Czech Republic.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg",
+    "continent": "Europe"
   },
   {
     "id": "de",
@@ -525,7 +568,8 @@
     "drapeau": "images/drapeaux/de.webp",
     "drapeau_source": "Flag of Germany.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg",
+    "continent": "Europe"
   },
   {
     "id": "dj",
@@ -537,7 +581,8 @@
     "drapeau": "images/drapeaux/dj.webp",
     "drapeau_source": "Flag of Djibouti.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Djibouti.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Djibouti.svg",
+    "continent": "Afrique"
   },
   {
     "id": "dm",
@@ -549,7 +594,8 @@
     "drapeau": "images/drapeaux/dm.webp",
     "drapeau_source": "Flag of Dominica.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Dominica.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Dominica.svg",
+    "continent": "Amériques"
   },
   {
     "id": "do",
@@ -561,7 +607,8 @@
     "drapeau": "images/drapeaux/do.webp",
     "drapeau_source": "Flag of the Dominican Republic.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dominican_Republic.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dominican_Republic.svg",
+    "continent": "Amériques"
   },
   {
     "id": "dz",
@@ -573,7 +620,8 @@
     "drapeau": "images/drapeaux/dz.webp",
     "drapeau_source": "Flag of Algeria.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Algeria.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Algeria.svg",
+    "continent": "Afrique"
   },
   {
     "id": "ec",
@@ -585,7 +633,8 @@
     "drapeau": "images/drapeaux/ec.webp",
     "drapeau_source": "Flag of Ecuador.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Ecuador.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Ecuador.svg",
+    "continent": "Amériques"
   },
   {
     "id": "eg",
@@ -597,7 +646,8 @@
     "drapeau": "images/drapeaux/eg.webp",
     "drapeau_source": "Flag of Egypt.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg",
+    "continent": "Afrique"
   },
   {
     "id": "er",
@@ -609,7 +659,8 @@
     "drapeau": "images/drapeaux/er.webp",
     "drapeau_source": "Flag of Eritrea.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Eritrea.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Eritrea.svg",
+    "continent": "Afrique"
   },
   {
     "id": "es",
@@ -621,7 +672,8 @@
     "drapeau": "images/drapeaux/es.webp",
     "drapeau_source": "Flag of Spain.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg",
+    "continent": "Europe"
   },
   {
     "id": "ee",
@@ -633,7 +685,8 @@
     "drapeau": "images/drapeaux/ee.webp",
     "drapeau_source": "Flag of Estonia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Estonia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Estonia.svg",
+    "continent": "Europe"
   },
   {
     "id": "et",
@@ -645,7 +698,8 @@
     "drapeau": "images/drapeaux/et.webp",
     "drapeau_source": "Flag of Ethiopia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia.svg",
+    "continent": "Afrique"
   },
   {
     "id": "fi",
@@ -657,7 +711,8 @@
     "drapeau": "images/drapeaux/fi.webp",
     "drapeau_source": "Flag of Finland.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Finland.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Finland.svg",
+    "continent": "Europe"
   },
   {
     "id": "fj",
@@ -669,7 +724,8 @@
     "drapeau": "images/drapeaux/fj.webp",
     "drapeau_source": "Flag of Fiji.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Fiji.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Fiji.svg",
+    "continent": "Océanie"
   },
   {
     "id": "fr",
@@ -681,7 +737,8 @@
     "drapeau": "images/drapeaux/fr.webp",
     "drapeau_source": "Flag of France.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg",
+    "continent": "Europe"
   },
   {
     "id": "fm",
@@ -693,7 +750,8 @@
     "drapeau": "images/drapeaux/fm.webp",
     "drapeau_source": "Flag of the Federated States of Micronesia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Federated_States_of_Micronesia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Federated_States_of_Micronesia.svg",
+    "continent": "Océanie"
   },
   {
     "id": "ga",
@@ -705,7 +763,8 @@
     "drapeau": "images/drapeaux/ga.webp",
     "drapeau_source": "Flag of Gabon.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Gabon.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Gabon.svg",
+    "continent": "Afrique"
   },
   {
     "id": "gb",
@@ -717,7 +776,8 @@
     "drapeau": "images/drapeaux/gb.webp",
     "drapeau_source": "Flag of the United Kingdom (3-5).svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg",
+    "continent": "Europe"
   },
   {
     "id": "ge",
@@ -729,7 +789,8 @@
     "drapeau": "images/drapeaux/ge.webp",
     "drapeau_source": "Flag of Georgia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Georgia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Georgia.svg",
+    "continent": "Asie"
   },
   {
     "id": "gh",
@@ -741,7 +802,8 @@
     "drapeau": "images/drapeaux/gh.webp",
     "drapeau_source": "Flag of Ghana.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Ghana.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Ghana.svg",
+    "continent": "Afrique"
   },
   {
     "id": "gn",
@@ -753,7 +815,8 @@
     "drapeau": "images/drapeaux/gn.webp",
     "drapeau_source": "Flag of Guinea.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Guinea.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Guinea.svg",
+    "continent": "Afrique"
   },
   {
     "id": "gm",
@@ -765,7 +828,8 @@
     "drapeau": "images/drapeaux/gm.webp",
     "drapeau_source": "Flag of The Gambia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_The_Gambia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_The_Gambia.svg",
+    "continent": "Afrique"
   },
   {
     "id": "gw",
@@ -777,7 +841,8 @@
     "drapeau": "images/drapeaux/gw.webp",
     "drapeau_source": "Flag of Guinea-Bissau.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Guinea-Bissau.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Guinea-Bissau.svg",
+    "continent": "Afrique"
   },
   {
     "id": "gq",
@@ -789,7 +854,8 @@
     "drapeau": "images/drapeaux/gq.webp",
     "drapeau_source": "Flag of Equatorial Guinea.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Equatorial_Guinea.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Equatorial_Guinea.svg",
+    "continent": "Afrique"
   },
   {
     "id": "gr",
@@ -801,7 +867,8 @@
     "drapeau": "images/drapeaux/gr.webp",
     "drapeau_source": "Flag of Greece.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg",
+    "continent": "Europe"
   },
   {
     "id": "gd",
@@ -813,7 +880,8 @@
     "drapeau": "images/drapeaux/gd.webp",
     "drapeau_source": "Flag of Grenada.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Grenada.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Grenada.svg",
+    "continent": "Amériques"
   },
   {
     "id": "gt",
@@ -825,7 +893,8 @@
     "drapeau": "images/drapeaux/gt.webp",
     "drapeau_source": "Flag of Guatemala.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Guatemala.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Guatemala.svg",
+    "continent": "Amériques"
   },
   {
     "id": "gy",
@@ -837,7 +906,8 @@
     "drapeau": "images/drapeaux/gy.webp",
     "drapeau_source": "Flag of Guyana.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Guyana.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Guyana.svg",
+    "continent": "Amériques"
   },
   {
     "id": "hn",
@@ -849,7 +919,8 @@
     "drapeau": "images/drapeaux/hn.webp",
     "drapeau_source": "Flag of Honduras (1949–2022, 2026–present).svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Honduras_(1949%E2%80%932022%2C_2026%E2%80%93present).svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Honduras_(1949%E2%80%932022%2C_2026%E2%80%93present).svg",
+    "continent": "Amériques"
   },
   {
     "id": "hr",
@@ -861,7 +932,8 @@
     "drapeau": "images/drapeaux/hr.webp",
     "drapeau_source": "Flag of Croatia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg",
+    "continent": "Europe"
   },
   {
     "id": "ht",
@@ -873,7 +945,8 @@
     "drapeau": "images/drapeaux/ht.webp",
     "drapeau_source": "Flag of Haiti.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Haiti.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Haiti.svg",
+    "continent": "Amériques"
   },
   {
     "id": "hu",
@@ -885,7 +958,8 @@
     "drapeau": "images/drapeaux/hu.webp",
     "drapeau_source": "Flag of Hungary.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary.svg",
+    "continent": "Europe"
   },
   {
     "id": "id",
@@ -897,7 +971,8 @@
     "drapeau": "images/drapeaux/id.webp",
     "drapeau_source": "Flag of Indonesia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Indonesia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Indonesia.svg",
+    "continent": "Asie"
   },
   {
     "id": "in",
@@ -909,7 +984,8 @@
     "drapeau": "images/drapeaux/in.webp",
     "drapeau_source": "Flag of India.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_India.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_India.svg",
+    "continent": "Asie"
   },
   {
     "id": "ie",
@@ -921,7 +997,8 @@
     "drapeau": "images/drapeaux/ie.webp",
     "drapeau_source": "Flag of Ireland.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg",
+    "continent": "Europe"
   },
   {
     "id": "ir",
@@ -933,7 +1010,8 @@
     "drapeau": "images/drapeaux/ir.webp",
     "drapeau_source": "Flag of Iran.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Iran.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Iran.svg",
+    "continent": "Asie"
   },
   {
     "id": "iq",
@@ -945,7 +1023,8 @@
     "drapeau": "images/drapeaux/iq.webp",
     "drapeau_source": "Flag of Iraq.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Iraq.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Iraq.svg",
+    "continent": "Asie"
   },
   {
     "id": "is",
@@ -957,7 +1036,8 @@
     "drapeau": "images/drapeaux/is.webp",
     "drapeau_source": "Flag of Iceland.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Iceland.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Iceland.svg",
+    "continent": "Europe"
   },
   {
     "id": "il",
@@ -969,7 +1049,8 @@
     "drapeau": "images/drapeaux/il.webp",
     "drapeau_source": "Flag of Israel.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Israel.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Israel.svg",
+    "continent": "Asie"
   },
   {
     "id": "it",
@@ -981,7 +1062,8 @@
     "drapeau": "images/drapeaux/it.webp",
     "drapeau_source": "Flag of Italy.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg",
+    "continent": "Europe"
   },
   {
     "id": "jm",
@@ -993,7 +1075,8 @@
     "drapeau": "images/drapeaux/jm.webp",
     "drapeau_source": "Flag of Jamaica.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Jamaica.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Jamaica.svg",
+    "continent": "Amériques"
   },
   {
     "id": "jo",
@@ -1005,7 +1088,8 @@
     "drapeau": "images/drapeaux/jo.webp",
     "drapeau_source": "Flag of Jordan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Jordan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Jordan.svg",
+    "continent": "Asie"
   },
   {
     "id": "jp",
@@ -1017,7 +1101,8 @@
     "drapeau": "images/drapeaux/jp.webp",
     "drapeau_source": "Flag of Japan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg",
+    "continent": "Asie"
   },
   {
     "id": "kz",
@@ -1029,7 +1114,8 @@
     "drapeau": "images/drapeaux/kz.webp",
     "drapeau_source": "Flag of Kazakhstan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kazakhstan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kazakhstan.svg",
+    "continent": "Asie"
   },
   {
     "id": "ke",
@@ -1041,7 +1127,8 @@
     "drapeau": "images/drapeaux/ke.webp",
     "drapeau_source": "Flag of Kenya.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kenya.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kenya.svg",
+    "continent": "Afrique"
   },
   {
     "id": "kg",
@@ -1053,7 +1140,8 @@
     "drapeau": "images/drapeaux/kg.webp",
     "drapeau_source": "Flag of Kyrgyzstan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kyrgyzstan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kyrgyzstan.svg",
+    "continent": "Asie"
   },
   {
     "id": "kh",
@@ -1065,7 +1153,8 @@
     "drapeau": "images/drapeaux/kh.webp",
     "drapeau_source": "Flag of Cambodia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Cambodia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Cambodia.svg",
+    "continent": "Asie"
   },
   {
     "id": "ki",
@@ -1077,7 +1166,8 @@
     "drapeau": "images/drapeaux/ki.webp",
     "drapeau_source": "Flag of Kiribati.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kiribati.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kiribati.svg",
+    "continent": "Océanie"
   },
   {
     "id": "kn",
@@ -1089,7 +1179,8 @@
     "drapeau": "images/drapeaux/kn.webp",
     "drapeau_source": "Flag of Saint Kitts and Nevis.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Kitts_and_Nevis.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Kitts_and_Nevis.svg",
+    "continent": "Amériques"
   },
   {
     "id": "kr",
@@ -1101,7 +1192,8 @@
     "drapeau": "images/drapeaux/kr.webp",
     "drapeau_source": "Flag of South Korea.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg",
+    "continent": "Asie"
   },
   {
     "id": "kw",
@@ -1113,7 +1205,8 @@
     "drapeau": "images/drapeaux/kw.webp",
     "drapeau_source": "Flag of Kuwait.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kuwait.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kuwait.svg",
+    "continent": "Asie"
   },
   {
     "id": "la",
@@ -1125,7 +1218,8 @@
     "drapeau": "images/drapeaux/la.webp",
     "drapeau_source": "Flag of Laos.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Laos.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Laos.svg",
+    "continent": "Asie"
   },
   {
     "id": "lb",
@@ -1137,7 +1231,8 @@
     "drapeau": "images/drapeaux/lb.webp",
     "drapeau_source": "Flag of Lebanon.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Lebanon.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Lebanon.svg",
+    "continent": "Asie"
   },
   {
     "id": "lr",
@@ -1149,7 +1244,8 @@
     "drapeau": "images/drapeaux/lr.webp",
     "drapeau_source": "Flag of Liberia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Liberia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Liberia.svg",
+    "continent": "Afrique"
   },
   {
     "id": "ly",
@@ -1161,7 +1257,8 @@
     "drapeau": "images/drapeaux/ly.webp",
     "drapeau_source": "Flag of Libya.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Libya.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Libya.svg",
+    "continent": "Afrique"
   },
   {
     "id": "lc",
@@ -1173,7 +1270,8 @@
     "drapeau": "images/drapeaux/lc.webp",
     "drapeau_source": "Flag of Saint Lucia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Lucia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Lucia.svg",
+    "continent": "Amériques"
   },
   {
     "id": "li",
@@ -1185,7 +1283,8 @@
     "drapeau": "images/drapeaux/li.webp",
     "drapeau_source": "Flag of Liechtenstein.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Liechtenstein.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Liechtenstein.svg",
+    "continent": "Europe"
   },
   {
     "id": "lk",
@@ -1197,7 +1296,8 @@
     "drapeau": "images/drapeaux/lk.webp",
     "drapeau_source": "Flag of Sri Lanka.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Sri_Lanka.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Sri_Lanka.svg",
+    "continent": "Asie"
   },
   {
     "id": "ls",
@@ -1209,7 +1309,8 @@
     "drapeau": "images/drapeaux/ls.webp",
     "drapeau_source": "Flag of Lesotho.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Lesotho.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Lesotho.svg",
+    "continent": "Afrique"
   },
   {
     "id": "lt",
@@ -1221,7 +1322,8 @@
     "drapeau": "images/drapeaux/lt.webp",
     "drapeau_source": "Flag of Lithuania.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Lithuania.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Lithuania.svg",
+    "continent": "Europe"
   },
   {
     "id": "lu",
@@ -1233,7 +1335,8 @@
     "drapeau": "images/drapeaux/lu.webp",
     "drapeau_source": "Flag of Luxembourg.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Luxembourg.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Luxembourg.svg",
+    "continent": "Europe"
   },
   {
     "id": "lv",
@@ -1245,7 +1348,8 @@
     "drapeau": "images/drapeaux/lv.webp",
     "drapeau_source": "Flag of Latvia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Latvia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Latvia.svg",
+    "continent": "Europe"
   },
   {
     "id": "ma",
@@ -1257,7 +1361,8 @@
     "drapeau": "images/drapeaux/ma.webp",
     "drapeau_source": "Flag of Morocco.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg",
+    "continent": "Afrique"
   },
   {
     "id": "mc",
@@ -1269,7 +1374,8 @@
     "drapeau": "images/drapeaux/mc.webp",
     "drapeau_source": "Flag of Monaco.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Monaco.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Monaco.svg",
+    "continent": "Europe"
   },
   {
     "id": "md",
@@ -1281,7 +1387,8 @@
     "drapeau": "images/drapeaux/md.webp",
     "drapeau_source": "Flag of Moldova.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Moldova.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Moldova.svg",
+    "continent": "Europe"
   },
   {
     "id": "mg",
@@ -1293,7 +1400,8 @@
     "drapeau": "images/drapeaux/mg.webp",
     "drapeau_source": "Flag of Madagascar.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Madagascar.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Madagascar.svg",
+    "continent": "Afrique"
   },
   {
     "id": "mv",
@@ -1305,7 +1413,8 @@
     "drapeau": "images/drapeaux/mv.webp",
     "drapeau_source": "Flag of Maldives.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Maldives.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Maldives.svg",
+    "continent": "Asie"
   },
   {
     "id": "mx",
@@ -1317,7 +1426,8 @@
     "drapeau": "images/drapeaux/mx.webp",
     "drapeau_source": "Flag of Mexico.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg",
+    "continent": "Amériques"
   },
   {
     "id": "mh",
@@ -1329,7 +1439,8 @@
     "drapeau": "images/drapeaux/mh.webp",
     "drapeau_source": "Flag of the Marshall Islands.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Marshall_Islands.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Marshall_Islands.svg",
+    "continent": "Océanie"
   },
   {
     "id": "mk",
@@ -1341,7 +1452,8 @@
     "drapeau": "images/drapeaux/mk.webp",
     "drapeau_source": "Flag of North Macedonia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Macedonia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Macedonia.svg",
+    "continent": "Europe"
   },
   {
     "id": "ml",
@@ -1353,7 +1465,8 @@
     "drapeau": "images/drapeaux/ml.webp",
     "drapeau_source": "Flag of Mali.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mali.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mali.svg",
+    "continent": "Afrique"
   },
   {
     "id": "mt",
@@ -1365,7 +1478,8 @@
     "drapeau": "images/drapeaux/mt.webp",
     "drapeau_source": "Flag of Malta.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Malta.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Malta.svg",
+    "continent": "Europe"
   },
   {
     "id": "mm",
@@ -1377,7 +1491,8 @@
     "drapeau": "images/drapeaux/mm.webp",
     "drapeau_source": "Flag of Myanmar.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Myanmar.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Myanmar.svg",
+    "continent": "Asie"
   },
   {
     "id": "me",
@@ -1389,7 +1504,8 @@
     "drapeau": "images/drapeaux/me.webp",
     "drapeau_source": "Flag of Montenegro.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Montenegro.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Montenegro.svg",
+    "continent": "Europe"
   },
   {
     "id": "mn",
@@ -1401,7 +1517,8 @@
     "drapeau": "images/drapeaux/mn.webp",
     "drapeau_source": "Flag of Mongolia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia.svg",
+    "continent": "Asie"
   },
   {
     "id": "mz",
@@ -1413,7 +1530,8 @@
     "drapeau": "images/drapeaux/mz.webp",
     "drapeau_source": "Flag of Mozambique.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mozambique.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mozambique.svg",
+    "continent": "Afrique"
   },
   {
     "id": "mr",
@@ -1425,7 +1543,8 @@
     "drapeau": "images/drapeaux/mr.webp",
     "drapeau_source": "Flag of Mauritania.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritania.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritania.svg",
+    "continent": "Afrique"
   },
   {
     "id": "mu",
@@ -1437,7 +1556,8 @@
     "drapeau": "images/drapeaux/mu.webp",
     "drapeau_source": "Flag of Mauritius.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritius.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritius.svg",
+    "continent": "Afrique"
   },
   {
     "id": "mw",
@@ -1449,7 +1569,8 @@
     "drapeau": "images/drapeaux/mw.webp",
     "drapeau_source": "Flag of Malawi.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Malawi.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Malawi.svg",
+    "continent": "Afrique"
   },
   {
     "id": "my",
@@ -1461,7 +1582,8 @@
     "drapeau": "images/drapeaux/my.webp",
     "drapeau_source": "Flag of Malaysia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Malaysia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Malaysia.svg",
+    "continent": "Asie"
   },
   {
     "id": "na",
@@ -1473,7 +1595,8 @@
     "drapeau": "images/drapeaux/na.webp",
     "drapeau_source": "Flag of Namibia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Namibia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Namibia.svg",
+    "continent": "Afrique"
   },
   {
     "id": "ne",
@@ -1485,7 +1608,8 @@
     "drapeau": "images/drapeaux/ne.webp",
     "drapeau_source": "Flag of Niger.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Niger.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Niger.svg",
+    "continent": "Afrique"
   },
   {
     "id": "ng",
@@ -1497,7 +1621,8 @@
     "drapeau": "images/drapeaux/ng.webp",
     "drapeau_source": "Flag of Nigeria.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg",
+    "continent": "Afrique"
   },
   {
     "id": "ni",
@@ -1509,7 +1634,8 @@
     "drapeau": "images/drapeaux/ni.webp",
     "drapeau_source": "Flag of Nicaragua.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Nicaragua.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Nicaragua.svg",
+    "continent": "Amériques"
   },
   {
     "id": "nl",
@@ -1521,7 +1647,8 @@
     "drapeau": "images/drapeaux/nl.webp",
     "drapeau_source": "Flag of the Netherlands.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg",
+    "continent": "Europe"
   },
   {
     "id": "no",
@@ -1533,7 +1660,8 @@
     "drapeau": "images/drapeaux/no.webp",
     "drapeau_source": "Flag of Norway.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg",
+    "continent": "Europe"
   },
   {
     "id": "np",
@@ -1545,7 +1673,8 @@
     "drapeau": "images/drapeaux/np.webp",
     "drapeau_source": "Flag of Nepal.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Nepal.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Nepal.svg",
+    "continent": "Asie"
   },
   {
     "id": "nr",
@@ -1557,7 +1686,8 @@
     "drapeau": "images/drapeaux/nr.webp",
     "drapeau_source": "Flag of Nauru.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Nauru.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Nauru.svg",
+    "continent": "Océanie"
   },
   {
     "id": "nz",
@@ -1569,7 +1699,8 @@
     "drapeau": "images/drapeaux/nz.webp",
     "drapeau_source": "Flag of New Zealand.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg",
+    "continent": "Océanie"
   },
   {
     "id": "om",
@@ -1581,7 +1712,8 @@
     "drapeau": "images/drapeaux/om.webp",
     "drapeau_source": "Flag of Oman.svg",
     "licence": "OGL-om 1.0",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg",
+    "continent": "Asie"
   },
   {
     "id": "pk",
@@ -1593,7 +1725,8 @@
     "drapeau": "images/drapeaux/pk.webp",
     "drapeau_source": "Flag of Pakistan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Pakistan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Pakistan.svg",
+    "continent": "Asie"
   },
   {
     "id": "pa",
@@ -1605,7 +1738,8 @@
     "drapeau": "images/drapeaux/pa.webp",
     "drapeau_source": "Flag of Panama.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Panama.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Panama.svg",
+    "continent": "Amériques"
   },
   {
     "id": "pe",
@@ -1617,7 +1751,8 @@
     "drapeau": "images/drapeaux/pe.webp",
     "drapeau_source": "Flag of Peru.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Peru.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Peru.svg",
+    "continent": "Amériques"
   },
   {
     "id": "ph",
@@ -1629,7 +1764,8 @@
     "drapeau": "images/drapeaux/ph.webp",
     "drapeau_source": "Flag of the Philippines.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines.svg",
+    "continent": "Asie"
   },
   {
     "id": "pw",
@@ -1641,7 +1777,8 @@
     "drapeau": "images/drapeaux/pw.webp",
     "drapeau_source": "Flag of Palau.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Palau.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Palau.svg",
+    "continent": "Océanie"
   },
   {
     "id": "pg",
@@ -1653,7 +1790,8 @@
     "drapeau": "images/drapeaux/pg.webp",
     "drapeau_source": "Flag of Papua New Guinea.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Papua_New_Guinea.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Papua_New_Guinea.svg",
+    "continent": "Océanie"
   },
   {
     "id": "pl",
@@ -1665,7 +1803,8 @@
     "drapeau": "images/drapeaux/pl.webp",
     "drapeau_source": "Flag of Poland.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg",
+    "continent": "Europe"
   },
   {
     "id": "kp",
@@ -1677,7 +1816,8 @@
     "drapeau": "images/drapeaux/kp.webp",
     "drapeau_source": "Flag of North Korea (Naenara Oct 2026).svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Korea_(Naenara_Oct_2026).svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Korea_(Naenara_Oct_2026).svg",
+    "continent": "Asie"
   },
   {
     "id": "pt",
@@ -1689,7 +1829,8 @@
     "drapeau": "images/drapeaux/pt.webp",
     "drapeau_source": "Flag of Portugal (official).svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(official).svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(official).svg",
+    "continent": "Europe"
   },
   {
     "id": "py",
@@ -1701,7 +1842,8 @@
     "drapeau": "images/drapeaux/py.webp",
     "drapeau_source": "Flag of Paraguay.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay.svg",
+    "continent": "Amériques"
   },
   {
     "id": "ps",
@@ -1713,7 +1855,8 @@
     "drapeau": "images/drapeaux/ps.webp",
     "drapeau_source": "Flag of Palestine.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Palestine.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Palestine.svg",
+    "continent": "Asie"
   },
   {
     "id": "qa",
@@ -1725,7 +1868,8 @@
     "drapeau": "images/drapeaux/qa.webp",
     "drapeau_source": "Flag of Qatar.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Qatar.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Qatar.svg",
+    "continent": "Asie"
   },
   {
     "id": "ro",
@@ -1737,7 +1881,8 @@
     "drapeau": "images/drapeaux/ro.webp",
     "drapeau_source": "Flag of Romania.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg",
+    "continent": "Europe"
   },
   {
     "id": "ru",
@@ -1749,7 +1894,8 @@
     "drapeau": "images/drapeaux/ru.webp",
     "drapeau_source": "Flag of Russia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg",
+    "continent": "Europe"
   },
   {
     "id": "rw",
@@ -1761,7 +1907,8 @@
     "drapeau": "images/drapeaux/rw.webp",
     "drapeau_source": "Flag of Rwanda.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Rwanda.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Rwanda.svg",
+    "continent": "Afrique"
   },
   {
     "id": "sa",
@@ -1773,7 +1920,8 @@
     "drapeau": "images/drapeaux/sa.webp",
     "drapeau_source": "Flag of Saudi Arabia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia.svg",
+    "continent": "Asie"
   },
   {
     "id": "sd",
@@ -1785,7 +1933,8 @@
     "drapeau": "images/drapeaux/sd.webp",
     "drapeau_source": "Flag of Sudan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Sudan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Sudan.svg",
+    "continent": "Afrique"
   },
   {
     "id": "sn",
@@ -1797,7 +1946,8 @@
     "drapeau": "images/drapeaux/sn.webp",
     "drapeau_source": "Flag of Senegal.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Senegal.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Senegal.svg",
+    "continent": "Afrique"
   },
   {
     "id": "sg",
@@ -1809,7 +1959,8 @@
     "drapeau": "images/drapeaux/sg.webp",
     "drapeau_source": "Flag of Singapore.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Singapore.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Singapore.svg",
+    "continent": "Asie"
   },
   {
     "id": "sb",
@@ -1821,7 +1972,8 @@
     "drapeau": "images/drapeaux/sb.webp",
     "drapeau_source": "Flag of the Solomon Islands.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Solomon_Islands.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Solomon_Islands.svg",
+    "continent": "Océanie"
   },
   {
     "id": "sl",
@@ -1833,7 +1985,8 @@
     "drapeau": "images/drapeaux/sl.webp",
     "drapeau_source": "Flag of Sierra Leone.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Sierra_Leone.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Sierra_Leone.svg",
+    "continent": "Afrique"
   },
   {
     "id": "sv",
@@ -1845,7 +1998,8 @@
     "drapeau": "images/drapeaux/sv.webp",
     "drapeau_source": "Flag of El Salvador.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_El_Salvador.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_El_Salvador.svg",
+    "continent": "Amériques"
   },
   {
     "id": "sm",
@@ -1857,7 +2011,8 @@
     "drapeau": "images/drapeaux/sm.webp",
     "drapeau_source": "Flag of San Marino.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_San_Marino.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_San_Marino.svg",
+    "continent": "Europe"
   },
   {
     "id": "so",
@@ -1869,7 +2024,8 @@
     "drapeau": "images/drapeaux/so.webp",
     "drapeau_source": "Flag of Somalia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Somalia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Somalia.svg",
+    "continent": "Afrique"
   },
   {
     "id": "rs",
@@ -1881,7 +2037,8 @@
     "drapeau": "images/drapeaux/rs.webp",
     "drapeau_source": "Flag of Serbia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Serbia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Serbia.svg",
+    "continent": "Europe"
   },
   {
     "id": "ss",
@@ -1893,7 +2050,8 @@
     "drapeau": "images/drapeaux/ss.webp",
     "drapeau_source": "Flag of South Sudan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Sudan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Sudan.svg",
+    "continent": "Afrique"
   },
   {
     "id": "st",
@@ -1905,7 +2063,8 @@
     "drapeau": "images/drapeaux/st.webp",
     "drapeau_source": "Flag of São Tomé and Príncipe.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe.svg",
+    "continent": "Afrique"
   },
   {
     "id": "sr",
@@ -1917,7 +2076,8 @@
     "drapeau": "images/drapeaux/sr.webp",
     "drapeau_source": "Flag of Suriname.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Suriname.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Suriname.svg",
+    "continent": "Amériques"
   },
   {
     "id": "sk",
@@ -1929,7 +2089,8 @@
     "drapeau": "images/drapeaux/sk.webp",
     "drapeau_source": "Flag of Slovakia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Slovakia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Slovakia.svg",
+    "continent": "Europe"
   },
   {
     "id": "si",
@@ -1941,7 +2102,8 @@
     "drapeau": "images/drapeaux/si.webp",
     "drapeau_source": "Flag of Slovenia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Slovenia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Slovenia.svg",
+    "continent": "Europe"
   },
   {
     "id": "se",
@@ -1953,7 +2115,8 @@
     "drapeau": "images/drapeaux/se.webp",
     "drapeau_source": "Flag of Sweden.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg",
+    "continent": "Europe"
   },
   {
     "id": "sz",
@@ -1965,7 +2128,8 @@
     "drapeau": "images/drapeaux/sz.webp",
     "drapeau_source": "Flag of Eswatini.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Eswatini.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Eswatini.svg",
+    "continent": "Afrique"
   },
   {
     "id": "sc",
@@ -1977,7 +2141,8 @@
     "drapeau": "images/drapeaux/sc.webp",
     "drapeau_source": "Flag of Seychelles.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Seychelles.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Seychelles.svg",
+    "continent": "Afrique"
   },
   {
     "id": "sy",
@@ -1989,7 +2154,8 @@
     "drapeau": "images/drapeaux/sy.webp",
     "drapeau_source": "Flag of Syria (2025-).svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Syria_(2025-).svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Syria_(2025-).svg",
+    "continent": "Asie"
   },
   {
     "id": "td",
@@ -2001,7 +2167,8 @@
     "drapeau": "images/drapeaux/td.webp",
     "drapeau_source": "Flag of Chad.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Chad.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Chad.svg",
+    "continent": "Afrique"
   },
   {
     "id": "tg",
@@ -2013,7 +2180,8 @@
     "drapeau": "images/drapeaux/tg.webp",
     "drapeau_source": "Flag of Togo (3-2).svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Togo_(3-2).svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Togo_(3-2).svg",
+    "continent": "Afrique"
   },
   {
     "id": "th",
@@ -2025,7 +2193,8 @@
     "drapeau": "images/drapeaux/th.webp",
     "drapeau_source": "Flag of Thailand.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg",
+    "continent": "Asie"
   },
   {
     "id": "tj",
@@ -2037,7 +2206,8 @@
     "drapeau": "images/drapeaux/tj.webp",
     "drapeau_source": "Flag of Tajikistan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Tajikistan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Tajikistan.svg",
+    "continent": "Asie"
   },
   {
     "id": "tm",
@@ -2049,7 +2219,8 @@
     "drapeau": "images/drapeaux/tm.webp",
     "drapeau_source": "Flag of Turkmenistan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Turkmenistan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Turkmenistan.svg",
+    "continent": "Asie"
   },
   {
     "id": "tl",
@@ -2061,7 +2232,8 @@
     "drapeau": "images/drapeaux/tl.webp",
     "drapeau_source": "Flag of East Timor.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_East_Timor.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_East_Timor.svg",
+    "continent": "Asie"
   },
   {
     "id": "to",
@@ -2073,7 +2245,8 @@
     "drapeau": "images/drapeaux/to.webp",
     "drapeau_source": "Flag of Tonga.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Tonga.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Tonga.svg",
+    "continent": "Océanie"
   },
   {
     "id": "tt",
@@ -2085,7 +2258,8 @@
     "drapeau": "images/drapeaux/tt.webp",
     "drapeau_source": "Flag of Trinidad and Tobago.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Trinidad_and_Tobago.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Trinidad_and_Tobago.svg",
+    "continent": "Amériques"
   },
   {
     "id": "tn",
@@ -2097,7 +2271,8 @@
     "drapeau": "images/drapeaux/tn.webp",
     "drapeau_source": "Flag of Tunisia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia.svg",
+    "continent": "Afrique"
   },
   {
     "id": "tr",
@@ -2109,7 +2284,8 @@
     "drapeau": "images/drapeaux/tr.webp",
     "drapeau_source": "Flag of Turkey.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Turkey.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Turkey.svg",
+    "continent": "Asie"
   },
   {
     "id": "tv",
@@ -2121,7 +2297,8 @@
     "drapeau": "images/drapeaux/tv.webp",
     "drapeau_source": "Flag of Tuvalu.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Tuvalu.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Tuvalu.svg",
+    "continent": "Océanie"
   },
   {
     "id": "tz",
@@ -2133,7 +2310,8 @@
     "drapeau": "images/drapeaux/tz.webp",
     "drapeau_source": "Flag of Tanzania.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Tanzania.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Tanzania.svg",
+    "continent": "Afrique"
   },
   {
     "id": "ug",
@@ -2145,7 +2323,8 @@
     "drapeau": "images/drapeaux/ug.webp",
     "drapeau_source": "Flag of Uganda.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Uganda.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Uganda.svg",
+    "continent": "Afrique"
   },
   {
     "id": "ua",
@@ -2157,7 +2336,8 @@
     "drapeau": "images/drapeaux/ua.webp",
     "drapeau_source": "Flag of Ukraine.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine.svg",
+    "continent": "Europe"
   },
   {
     "id": "uy",
@@ -2169,7 +2349,8 @@
     "drapeau": "images/drapeaux/uy.webp",
     "drapeau_source": "Flag of Uruguay.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Uruguay.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Uruguay.svg",
+    "continent": "Amériques"
   },
   {
     "id": "us",
@@ -2181,7 +2362,8 @@
     "drapeau": "images/drapeaux/us.webp",
     "drapeau_source": "Flag of the United States (DDD-F-416E specifications).svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(DDD-F-416E_specifications).svg",
+    "continent": "Amériques"
   },
   {
     "id": "uz",
@@ -2193,7 +2375,8 @@
     "drapeau": "images/drapeaux/uz.webp",
     "drapeau_source": "Flag of Uzbekistan.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Uzbekistan.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Uzbekistan.svg",
+    "continent": "Asie"
   },
   {
     "id": "vc",
@@ -2205,7 +2388,8 @@
     "drapeau": "images/drapeaux/vc.webp",
     "drapeau_source": "Flag of Saint Vincent and the Grenadines.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Vincent_and_the_Grenadines.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Vincent_and_the_Grenadines.svg",
+    "continent": "Amériques"
   },
   {
     "id": "ve",
@@ -2217,7 +2401,8 @@
     "drapeau": "images/drapeaux/ve.webp",
     "drapeau_source": "Flag of Venezuela.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela.svg",
+    "continent": "Amériques"
   },
   {
     "id": "vn",
@@ -2229,7 +2414,8 @@
     "drapeau": "images/drapeaux/vn.webp",
     "drapeau_source": "Flag of Vietnam.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg",
+    "continent": "Asie"
   },
   {
     "id": "vu",
@@ -2241,7 +2427,8 @@
     "drapeau": "images/drapeaux/vu.webp",
     "drapeau_source": "Flag of Vanuatu.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Vanuatu.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Vanuatu.svg",
+    "continent": "Océanie"
   },
   {
     "id": "ws",
@@ -2253,7 +2440,8 @@
     "drapeau": "images/drapeaux/ws.webp",
     "drapeau_source": "Flag of Samoa.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Samoa.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Samoa.svg",
+    "continent": "Océanie"
   },
   {
     "id": "xk",
@@ -2265,7 +2453,8 @@
     "drapeau": "images/drapeaux/xk.webp",
     "drapeau_source": "Flag of Kosovo.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kosovo.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Kosovo.svg",
+    "continent": "Europe"
   },
   {
     "id": "ye",
@@ -2277,7 +2466,8 @@
     "drapeau": "images/drapeaux/ye.webp",
     "drapeau_source": "Flag of Yemen.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Yemen.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Yemen.svg",
+    "continent": "Asie"
   },
   {
     "id": "za",
@@ -2289,7 +2479,8 @@
     "drapeau": "images/drapeaux/za.webp",
     "drapeau_source": "Flag of South Africa.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg",
+    "continent": "Afrique"
   },
   {
     "id": "zm",
@@ -2301,7 +2492,8 @@
     "drapeau": "images/drapeaux/zm.webp",
     "drapeau_source": "Flag of Zambia.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Zambia.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Zambia.svg",
+    "continent": "Afrique"
   },
   {
     "id": "zw",
@@ -2313,6 +2505,7 @@
     "drapeau": "images/drapeaux/zw.webp",
     "drapeau_source": "Flag of Zimbabwe.svg",
     "licence": "Public domain",
-    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe.svg"
+    "page_drapeau": "https://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe.svg",
+    "continent": "Afrique"
   }
 ]
