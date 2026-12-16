@@ -352,8 +352,9 @@ img { -webkit-user-drag: none; }
 .hud-droite { display: flex; gap: .5em; justify-content: flex-end; align-items: center; }
 .combo {
   background: var(--rose); color: var(--blanc); border: 3px solid var(--encre); border-radius: 999px;
-  padding: .1em .7em; font-weight: 700; box-shadow: 0 3px 0 var(--encre); animation: rebond .45s;
+  padding: .1em .7em; font-weight: 700; box-shadow: 0 3px 0 var(--encre); animation: rebond .45s; white-space: nowrap;
 }
+@media (max-width: 480px) { .combo-long { display: none; } }
 
 /* ----- Zone de jeu ----- */
 .zone-jeu { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 3); align-items: center; }
@@ -486,6 +487,15 @@ img { -webkit-user-drag: none; }
   .panneau { padding: .8em 1em; gap: .5em; width: 100%; }
   .valeur-age span, .compteur span { font-size: 2.8em; }
   .stats { grid-template-columns: 1fr 1fr 1fr; }
+}
+/* écran de fin plus compact quand l'écran est bas : tous les boutons restent visibles */
+@media (max-height: 820px) and (orientation: landscape) {
+  .boite-fin { gap: .5em; padding: 1em 1.6em; }
+  .titre-fin { font-size: 1.6em; }
+  .etoiles img { width: 2.5em; height: 2.5em; }
+  .score-fin span { font-size: 2em; }
+  .stats div { padding: .35em .5em; }
+  .stats dd { font-size: 1.2em; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   :root { --texte: clamp(13px, calc(var(--u) * 1.8), 20px); }

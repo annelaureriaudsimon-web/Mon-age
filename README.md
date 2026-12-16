@@ -1,6 +1,6 @@
 # Devine l'âge 🎂
 
-Un site de jeux « Devine… » en français. L'accueil affiche une case par jeu. Trois jeux sont jouables. **Devine l'âge** : on voit la photo et le nom d'une personne, et on devine l'âge qu'elle avait sur cette photo. **Devine le prix** : on voit un produit ou un service (un kilo de tomates, une heure de plombier, 1 000 litres de fioul…) et on tape son prix sur un pavé numérique ; ce sont les vrais prix moyens en France relevés par l'Insee. **Plus ou moins** : deux cartes côte à côte ; la valeur de la première est affichée, il faut dire si la deuxième est au-dessus ou en dessous (pays les plus peuplés, prix, âge des stars). Une seule erreur et la partie s'arrête. Les autres cases (Devine le drapeau, Devine le pays, Le mot du jour, Devine le lieu, Devine le film, Devine l'animal, Devine le personnage) sont marquées « Bientôt ».
+Un site de jeux « Devine… » en français. L'accueil affiche une case par jeu. Trois jeux sont jouables. **Devine l'âge** : on voit la photo et le nom d'une personne, et on devine l'âge qu'elle avait sur cette photo. **Devine le prix** : on voit un produit ou un service (un kilo de tomates, une heure de plombier, 1 000 litres de fioul…) et on tape son prix sur un pavé numérique ; ce sont les vrais prix moyens en France relevés par l'Insee. **Plus ou moins** : deux cartes côte à côte ; la valeur de la première est affichée, il faut dire si la deuxième est au-dessus ou en dessous (pays les plus peuplés, prix, âge des stars). Une partie dure 10 questions ; une erreur ne l'arrête pas, mais elle remet la série à zéro. Les autres cases (Devine le drapeau, Devine le pays, Le mot du jour, Devine le lieu, Devine le film, Devine l'animal, Devine le personnage) sont marquées « Bientôt ».
 Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, téléphone et tablette.
 
 - **120 personnes**, 60 femmes et 60 hommes, de toutes nationalités, en deux grands choix. **Personnes célèbres** : on choisit ensuite une catégorie (Tous, Sport, Musique, Cinéma et télé, Internet, Divers ou Personnages historiques, c'est-à-dire de grandes figures de l'histoire avec une photo de leur époque). **Inconnus** : la partie se lance tout de suite, avec des personnes réelles mais peu connues (il faut deviner rien qu'au visage).
@@ -101,7 +101,7 @@ Tout est préparé dans **POKI.md** : le texte de présentation, la liste des fi
 - [ ] Le bouton son coupe le son et s'en souvient après un rechargement de la page.
 - [ ] Après une partie, le meilleur score et les badges sont toujours là quand on recharge la page.
 - [ ] L'écran Crédits liste bien toutes les photos.
-- [ ] Plus ou moins : les 3 thèmes se lancent ; flèche haut = plus, flèche bas = moins ; une erreur termine la partie.
+- [ ] Plus ou moins : les 3 thèmes se lancent ; flèche haut = plus, flèche bas = moins ; la partie s'arrête après 10 questions, même avec des erreurs.
 
 **Sur téléphone (en portrait puis en paysage)**
 - [ ] Le jeu remplit tout l'écran, sans bande blanche ni défilement.

@@ -1,7 +1,7 @@
 /* ==========================================================
    Plus ou moins — deux cartes : la deuxième est-elle au-dessus ou en dessous ?
    Thèmes : population des pays (Banque mondiale), prix (Insee), âge des stars.
-   Une erreur et la partie s'arrête. Utilise les outils communs (window.Devine).
+   Mode classique : 10 questions par partie, une erreur ne l'arrête pas. Utilise les outils communs (window.Devine).
    ========================================================== */
 (() => {
   "use strict";
@@ -11,6 +11,7 @@
   const ECRAN = $("#ecran-pm-jeu");
   const ici = s => $(s, ECRAN);
   const A = ici(".carte-a"), B = ici(".carte-b");
+  const TOTAL = 10; // nombre de questions par partie
 
   const EUROS = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
   const ENTIER = new Intl.NumberFormat("fr-FR");
@@ -80,12 +81,12 @@
     return caches[url];
   }
 
-  const e = { theme: "pays", cartes: [], pile: [], a: null, b: null, serie: 0, phase: "menu", pause: false, nouveauxBadges: [], parties: 0, attente: 0 };
+  const e = { theme: "pays", cartes: [], pile: [], a: null, b: null, n: 0, bonnes: 0, score: 0, serie: 0, meilleureSerie: 0, phase: "menu", pause: false, nouveauxBadges: [], parties: 0, attente: 0 };
 
   /* ---------------- Écrans ---------------- */
   function ouvrir() {
     const r = D.sauvegarde.meilleurs;
-    $(".pm-records").textContent = `Records : pays ${r["pm:pays"] || 0} · prix ${r["pm:prix"] || 0} · âge ${r["pm:age"] || 0}. Sources : Banque mondiale (2025), Insee (novembre 2026), Wikidata.`;
+    $(".pm-records").textContent = `Records : pays ${r["pm10:pays"] || 0} pts · prix ${r["pm10:prix"] || 0} pts · âge ${r["pm10:age"] || 0} pts. Sources : Banque mondiale (2025), Insee (novembre 2026), Wikidata.`;
     D.afficher("pm");
   }
 
@@ -106,15 +107,16 @@
     if (e.parties > 0 || autres > 0) await D.Poki.pub();
     e.parties++;
     clearTimeout(e.attente);
-    Object.assign(e, { theme, cartes, pile: [], a: null, b: null, serie: 0, phase: "choix", pause: false, nouveauxBadges: [] });
+    Object.assign(e, { theme, cartes, pile: [], a: null, b: null, n: 0, bonnes: 0, score: 0, serie: 0, meilleureSerie: 0, phase: "choix", pause: false, nouveauxBadges: [] });
     e.a = tirer();
     e.b = tirer();
     ici(".hud-mode").textContent = "Plus ou moins · " + T.nom;
-    ici(".hud-record").textContent = `Record : ${D.sauvegarde.meilleurs["pm:" + theme] || 0}`;
     ici(".texte-plus").textContent = T.plus;
     ici(".texte-moins").textContent = T.moins;
     ici(".pause-fond").hidden = true;
     majScore(false);
+    majCombo();
+    majProgression();
     remplir(A, e.a, true);
     remplir(B, e.b, false);
     D.afficher("pm-jeu");
@@ -146,7 +148,7 @@
 
   function annoncerQuestion() {
     const T = THEMES[e.theme];
-    D.annoncer(`${e.a.nom} : ${T.texte(e.a)}. ${e.b.nom} : ${T.question}`);
+    D.annoncer(`Question ${e.n + 1} sur ${TOTAL}. ${e.a.nom} : ${T.texte(e.a)}. ${e.b.nom} : ${T.question}`);
     setTimeout(() => { if (e.phase === "choix") ici(".bouton-plus").focus({ preventScroll: true }); }, 60);
   }
 
@@ -163,28 +165,37 @@
     val.hidden = false; precis.hidden = false;
     precis.textContent = T.precis(e.b);
     compter(val, e.b);
+    e.n++;
     if (juste) {
+      e.bonnes++;
       e.serie++;
-      majScore(true);
-      if (e.serie >= 10) D.debloquer("pm10", e.nouveauxBadges);
+      e.meilleureSerie = Math.max(e.meilleureSerie, e.serie);
+      e.score += Math.round(100 * D.multiplicateur(e.serie));
       setTimeout(() => {
         B.classList.add("juste");
+        majScore(true);
+        majCombo();
         D.Son.jouer(e.serie % 5 === 0 ? "exact" : "bonne");
         if (e.serie % 5 === 0) D.confettis();
-        D.annoncer(`Bien joué ! ${e.b.nom} : ${T.texte(e.b)}. Série de ${e.serie}.`);
+        D.annoncer(`Bien joué ! ${e.b.nom} : ${T.texte(e.b)}. ${e.score} points.`);
       }, 750);
-      clearTimeout(e.attente);
-      e.attente = setTimeout(suivante, 1900);
     } else {
+      e.serie = 0;
       setTimeout(() => {
         B.classList.add("faux");
+        majCombo();
         D.Son.jouer("mauvaise");
         D.secouer();
         D.annoncer(`Raté ! ${e.b.nom} : ${T.texte(e.b)}.`);
       }, 750);
-      clearTimeout(e.attente);
-      e.attente = setTimeout(terminer, 2400);
     }
+    clearTimeout(e.attente);
+    e.attente = setTimeout(apres, juste ? 1900 : 2600);
+  }
+
+  // après la révélation : carte suivante, ou fin au bout de 10 questions
+  function apres() {
+    if (e.n >= TOTAL) terminer(); else suivante();
   }
 
   function suivante() {
@@ -197,6 +208,7 @@
     void B.offsetWidth;
     A.classList.add("entre"); B.classList.add("entre");
     e.phase = "choix";
+    majProgression();
     annoncerQuestion();
   }
 
@@ -216,8 +228,17 @@
   }
 
   function majScore(anime) {
-    ici(".hud-score-valeur").textContent = e.serie;
+    ici(".hud-score-valeur").textContent = e.score;
     if (anime) { const s = ici(".hud-score"); s.classList.remove("gagne"); void s.offsetWidth; s.classList.add("gagne"); }
+  }
+
+  function majCombo() {
+    const c = ici(".combo");
+    const m = D.multiplicateur(e.serie);
+    if (m > 1) { c.hidden = false; c.innerHTML = `<span class="combo-long">Série ${e.serie} · </span>×${String(m).replace(".", ",")}`; } else c.hidden = true;
+  }
+  function majProgression() {
+    ici(".hud-progression").textContent = `Question ${Math.min(e.n + 1, TOTAL)}/${TOTAL}`;
   }
 
   /* ---------------- Pause et fin ---------------- */
@@ -235,8 +256,7 @@
     ici(".pause-fond").hidden = true;
     D.Poki.debutJeu();
     if (e.phase === "revelation") {
-      const encore = !B.classList.contains("faux");
-      e.attente = setTimeout(encore ? suivante : terminer, 700);
+      e.attente = setTimeout(apres, 700);
     } else ici(".bouton-plus").focus();
   }
   function quitter() {
@@ -252,15 +272,16 @@
     clearTimeout(e.attente);
     D.Poki.finJeu();
     const T = THEMES[e.theme];
+    if (e.bonnes === TOTAL) D.debloquer("pm10", e.nouveauxBadges);
     D.afficherFin({
-      titre: e.serie >= 10 ? "Incroyable série !" : "Perdu !",
-      score: e.serie,
-      seuils: [7, 15],
-      cleRecord: "pm:" + e.theme,
+      titre: e.bonnes === TOTAL ? "Sans faute !" : e.bonnes >= 7 ? "Bravo !" : e.bonnes >= 4 ? "Pas mal !" : "Partie terminée",
+      score: e.score,
+      seuils: [600, 1200],
+      cleRecord: "pm10:" + e.theme,
       stats: [
-        ["Bonnes réponses", e.serie],
-        ["Thème", T.nom],
-        ["Dernière carte", `${e.b.nom} : ${T.texte(e.b)}`]
+        ["Bonnes réponses", `${e.bonnes}/${TOTAL}`],
+        ["Meilleure série", e.meilleureSerie],
+        ["Thème", T.nom]
       ],
       badges: e.nouveauxBadges,
       rejouer: () => lancer(e.theme),
@@ -286,5 +307,5 @@
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
 
-  window.DevinePM = { ouvrir, lancer, repondre, etat: e, THEMES };
+  window.DevinePM = { ouvrir, lancer, repondre, etat: e, THEMES, TOTAL };
 })();

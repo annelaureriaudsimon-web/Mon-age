@@ -234,7 +234,7 @@
   function majCombo() {
     const c = ici(".combo");
     const m = D.multiplicateur(e.serie);
-    if (m > 1) { c.hidden = false; c.textContent = `Série ${e.serie} · ×${String(m).replace(".", ",")}`; } else c.hidden = true;
+    if (m > 1) { c.hidden = false; c.innerHTML = `<span class="combo-long">Série ${e.serie} · </span>×${String(m).replace(".", ",")}`; } else c.hidden = true;
   }
   function majProgression() {
     const el = ici(".hud-progression");

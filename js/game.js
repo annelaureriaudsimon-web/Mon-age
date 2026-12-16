@@ -50,7 +50,7 @@
     { id: "mille",      nom: "Mille points",  texte: "Marquer 1000 points dans une partie",          icone: "images/ui/badge-mille.png" },
     { id: "categories", nom: "Touche-à-tout", texte: "Jouer une partie dans chacune des 7 catégories", icone: "images/ui/badge-categories.png" },
     { id: "justeprix",  nom: "Le juste prix", texte: "Devine le prix : trouver un prix à 2 % près",  icone: "images/ui/badge-prix.png" },
-    { id: "pm10",       nom: "Imbattable",    texte: "Plus ou moins : 10 bonnes réponses d'affilée",   icone: "images/ui/badge-pm.png" }
+    { id: "pm10",       nom: "Sans faute",    texte: "Plus ou moins : 10 bonnes réponses sur 10",   icone: "images/ui/badge-pm.png" }
   ];
   const ICONES = { son: "images/ui/son.png", sonCoupe: "images/ui/son-coupe.png", coeur: "images/ui/coeur.svg", etoile: "images/ui/etoile.png" };
   const COULEURS_AVATAR = ["#6c3bf5", "#ff4fa3", "#14b8a6", "#f59e0b", "#3b82f6", "#e11d48"];
@@ -514,7 +514,7 @@
   function majCombo() {
     const c = $(".combo");
     const m = multiplicateur(etat.serie);
-    if (m > 1) { c.hidden = false; c.textContent = `Série ${etat.serie} · ×${String(m).replace(".", ",")}`; }
+    if (m > 1) { c.hidden = false; c.innerHTML = `<span class="combo-long">Série ${etat.serie} · </span>×${String(m).replace(".", ",")}`; }
     else c.hidden = true;
   }
   function majProgression() {
