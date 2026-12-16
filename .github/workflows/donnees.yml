@@ -18,31 +18,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Superficie (AG.SRF.TOTL.K2, licence CC BY 4.0)
+      - name: Superficie sur 10 ans et Danemark (Banque mondiale, licence CC BY 4.0)
         run: |
           mkdir -p brut
-          python3 - <<'EOF'
+          python3 - <<'PYEOF'
           import json, urllib.request, time
-          codes = [p["iso3"] for p in json.load(open("data/pays.json", encoding="utf-8"))]
-          resultat, echecs = {}, []
-          for i in range(0, len(codes), 25):
-              lot = ";".join(codes[i:i + 25])
-              url = f"https://api.worldbank.org/v2/country/{lot}/indicator/AG.SRF.TOTL.K2?format=json&mrnev=1&per_page=100"
+          codes = [p["iso3"] for p in json.load(open("data/pays.json", encoding="utf-8"))] + ["DNK"]
+          def lire(url):
               for essai in range(4):
                   try:
                       with urllib.request.urlopen(url, timeout=60) as r:
-                          donnees = json.load(r)
-                      for x in donnees[1] or []:
-                          resultat[x["countryiso3code"]] = {"valeur": x["value"], "annee": x["date"]}
-                      break
-                  except Exception as err:
+                          return json.load(r)
+                  except Exception:
                       time.sleep(5)
-              else:
-                  echecs.append(lot)
-          json.dump({"indicateur": "AG.SRF.TOTL.K2", "resultat": resultat, "echecs": echecs},
+              return None
+          superficie, echecs = {}, []
+          for i in range(0, len(codes), 10):
+              lot = ";".join(codes[i:i + 10])
+              d = lire(f"https://api.worldbank.org/v2/country/{lot}/indicator/AG.SRF.TOTL.K2?format=json&date=2015:2024&per_page=500")
+              if not d: echecs.append(lot); continue
+              for x in d[1] or []:
+                  superficie.setdefault(x["countryiso3code"], {})[x["date"]] = x["value"]
+          danemark = lire("https://api.worldbank.org/v2/country/DNK/indicator/SP.POP.TOTL?format=json&date=2025")
+          json.dump({"indicateur": "AG.SRF.TOTL.K2", "superficie": superficie, "echecs": echecs, "population_dnk": danemark},
                     open("brut/superficie.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-          print(len(resultat), "pays,", len(echecs), "lots en échec")
-          EOF
+          print(len(superficie), "pays,", len(echecs), "lots en échec")
+          PYEOF
 
       - name: Ranger sur la branche donnees-brutes
         run: |
