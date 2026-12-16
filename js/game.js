@@ -59,6 +59,17 @@
     const [a, m, j] = naissance.split("-").map(Number);
     return formatDate.format(new Date(Date.UTC(a, m - 1, j))).replace(/^1 /, "1er ");
   }
+  const formatMois = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
+  function moisLisible(date) {
+    const [a, m] = date.split("-").map(Number);
+    return formatMois.format(new Date(Date.UTC(a, m - 1, 15)));
+  }
+  /* La bonne réponse : l'âge qu'avait la personne le jour de la photo */
+  function ageSurPhoto(p) {
+    if (!p.date_photo) return ageLe(p.naissance);
+    const [a, m, j] = p.date_photo.split("-").map(Number);
+    return ageLe(p.naissance, new Date(a, m - 1, j || 15));
+  }
   function aujourdhui() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -326,7 +337,6 @@
     setTimeout(() => {
       $(".nom").textContent = p.nom;
       $(".description").textContent = p.description;
-      $(".annee-photo").textContent = p.annee_photo ? `Photo : ${p.annee_photo}` : "";
       avatar.hidden = true;
       img.hidden = false;
       img.alt = `Photo de ${p.nom}`;
@@ -349,7 +359,7 @@
     regler(AGE_DEPART, false);
     majProgression();
     etat.debutQuestion = performance.now();
-    annoncer(`Question ${etat.index + 1}. ${p.nom}, ${p.description}. Quel âge a cette personne ?`);
+    annoncer(`Question ${etat.index + 1}. ${p.nom}, ${p.description}. Quel âge avait cette personne sur la photo ?`);
     setTimeout(() => { if (etat.phase === "choix") $(".curseur").focus({ preventScroll: true }); }, 260);
   }
 
@@ -371,7 +381,7 @@
     if (etat.phase !== "choix" || etat.pause || ecranCourant !== "jeu") return;
     etat.phase = "revelation";
     const p = etat.personne;
-    const vrai = ageLe(p.naissance);
+    const vrai = ageSurPhoto(p);
     const ecart = Math.abs(etat.valeur - vrai);
     const base = pointsPourEcart(ecart);
     const bon = ecart <= 2;
@@ -402,6 +412,9 @@
     msg.textContent = messagePourEcart(ecart);
     msg.classList.toggle("exact", ecart === 0);
     $(".naissance").textContent = `${p.genre === "F" ? "Née" : "Né"} le ${dateLisible(p.naissance)}`;
+    $(".date-photo").textContent = p.date_photo
+      ? `Photo prise en ${moisLisible(p.date_photo)} · aujourd'hui : ${ageLe(p.naissance)} ans`
+      : "";
     $(".ton-choix").textContent = `Tu as dit ${etat.valeur} ans · ${ecart === 0 ? "aucun écart" : ecart + (ecart > 1 ? " ans" : " an") + " d'écart"}`;
     let texteGain = gain > 0 ? `+${gain} points` : "0 point";
     if (mult > 1) texteGain += ` (série ×${String(mult).replace(".", ",")})`;
@@ -420,7 +433,7 @@
     else Son.jouer("mauvaise");
     if (ecart >= 10) secouer();
 
-    annoncer(`${messagePourEcart(ecart)} ${p.nom} a ${vrai} ans. ${texteGain}.`);
+    annoncer(`${messagePourEcart(ecart)} ${p.nom} avait ${vrai} ans sur la photo. ${texteGain}.`);
 
     const bouton = $(".bouton-suivant");
     bouton.textContent = partieFinie() ? "Voir le résultat" : "Suivant →";
@@ -626,7 +639,7 @@
       strong.textContent = p.nom;
       li.appendChild(strong);
       if (p.photo_source) {
-        li.appendChild(document.createTextNode(` — photo : ${p.auteur}, ${p.licence}${p.annee_photo ? ", " + p.annee_photo : ""}. `));
+        li.appendChild(document.createTextNode(` — photo : ${p.auteur}, ${p.licence}${p.date_photo ? ", " + p.date_photo.slice(0, 4) : ""}. `));
         const small = document.createElement("small");
         small.textContent = `Wikimedia Commons, fichier « ${p.photo_source} »`;
         li.appendChild(small);
@@ -811,7 +824,7 @@
   }
 
   // Petit accès pour les tests et la console
-  window.DevineAge = { etat, ageLe, pointsPourEcart, multiplicateur, fileDeQuestions, lancerPartie, valider, regler, suivant, terminer, get personnes() { return PERSONNES; } };
+  window.DevineAge = { etat, ageLe, ageSurPhoto, pointsPourEcart, multiplicateur, fileDeQuestions, lancerPartie, valider, regler, suivant, terminer, get personnes() { return PERSONNES; } };
 
   demarrer();
 })();

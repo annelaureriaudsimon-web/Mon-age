@@ -13,7 +13,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-06-16"
   },
   {
     "id": "zinedine-zidane",
@@ -29,7 +29,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_03.jpg",
-    "annee_photo": 2017
+    "date_photo": "2017-12-12"
   },
   {
     "id": "lionel-messi",
@@ -45,7 +45,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-07-07"
   },
   {
     "id": "cristiano-ronaldo",
@@ -61,7 +61,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-07-02"
   },
   {
     "id": "teddy-riner",
@@ -77,7 +77,7 @@
     "licence": "CC BY-SA 3.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg",
-    "annee_photo": 2016
+    "date_photo": "2016-05-21"
   },
   {
     "id": "victor-wembanyama",
@@ -93,7 +93,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Victor_Wembanyama_San_Antonio_Spurs_2024.jpg",
-    "annee_photo": 2024
+    "date_photo": "2024-12-13"
   },
   {
     "id": "rafael-nadal",
@@ -109,7 +109,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Rafael_Nadal_en_2024_(cropped).jpg",
-    "annee_photo": 2024
+    "date_photo": "2024-04-22"
   },
   {
     "id": "usain-bolt",
@@ -125,7 +125,7 @@
     "licence": "CC BY 3.0 br",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/br/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Usain_Bolt_Rio_100m_final_2016k.jpg",
-    "annee_photo": 2016
+    "date_photo": "2016-08-14"
   },
   {
     "id": "serena-williams",
@@ -141,7 +141,7 @@
     "licence": "CC BY 3.0",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Serena_Williams_at_KCAs_2024.jpg",
-    "annee_photo": 2024
+    "date_photo": "2024-07-14"
   },
   {
     "id": "simone-biles",
@@ -157,7 +157,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Simone_Biles_National_Team_2024.jpg",
-    "annee_photo": 2024
+    "date_photo": "2024-06-02"
   },
   {
     "id": "marie-jose-perec",
@@ -173,7 +173,7 @@
     "licence": "CC BY-SA 3.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Marie-Jos%C3%A9_P%C3%A9rec_Cannes_2016_2.jpg",
-    "annee_photo": 2016
+    "date_photo": "2016-05-21"
   },
   {
     "id": "coco-gauff",
@@ -189,7 +189,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Coco_Gauff_Miami_Open.jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-03-28"
   },
   {
     "id": "naomi-osaka",
@@ -205,7 +205,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Naomi_Osaka_(2025_DC_Open)_01.jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-07-22"
   },
   {
     "id": "amelie-mauresmo",
@@ -221,7 +221,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Amelie_Mauresmo_at_the_Aegon_Championships_2014.jpg",
-    "annee_photo": 2014
+    "date_photo": "2014-06-11"
   },
   {
     "id": "leon-marchand",
@@ -237,7 +237,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:L%C3%A9on_Marchand,_2023_Pac-12_Championships,_400_yard_individual_medley_preliminaries_-_3_March_2023.jpg",
-    "annee_photo": 2023
+    "date_photo": "2023-03-03"
   },
   {
     "id": "clarisse-agbegnenou",
@@ -253,7 +253,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Clarisse_Agbegnenou_(FRA)_2021.jpg",
-    "annee_photo": 2021
+    "date_photo": "2021-08-08"
   },
   {
     "id": "martina-navratilova",
@@ -269,7 +269,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Martina_Navratilova_-_240422_183730.jpg",
-    "annee_photo": 2024
+    "date_photo": "2024-04-22"
   },
   {
     "id": "aya-nakamura",
@@ -285,7 +285,7 @@
     "licence": "CC0",
     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Aya_Nakamura_IMG_4756_(cropped).jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-04-18"
   },
   {
     "id": "celine-dion",
@@ -301,7 +301,7 @@
     "licence": "CC0",
     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:C%C3%A9line_Dion._La_Plenitude_Arena,_Par%C3%ADs._2026._01.jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-10-02"
   },
   {
     "id": "taylor-swift",
@@ -317,7 +317,7 @@
     "licence": "CC BY 3.0",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png",
-    "annee_photo": 2023
+    "date_photo": "2023-09-12"
   },
   {
     "id": "rihanna",
@@ -333,7 +333,7 @@
     "licence": "Public domain",
     "licence_url": null,
     "page_photo": "https://commons.wikimedia.org/wiki/File:Rihanna_visits_U.S._Embassy_in_Barbados_2024_(cropped).jpg",
-    "annee_photo": 2024
+    "date_photo": "2024-03-11"
   },
   {
     "id": "billie-eilish",
@@ -349,7 +349,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:BillieEilishO2140725-39_-_54665577407_(cropped).jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-07-14"
   },
   {
     "id": "madonna",
@@ -365,7 +365,7 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:MadonnaO2171023_(97_of_133)_(53269593787)_(cropped).jpg",
-    "annee_photo": 2023
+    "date_photo": "2023-10-17"
   },
   {
     "id": "shakira",
@@ -381,7 +381,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:2023-11-16_Gala_de_los_Latin_Grammy,_03_(cropped)01.jpg",
-    "annee_photo": 2023
+    "date_photo": "2023-11-16"
   },
   {
     "id": "beyonce",
@@ -397,7 +397,7 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_(10_of_118)_(52946364598)_(best_crop).jpg",
-    "annee_photo": 2023
+    "date_photo": "2023-06-01"
   },
   {
     "id": "angele",
@@ -413,7 +413,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:P2NAngele_2.jpg",
-    "annee_photo": 2022
+    "date_photo": "2022-06-04"
   },
   {
     "id": "stromae",
@@ -429,7 +429,7 @@
     "licence": "CC BY-SA 3.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Stromae_2011_cropped.jpg",
-    "annee_photo": 2011
+    "date_photo": "2011-01-22"
   },
   {
     "id": "ed-sheeran",
@@ -445,7 +445,7 @@
     "licence": "CC BY-SA 3.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Ed_Sheeran-6886_(cropped).jpg",
-    "annee_photo": 2018
+    "date_photo": "2018-02-23"
   },
   {
     "id": "paul-mccartney",
@@ -461,7 +461,7 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Paul_McCartney_in_October_2018.jpg",
-    "annee_photo": 2018
+    "date_photo": "2018-10-05"
   },
   {
     "id": "mick-jagger",
@@ -477,7 +477,7 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:RStonesHydePark030722_(49_of_125)_(52193656268)_(cropped).jpg",
-    "annee_photo": 2022
+    "date_photo": "2022-07-03"
   },
   {
     "id": "gims",
@@ -493,7 +493,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:GIMS_en_concert_en_2026.jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-06-14"
   },
   {
     "id": "bad-bunny",
@@ -509,7 +509,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Bad_Bunny_2019_by_Glenn_Francis_(cropped).jpg",
-    "annee_photo": 2019
+    "date_photo": "2019-10-11"
   },
   {
     "id": "elton-john",
@@ -525,7 +525,7 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Elton_John_2023.jpg",
-    "annee_photo": 2023
+    "date_photo": "2023-06-25"
   },
   {
     "id": "orelsan",
@@ -541,7 +541,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Orelsan_Deauville_2019.jpg",
-    "annee_photo": 2019
+    "date_photo": "2019-09-10"
   },
   {
     "id": "marion-cotillard",
@@ -557,7 +557,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Marion_Cotillard-1061_(cropped).jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-09-04"
   },
   {
     "id": "catherine-deneuve",
@@ -573,7 +573,7 @@
     "licence": "CC BY-SA 3.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Catherine_Deneuve_Berlinale_2017.jpg",
-    "annee_photo": 2017
+    "date_photo": "2017-02-14"
   },
   {
     "id": "meryl-streep",
@@ -589,7 +589,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Meryl_Streep-_Press_conference_for_the_film_%22The_Devil_Wears_Prada_2%22_-_55194765350_(cropped1).jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-04-08"
   },
   {
     "id": "zendaya",
@@ -605,7 +605,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Zendaya-byPhilipRomano.jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-07-14"
   },
   {
     "id": "emma-watson",
@@ -616,12 +616,12 @@
     "description": "Actrice britannique, Hermione dans « Harry Potter »",
     "wikidata": "Q39476",
     "photo": "images/emma-watson.webp",
-    "photo_source": "Emma Watson interview in 2017 (cropped).jpg",
-    "auteur": "Mars Films",
-    "licence": "CC BY 3.0",
-    "licence_url": "https://creativecommons.org/licenses/by/3.0/",
-    "page_photo": "https://commons.wikimedia.org/wiki/File:Emma_Watson_interview_in_2017_(cropped).jpg",
-    "annee_photo": 2017
+    "photo_source": "Emma Watson 2013.jpg",
+    "auteur": "Georges Biard",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page_photo": "https://commons.wikimedia.org/wiki/File:Emma_Watson_2013.jpg",
+    "date_photo": "2013-05-29"
   },
   {
     "id": "sophie-marceau",
@@ -637,7 +637,7 @@
     "licence": "CC BY-SA 3.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Sophie_Marceau_taularde_2016_2.jpg",
-    "annee_photo": 2016
+    "date_photo": "2016-09-13"
   },
   {
     "id": "jane-fonda",
@@ -653,7 +653,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Jane_Fonda_at_the_2026_Cannes_Film_Festival_01.jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-05-12"
   },
   {
     "id": "millie-bobby-brown",
@@ -669,7 +669,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Millie_Bobby_Brown_-_MBB_-_4_-_SFM5_-_July_10,_2022_at_Stranger_Fan_Meet_5_People_Convention_(cropped).jpg",
-    "annee_photo": 2022
+    "date_photo": "2022-07-10"
   },
   {
     "id": "michelle-yeoh",
@@ -685,7 +685,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Michelle_Yeoh-2268.jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-02-12"
   },
   {
     "id": "omar-sy",
@@ -701,7 +701,7 @@
     "licence": "CC BY-SA 3.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Omar_Sy_(2020).jpg",
-    "annee_photo": 2020
+    "date_photo": "2020-02-28"
   },
   {
     "id": "jean-dujardin",
@@ -717,7 +717,7 @@
     "licence": "CC BY 3.0",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Christophe_Lambert_et_Jean_Dujardin_(Cropped).jpg",
-    "annee_photo": 2019
+    "date_photo": "2019-05-15"
   },
   {
     "id": "tom-cruise",
@@ -733,7 +733,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-03-08"
   },
   {
     "id": "leonardo-dicaprio",
@@ -749,7 +749,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Leonardo_DiCaprio_-_BFI_Southbank_3_(crop).jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-11-19"
   },
   {
     "id": "timothee-chalamet",
@@ -765,7 +765,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Timoth%C3%A9e_Chalamet-63541_(cropped).jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-02-14"
   },
   {
     "id": "keanu-reeves",
@@ -781,7 +781,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Keanu_Reeves_%E2%80%93_Dogstar_%E2%80%93_Tons_of_Rock_2026-3.jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-06-26"
   },
   {
     "id": "jackie-chan",
@@ -797,7 +797,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Jackie_Chan_-_2025_Locarno_Film_Festival.jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-08-09"
   },
   {
     "id": "morgan-freeman",
@@ -813,7 +813,7 @@
     "licence": "Public domain",
     "licence_url": null,
     "page_photo": "https://commons.wikimedia.org/wiki/File:Morgan_Freeman_at_The_Pentagon_on_2_August_2023_-_230802-D-PM193-3363_(cropped).jpg",
-    "annee_photo": 2023
+    "date_photo": "2023-08-02"
   },
   {
     "id": "harrison-ford",
@@ -829,7 +829,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Harrison_Ford_-_Televerse_2025-03.jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-08-15"
   },
   {
     "id": "lena-situations",
@@ -845,7 +845,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Opening_ceremony_of_the_Deauville_American_Film_Festival_2026_%E2%80%94_Lena_Mahfouf_(cropped).jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-09-04"
   },
   {
     "id": "natoo",
@@ -861,7 +861,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Natoo_avantpremiere_grandrex.jpg",
-    "annee_photo": 2017
+    "date_photo": "2017-02-01"
   },
   {
     "id": "kim-kardashian",
@@ -877,7 +877,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Kim_Kardashian_West_2014.jpg",
-    "annee_photo": 2014
+    "date_photo": "2014-09-13"
   },
   {
     "id": "charli-damelio",
@@ -893,7 +893,7 @@
     "licence": "CC BY 3.0",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Charli_D'Amelio_in_Nov_2020_5.jpg",
-    "annee_photo": 2020
+    "date_photo": "2020-11-03"
   },
   {
     "id": "pokimane",
@@ -909,7 +909,7 @@
     "licence": "CC BY 3.0",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Pokimane_at_Twitchcon_Berlin_2019.png",
-    "annee_photo": 2019
+    "date_photo": "2019-04-13"
   },
   {
     "id": "kylie-jenner",
@@ -925,7 +925,7 @@
     "licence": "CC BY 3.0",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Kylie_Jenner1_(cropped).png",
-    "annee_photo": 2017
+    "date_photo": "2017-08-16"
   },
   {
     "id": "enjoyphoenix",
@@ -941,7 +941,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Marie_Lopez_(EnjoyPhoenix),_lors_du_ZEVENT_2025.jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-09-07"
   },
   {
     "id": "mrbeast",
@@ -957,7 +957,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:MrBeast_in_2026_(cropped_4).png",
-    "annee_photo": 2026
+    "date_photo": "2026-01-06"
   },
   {
     "id": "squeezie",
@@ -973,7 +973,7 @@
     "licence": "CC BY-SA 3.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Squeezie_Zack_en_Roue_Libre_2025_(cropped).png",
-    "annee_photo": 2025
+    "date_photo": "2025-01-19"
   },
   {
     "id": "khaby-lame",
@@ -989,7 +989,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:KhabyLame.jpg",
-    "annee_photo": 2022
+    "date_photo": "2022-05-18"
   },
   {
     "id": "inoxtag",
@@ -1005,7 +1005,7 @@
     "licence": "CC BY 3.0",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Inoxtag_en_2023.png",
-    "annee_photo": 2023
+    "date_photo": "2023-06-17"
   },
   {
     "id": "pewdiepie",
@@ -1021,7 +1021,7 @@
     "licence": "CC BY 3.0",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Pewdiepie_head_shot.jpg",
-    "annee_photo": 2019
+    "date_photo": "2019-07-13"
   },
   {
     "id": "tibo-inshape",
@@ -1037,7 +1037,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Tibo_InShape_en_2026_07.png",
-    "annee_photo": 2026
+    "date_photo": "2026-12-15"
   },
   {
     "id": "ishowspeed",
@@ -1053,7 +1053,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:IShowSpeed_at_Chinatown_(Portrait)_04.jpg",
-    "annee_photo": 2024
+    "date_photo": "2024-09-24"
   },
   {
     "id": "greta-thunberg",
@@ -1069,7 +1069,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Greta_Thunberg_in_May_2026_(cropped_3x4).jpg",
-    "annee_photo": 2026
+    "date_photo": "2026-05-15"
   },
   {
     "id": "malala-yousafzai",
@@ -1085,7 +1085,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Malala_Yousafzai_at_the_2024_Toronto_International_Film_Festival_5.jpg",
-    "annee_photo": 2024
+    "date_photo": "2024-09-10"
   },
   {
     "id": "emmanuelle-charpentier",
@@ -1101,7 +1101,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier.jpg",
-    "annee_photo": 2015
+    "date_photo": "2015-08-10"
   },
   {
     "id": "oprah-winfrey",
@@ -1117,7 +1117,7 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Pre_Inaugural_Reception_(52639556983)_(cropped).jpg",
-    "annee_photo": 2023
+    "date_photo": "2023-01-18"
   },
   {
     "id": "sophie-adenot",
@@ -1133,7 +1133,7 @@
     "licence": "Public domain",
     "licence_url": null,
     "page_photo": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_ESA_astronaut_Sophie_Adenot_(jsc2025e058846_alt).jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-06-13"
   },
   {
     "id": "anne-sophie-pic",
@@ -1149,7 +1149,7 @@
     "licence": "CC BY-SA 3.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Anne-Sophie_Pic_par_Claude_Truong-Ngoc_mars_2014.jpg",
-    "annee_photo": 2014
+    "date_photo": "2014-03-16"
   },
   {
     "id": "marie-kondo",
@@ -1165,7 +1165,7 @@
     "licence": "CC BY 2.0",
     "licence_url": "https://creativecommons.org/licenses/by/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Marie_Kond%C5%8D,_2016_(cropped).jpg",
-    "annee_photo": 2016
+    "date_photo": "2016-06-01"
   },
   {
     "id": "thomas-pesquet",
@@ -1181,7 +1181,7 @@
     "licence": "Public domain",
     "licence_url": null,
     "page_photo": "https://commons.wikimedia.org/wiki/File:Thomas_Pesquet,_official_portrait_(2).jpg",
-    "annee_photo": 2016
+    "date_photo": "2016-01-14"
   },
   {
     "id": "elon-musk",
@@ -1197,7 +1197,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(54816836217)_(cropped_2)_(b).jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-09-21"
   },
   {
     "id": "bill-gates",
@@ -1213,7 +1213,7 @@
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Bill_Gates_at_the_European_Commission_-_2025_-_P067383-987995_(cropped).jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-06-25"
   },
   {
     "id": "philippe-etchebest",
@@ -1229,7 +1229,7 @@
     "licence": "CC BY 3.0",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Philippe_Etchebest_in_2018.png",
-    "annee_photo": 2018
+    "date_photo": "2018-06-25"
   },
   {
     "id": "mark-zuckerberg",
@@ -1245,7 +1245,7 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025)_(cropped).jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-09-23"
   },
   {
     "id": "yann-lecun",
@@ -1261,7 +1261,7 @@
     "licence": "CC BY-SA 2.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Yann_LeCun_-_2025_(cropped).jpg",
-    "annee_photo": 2025
+    "date_photo": "2025-02-11"
   },
   {
     "id": "cyril-lignac",
@@ -1277,6 +1277,6 @@
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "page_photo": "https://commons.wikimedia.org/wiki/File:Salon_chocolat_Paris_2017_Cyril_Lignac_2949c.jpg",
-    "annee_photo": 2017
+    "date_photo": "2017-10-28"
   }
 ]

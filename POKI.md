@@ -7,14 +7,14 @@ C'est toi qui crées ton compte et qui envoies le jeu sur **developers.poki.com*
 **Titre :** Devine l'âge
 
 **Description courte (FR) :**
-Quel âge ont les stars ? Regarde la photo, règle le curseur et devine l'âge exact des célébrités du sport, de la musique, du cinéma et d'internet !
+Quel âge avaient les stars sur leur photo ? Regarde bien, règle le curseur et devine l'âge exact des célébrités du sport, de la musique, du cinéma et d'internet !
 
 **Description longue (FR) :**
-Devine l'âge est un quiz rapide et coloré. À chaque tour, une célébrité apparaît : footballeur, chanteuse, acteur, youtubeur ou astronaute. Choisis son âge avec le grand curseur, puis regarde le compteur révéler la bonne réponse. Plus tu es proche, plus tu marques de points. Enchaîne les bonnes réponses pour doubler ton score !
+Devine l'âge est un quiz rapide et coloré. À chaque tour, une célébrité apparaît : footballeur, chanteuse, acteur, youtubeur ou astronaute. Devine l'âge qu'elle avait sur la photo avec le grand curseur, puis regarde le compteur révéler la bonne réponse. Plus tu es proche, plus tu marques de points. Enchaîne les bonnes réponses pour doubler ton score !
 4 modes de jeu : Classique, Contre-la-montre, Survie et le Défi du jour, le même pour tout le monde. Tu peux aussi choisir une catégorie et débloquer des badges.
 
 **Short description (EN):**
-How old are the stars? Look at the photo, slide to your guess and find the exact age of famous athletes, singers, actors and creators!
+How old were the stars in their photo? Look closely, slide to your guess and find the exact age of famous athletes, singers, actors and creators!
 
 **Contrôles :** souris ou doigt (curseur, boutons + et −). Au clavier : flèches pour régler l'âge, Entrée pour valider, Échap pour la pause.
 

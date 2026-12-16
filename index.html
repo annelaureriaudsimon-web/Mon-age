@@ -33,7 +33,7 @@
       <div class="accueil-centre">
         <img class="logo" src="images/logo.png" alt="Devine l'âge" width="600" height="300">
         <div class="mascotte-place" data-humeur="contente"></div>
-        <p class="slogan">Quel âge ont les stars ? À toi de deviner !</p>
+        <p class="slogan">Quel âge avaient les stars sur leur photo ? À toi de deviner !</p>
         <div class="boutons-accueil">
           <button class="bouton bouton-geant" type="button" data-action="modes" data-focus>Jouer</button>
           <button class="bouton bouton-rose" type="button" data-action="defi">Défi du jour <span class="defi-etat"></span></button>
@@ -95,7 +95,6 @@
               <div class="face face-photo">
                 <img class="photo" alt="">
                 <div class="avatar" hidden></div>
-                <span class="annee-photo"></span>
               </div>
               <div class="face face-dos"><span>?</span></div>
             </div>
@@ -109,7 +108,7 @@
         <div class="cote-reponse">
           <!-- Choix de l'âge -->
           <div class="panneau panneau-choix">
-            <p class="question">Quel âge a cette personne&nbsp;?</p>
+            <p class="question">Quel âge avait cette personne sur la photo&nbsp;?</p>
             <div class="selecteur">
               <button class="bouton-rond" type="button" data-pas="-1" aria-label="Un an de moins">−</button>
               <output class="valeur-age" aria-hidden="true"><span>40</span><small>ans</small></output>
@@ -126,6 +125,7 @@
             <p class="message"></p>
             <div class="compteur"><span>0</span><small>ans</small></div>
             <p class="naissance"></p>
+            <p class="date-photo petit"></p>
             <p class="ton-choix petit"></p>
             <p class="gain"></p>
             <button class="bouton bouton-geant bouton-suivant" type="button">Suivant →</button>

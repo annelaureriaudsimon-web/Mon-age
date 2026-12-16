@@ -1,12 +1,12 @@
 # Devine l'âge 🎂
 
-Un jeu web en français : on voit la photo et le nom d'une personnalité célèbre, et on devine son âge.
+Un jeu web en français : on voit la photo et le nom d'une personnalité célèbre, et on devine l'âge qu'elle avait sur cette photo.
 Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, téléphone et tablette.
 
 - **80 personnalités vivantes** : 40 femmes et 40 hommes, de 21 à 89 ans, de toutes nationalités. Elles sont réparties en 5 catégories : Sport, Musique, Cinéma et télé, Internet et Divers.
 - **4 modes** : Classique (10 stars), Contre-la-montre (60 secondes), Survie (3 cœurs) et Défi du jour (les mêmes 5 stars pour tout le monde).
 - **Points** : 100 pour l'âge exact, puis 80, 60, 45, 30, 20 et 10 selon l'écart. Une série de bonnes réponses multiplie les points par 1,5 puis par 2. Le jeu compte aussi les étoiles, les records et 4 badges.
-- L'âge est **calculé automatiquement** à partir de la date de naissance et de la date du jour. Il reste donc juste chaque année.
+- La bonne réponse est **l'âge le jour de la photo**. Il est calculé automatiquement à partir de la date de naissance et de la date de la photo (`date_photo`). Après chaque réponse, le jeu montre aussi la date de la photo et l'âge actuel.
 
 ---
 
@@ -17,7 +17,7 @@ Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, 
 | `index.html` | La page du jeu (c'est elle qu'on ouvre) |
 | `style.css` | Les couleurs, les formes, les animations |
 | `js/game.js` | Toute la logique du jeu |
-| `data/personnalites.json` | La liste des personnalités : nom, catégorie, date de naissance, description, identifiant Wikidata, photo, auteur, licence, lien |
+| `data/personnalites.json` | La liste des personnalités : nom, catégorie, date de naissance, description, identifiant Wikidata, photo, date de la photo, auteur, licence, lien |
 | `data/personnalites.js` | Une copie automatique de la liste. Elle sert quand on ouvre `index.html` sans serveur. |
 | `images/` | Les photos (WebP, 400 × 400, moins de 40 Ko chacune), le logo et `ui/` pour les icônes |
 | `fonts/` | La police Fredoka (licence libre OFL) |
@@ -77,7 +77,7 @@ node outils/verifier-dates.js --corriger
 ```
 
 ### 7. Ajouter ou remplacer une personnalité
-1. Ajoute une ligne dans `data/personnalites.json`, en copiant le modèle d'une autre personnalité. La photo doit venir de **Wikimedia Commons**, sous licence CC BY, CC BY-SA, CC0 ou domaine public. Note l'auteur, la licence et le lien.
+1. Ajoute une ligne dans `data/personnalites.json`, en copiant le modèle d'une autre personnalité. La photo doit venir de **Wikimedia Commons**, sous licence CC BY, CC BY-SA, CC0 ou domaine public. Note l'auteur, la licence, le lien et la **date de la photo** (champ `date_photo`, au format AAAA-MM-JJ, indiqué sur la page Commons de la photo). C'est elle qui donne la bonne réponse.
 2. Ajoute aussi une ligne dans `outils/photos.tsv`, au format `identifiant-1` + tabulation + nom exact du fichier sur Commons. GitHub téléchargera la photo tout seul sur la branche `ressources-brutes`.
 3. Recadre la photo en carré de 400 × 400 (Photopea, par exemple), puis convertis-la en WebP de moins de 40 Ko (Squoosh, par exemple). Enregistre-la sous `images/identifiant.webp`.
 4. S'il n'y a pas de photo, le jeu affiche un avatar coloré avec les initiales.
