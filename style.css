@@ -109,7 +109,6 @@ img { -webkit-user-drag: none; }
 .barre span { display: block; height: 100%; width: 0; background: var(--jaune); transition: width .25s; }
 
 /* ----- Accueil ----- */
-#ecran-accueil .barre-haut { position: absolute; top: 0; left: 0; right: 0; padding: inherit; z-index: 2; }
 .accueil-centre { flex: 1; display: grid; place-items: center; align-content: center; gap: 1em; text-align: center;
   grid-template-columns: 1fr; }
 .accueil-centre .logo { width: min(64vw, 40vh); }
@@ -125,6 +124,85 @@ img { -webkit-user-drag: none; }
   .accueil-centre .boutons-accueil { grid-column: 2; grid-row: 1 / span 3; }
   .accueil-centre .record-accueil { grid-column: 2; grid-row: 4; }
 }
+
+/* ----- Accueil : cases des jeux ----- */
+#ecran-accueil, #ecran-age, #ecran-categories { gap: .8em; }
+#ecran-accueil .slogan, #ecran-categories .slogan { text-align: center; }
+.titre-hub { font-size: 2.6em !important; color: var(--jaune); text-shadow: 0 4px 0 var(--encre), 0 0 18px rgba(255, 210, 63, .35) !important; letter-spacing: .02em; }
+.cases-jeux {
+  flex: 1; min-height: 0; padding: .4em .2em .6em;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 1em;
+}
+@media (orientation: portrait), (max-aspect-ratio: 4/3) {
+  .cases-jeux { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(10.5em, auto); overflow-y: auto; }
+}
+.case-jeu {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: .35em;
+  min-height: 0; padding: .7em .6em; text-align: center;
+  border: 4px solid var(--encre); border-radius: var(--rayon); box-shadow: var(--ombre);
+  background: var(--couleur, var(--jaune)); color: var(--encre); overflow: hidden;
+  transition: transform .12s;
+}
+.case-jeu:hover { transform: translateY(-4px) rotate(-1.2deg); }
+.case-jeu:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--encre); }
+.case-jeu .picto {
+  flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; font-size: 2.4em; font-weight: 700; line-height: 1;
+  color: var(--blanc); text-shadow: 0 4px 0 var(--encre); -webkit-text-stroke: 2px var(--encre);
+}
+.case-jeu .picto svg { width: auto; height: 100%; max-width: 70%; max-height: 3.2em; }
+.case-jeu .picto .mascotte-place { height: 100%; max-height: 3.4em; width: auto; }
+.case-jeu strong { font-size: 1.05em; line-height: 1.05; }
+.case-jeu small { font-weight: 400; font-size: .72em; line-height: 1.2; }
+.case-jeu .etiquette {
+  position: absolute; top: .5em; right: -2.2em; transform: rotate(35deg);
+  background: var(--encre); color: var(--jaune); font-size: .62em; font-weight: 700; padding: .15em 2.6em;
+}
+.case-jeu.jouable .etiquette { background: var(--rose); color: var(--blanc); }
+.case-jeu.bientot .picto { opacity: .8; }
+.case-jeu.bientot { filter: saturate(.85); }
+.case-jeu.jouable { outline: 4px solid var(--jaune); outline-offset: 3px; animation: appel 2.4s ease-in-out infinite; }
+@keyframes appel { 50% { transform: translateY(-3px) scale(1.02); } }
+.drapeau { display: flex; width: 1.45em; aspect-ratio: 3/2; border: 4px solid var(--encre); border-radius: 6px; overflow: hidden; }
+.drapeau i { flex: 1; }
+.lettres { display: flex; gap: 4px; }
+.lettres i { width: 1.05em; height: 1.05em; display: grid; place-items: center; font-style: normal; font-size: .55em; border: 3px solid var(--encre); border-radius: 6px; -webkit-text-stroke: 0; text-shadow: none; color: var(--encre); background: var(--blanc); }
+.lettres i.v { background: #2ecc71; color: var(--blanc); } .lettres i.j { background: var(--jaune); }
+.pied-hub { padding-bottom: .2em; }
+
+/* ----- Devine l'âge : célèbres ou inconnus ----- */
+.choix-mode { display: flex; gap: .5em; justify-content: center; flex-wrap: wrap; }
+.aide-mode { text-align: center; min-height: 1.2em; }
+.deux-choix { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; align-content: center; }
+@media (orientation: portrait) { .deux-choix { grid-template-columns: 1fr; } }
+.grand-choix {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4em; text-align: center;
+  min-height: 9em; padding: 1em 1.2em; border: 5px solid var(--encre); border-radius: calc(var(--rayon) * 1.2);
+  box-shadow: 0 8px 0 var(--encre); color: var(--encre); transition: transform .12s;
+}
+.grand-choix:hover { transform: translateY(-4px) scale(1.01); }
+.grand-choix:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--encre); }
+.grand-choix strong { font-size: 1.8em; line-height: 1.05; }
+.grand-choix > span:last-child { font-weight: 400; font-size: .9em; max-width: 22em; }
+.choix-celebres { background: var(--jaune); }
+.choix-inconnus { background: var(--turquoise); }
+.pictos-choix span {
+  display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; font-size: 2em; font-weight: 700;
+  background: var(--blanc); border: 4px solid var(--encre); box-shadow: 0 4px 0 var(--encre);
+}
+
+/* ----- Personnes célèbres : catégories ----- */
+.cases-categories { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1em; align-content: center; padding: .3em .2em 1em; }
+@media (orientation: portrait), (max-aspect-ratio: 4/3) { .cases-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; } }
+.case-categorie {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: .25em; text-align: left; min-height: 6.5em; padding: .8em 1em;
+  border: 4px solid var(--encre); border-radius: var(--rayon); box-shadow: var(--ombre);
+  background: var(--couleur, var(--blanc)); color: var(--encre); transition: transform .12s;
+  background-image: radial-gradient(circle at 88% 22%, rgba(255, 255, 255, .5) 0 16%, transparent 17%);
+}
+.case-categorie:hover { transform: translateY(-4px) rotate(-1deg); }
+.case-categorie:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--encre); }
+.case-categorie strong { font-size: 1.25em; }
+.case-categorie span { font-weight: 400; font-size: .8em; }
 
 /* ----- Mascotte ----- */
 .mascotte-place { aspect-ratio: 1; }
@@ -305,11 +383,11 @@ img { -webkit-user-drag: none; }
 
 /* ----- Toast, confettis, secousse ----- */
 .toast {
-  position: fixed; left: 50%; top: calc(var(--u) * 10); transform: translateX(-50%); z-index: 20;
+  position: fixed; left: 50%; bottom: calc(var(--u) * 5 + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; max-width: 92vw; text-align: center;
   background: var(--jaune); color: var(--encre); border: 4px solid var(--encre); border-radius: 999px;
   padding: .4em 1.2em; font-weight: 700; box-shadow: var(--ombre); animation: tombe .45s cubic-bezier(.3, 1.6, .5, 1);
 }
-@keyframes tombe { from { transform: translate(-50%, -150%); } }
+@keyframes tombe { from { transform: translate(-50%, 150%); } }
 #confettis { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
 .secousse { animation: secousse .5s cubic-bezier(.36, .07, .19, .97); }
 @keyframes secousse {

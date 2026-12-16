@@ -1,10 +1,10 @@
 # Devine l'âge 🎂
 
-Un jeu web en français : on voit la photo et le nom d'une personnalité célèbre, et on devine l'âge qu'elle avait sur cette photo.
+Un site de jeux « Devine… » en français. L'accueil affiche une case par jeu. Le premier jeu, **Devine l'âge**, est jouable : on voit la photo et le nom d'une personne, et on devine l'âge qu'elle avait sur cette photo. Les autres cases (Devine le prix, Plus ou moins, Devine le drapeau, Devine le pays, Le mot du jour, Devine le lieu, Devine le film, Devine l'animal, Devine le personnage) sont marquées « Bientôt ».
 Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, téléphone et tablette.
 
-- **120 personnes**, 60 femmes et 60 hommes, de toutes nationalités, réparties en 7 catégories : Sport, Musique, Cinéma et télé, Internet, Divers, **Personnages célèbres** (grandes figures de l'histoire, avec une photo de leur époque) et **Inconnus** (des personnes réelles mais peu connues : il faut deviner rien qu'au visage).
-- **Démarrage direct** : dès que le jeu est chargé, une partie Classique commence. Le menu est accessible avec Pause → Quitter, ou à la fin de la partie.
+- **120 personnes**, 60 femmes et 60 hommes, de toutes nationalités, en deux grands choix. **Personnes célèbres** : on choisit ensuite une catégorie (Tous, Sport, Musique, Cinéma et télé, Internet, Divers ou Personnages historiques, c'est-à-dire de grandes figures de l'histoire avec une photo de leur époque). **Inconnus** : la partie se lance tout de suite, avec des personnes réelles mais peu connues (il faut deviner rien qu'au visage).
+- **Parcours** : Accueil (les cases) → Devine l'âge → Personnes célèbres (puis une catégorie) ou Inconnus → la partie commence. Le mode (Classique, Contre-la-montre ou Survie) se choisit en haut de l'écran Devine l'âge.
 - **4 modes** : Classique (10 stars), Contre-la-montre (60 secondes), Survie (3 cœurs) et Défi du jour (les mêmes 5 stars pour tout le monde).
 - **Points** : 100 pour l'âge exact, puis 80, 60, 45, 30, 20 et 10 selon l'écart. Une série de bonnes réponses multiplie les points par 1,5 puis par 2. Le jeu compte aussi les étoiles, les records et 4 badges.
 - La bonne réponse est **l'âge le jour de la photo**. Il est calculé automatiquement à partir de la date de naissance et de la date de la photo (`date_photo`). Après chaque réponse, le jeu montre aussi la date de la photo et l'âge actuel (ou l'année du décès). Pour quelques photos anciennes, seule l'année est connue : les deux âges possibles comptent alors comme exacts.

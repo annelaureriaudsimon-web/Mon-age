@@ -1282,7 +1282,7 @@
   {
     "id": "frida-kahlo",
     "nom": "Frida Kahlo",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1907-07-06",
     "genre": "F",
     "description": "Peintre mexicaine",
@@ -1299,7 +1299,7 @@
   {
     "id": "lady-diana",
     "nom": "Lady Diana",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1961-07-01",
     "genre": "F",
     "description": "Princesse de Galles",
@@ -1316,7 +1316,7 @@
   {
     "id": "elizabeth-ii",
     "nom": "Élisabeth II",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1926-04-21",
     "genre": "F",
     "description": "Reine du Royaume-Uni de 1952 à 2022",
@@ -1333,7 +1333,7 @@
   {
     "id": "audrey-hepburn",
     "nom": "Audrey Hepburn",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1929-05-04",
     "genre": "F",
     "description": "Actrice britannique (« Diamants sur canapé »)",
@@ -1350,7 +1350,7 @@
   {
     "id": "coco-chanel",
     "nom": "Coco Chanel",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1883-08-19",
     "genre": "F",
     "description": "Créatrice de mode française",
@@ -1367,7 +1367,7 @@
   {
     "id": "simone-veil",
     "nom": "Simone Veil",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1927-07-13",
     "genre": "F",
     "description": "Femme d'État française",
@@ -1384,7 +1384,7 @@
   {
     "id": "agatha-christie",
     "nom": "Agatha Christie",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1890-09-15",
     "genre": "F",
     "description": "Romancière britannique, reine du roman policier",
@@ -1401,7 +1401,7 @@
   {
     "id": "amy-winehouse",
     "nom": "Amy Winehouse",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1983-09-14",
     "genre": "F",
     "description": "Chanteuse britannique",
@@ -1418,7 +1418,7 @@
   {
     "id": "edith-piaf",
     "nom": "Édith Piaf",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1915-12-19",
     "genre": "F",
     "description": "Chanteuse française (« La Vie en rose »)",
@@ -1435,7 +1435,7 @@
   {
     "id": "grace-kelly",
     "nom": "Grace Kelly",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1929-11-12",
     "genre": "F",
     "description": "Actrice américaine devenue princesse de Monaco",
@@ -1452,7 +1452,7 @@
   {
     "id": "albert-einstein",
     "nom": "Albert Einstein",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1879-03-14",
     "genre": "H",
     "description": "Physicien, père de la relativité",
@@ -1469,7 +1469,7 @@
   {
     "id": "nelson-mandela",
     "nom": "Nelson Mandela",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1918-07-18",
     "genre": "H",
     "description": "Président sud-africain, prix Nobel de la paix",
@@ -1486,7 +1486,7 @@
   {
     "id": "neil-armstrong",
     "nom": "Neil Armstrong",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1930-08-05",
     "genre": "H",
     "description": "Astronaute américain, premier homme sur la Lune",
@@ -1503,7 +1503,7 @@
   {
     "id": "salvador-dali",
     "nom": "Salvador Dalí",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1904-05-11",
     "genre": "H",
     "description": "Peintre surréaliste espagnol",
@@ -1520,7 +1520,7 @@
   {
     "id": "bruce-lee",
     "nom": "Bruce Lee",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1940-11-27",
     "genre": "H",
     "description": "Acteur et maître des arts martiaux",
@@ -1537,7 +1537,7 @@
   {
     "id": "john-lennon",
     "nom": "John Lennon",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1940-10-09",
     "genre": "H",
     "description": "Chanteur des Beatles",
@@ -1554,7 +1554,7 @@
   {
     "id": "charles-aznavour",
     "nom": "Charles Aznavour",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1924-05-22",
     "genre": "H",
     "description": "Chanteur et acteur français",
@@ -1571,7 +1571,7 @@
   {
     "id": "steve-jobs",
     "nom": "Steve Jobs",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1955-02-24",
     "genre": "H",
     "description": "Cofondateur d'Apple",
@@ -1588,7 +1588,7 @@
   {
     "id": "diego-maradona",
     "nom": "Diego Maradona",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1960-10-30",
     "genre": "H",
     "description": "Footballeur argentin, champion du monde 1986",
@@ -1605,7 +1605,7 @@
   {
     "id": "freddie-mercury",
     "nom": "Freddie Mercury",
-    "categorie": "Personnages célèbres",
+    "categorie": "Personnages historiques",
     "naissance": "1946-09-05",
     "genre": "H",
     "description": "Chanteur du groupe Queen",

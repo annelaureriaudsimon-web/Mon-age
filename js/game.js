@@ -10,7 +10,34 @@
 
   /* ---------------- Réglages du jeu ---------------- */
   const AGE_DEPART = 40;
-  const CATEGORIES = ["Tous", "Sport", "Musique", "Cinéma et télé", "Internet", "Divers", "Personnages célèbres", "Inconnus"];
+  const CATEGORIES = ["Tous", "Sport", "Musique", "Cinéma et télé", "Internet", "Divers", "Personnages historiques", "Inconnus"];
+  /* Les cases de « Personnes célèbres » (« Tous » = toutes les célébrités, sans les inconnus) */
+  const CASES_CATEGORIES = [
+    { cat: "Tous",                   texte: "Un peu de tout",              couleur: "#ffd23f" },
+    { cat: "Sport",                  texte: "Foot, tennis, judo, natation…", couleur: "#5b9bff" },
+    { cat: "Musique",                texte: "Chanteurs et chanteuses",     couleur: "#ff7ab8" },
+    { cat: "Cinéma et télé",         texte: "Acteurs et actrices",         couleur: "#b08cff" },
+    { cat: "Internet",               texte: "Youtubeurs et streameurs",    couleur: "#2ee6c9" },
+    { cat: "Divers",                 texte: "Sciences, cuisine, espace…",  couleur: "#ffb03b" },
+    { cat: "Personnages historiques", texte: "Les légendes d'hier",        couleur: "#ffffff" }
+  ];
+  /* Les cases de l'accueil : « Devine l'âge » est jouable, les autres arrivent bientôt */
+  const SVG_PAYS = '<svg viewBox="0 0 100 80"><path d="M18 30 L30 14 L48 18 L58 8 L74 16 L86 34 L78 50 L84 64 L62 72 L50 62 L34 70 L20 58 L12 44 Z" fill="#fff" stroke="#1d0b4a" stroke-width="5" stroke-linejoin="round"/></svg>';
+  const SVG_LIEU = '<svg viewBox="0 0 60 80"><path d="M30 76 C30 76 6 46 6 28 A24 24 0 0 1 54 28 C54 46 30 76 30 76 Z" fill="#fff" stroke="#1d0b4a" stroke-width="5" stroke-linejoin="round"/><circle cx="30" cy="28" r="9" fill="#ff6b6b" stroke="#1d0b4a" stroke-width="4"/></svg>';
+  const SVG_PATTE = '<svg viewBox="0 0 80 80"><g fill="#fff" stroke="#1d0b4a" stroke-width="4"><ellipse cx="40" cy="54" rx="18" ry="15"/><ellipse cx="17" cy="34" rx="8" ry="10"/><ellipse cx="31" cy="19" rx="8" ry="10"/><ellipse cx="49" cy="19" rx="8" ry="10"/><ellipse cx="63" cy="34" rx="8" ry="10"/></g></svg>';
+  const JEUX = [
+    { id: "age",       nom: "Devine l'âge",        texte: "Quel âge avait-il sur la photo ?",        couleur: "#ffd23f", jouable: true, picto: '<div class="mascotte-place" data-humeur="contente"></div>' },
+    { id: "prix",      nom: "Devine le prix",      texte: "Le juste prix des objets du quotidien",   couleur: "#ff8a3d", picto: "€?" },
+    { id: "plusmoins", nom: "Plus ou moins",       texte: "Le plus cher, le plus grand, le plus vieux ?", couleur: "#2ee6c9", picto: "▲▼" },
+    { id: "drapeau",   nom: "Devine le drapeau",   texte: "Reconnais les drapeaux du monde",         couleur: "#5b9bff", picto: '<span class="drapeau"><i style="background:#2ecc71"></i><i style="background:#fff"></i><i style="background:#ff6b6b"></i></span>' },
+    { id: "pays",      nom: "Devine le pays",      texte: "Trouve le pays grâce à sa forme",         couleur: "#3ccf7a", picto: SVG_PAYS },
+    { id: "mot",       nom: "Le mot du jour",      texte: "Un mot de 5 lettres en 6 essais",         couleur: "#ffffff", picto: '<span class="lettres"><i class="v">M</i><i class="j">O</i><i>T</i></span>' },
+    { id: "lieu",      nom: "Devine le lieu",      texte: "Où a été prise cette photo ?",            couleur: "#ff6b6b", picto: SVG_LIEU },
+    { id: "film",      nom: "Devine le film",      texte: "Le titre caché derrière des émojis",      couleur: "#b08cff", picto: "▶" },
+    { id: "animal",    nom: "Devine l'animal",     texte: "Une photo zoomée qui se dévoile",         couleur: "#ffb03b", picto: SVG_PATTE },
+    { id: "perso",     nom: "Devine le personnage", texte: "Pose des questions, trouve qui c'est",   couleur: "#ff7ab8", picto: "?" }
+  ];
+  const AIDE_MODES = { classique: "10 personnes, un score total", chrono: "60 secondes, bonus de rapidité", survie: "3 cœurs : plus de 5 ans d'écart, un cœur en moins" };
   const MODES = {
     classique: { nom: "Classique", nb: 10, etoiles: [400, 700] },
     chrono:    { nom: "Contre-la-montre", duree: 60, etoiles: [500, 900] },
@@ -274,7 +301,7 @@
 
   /* ---------------- État de la partie ---------------- */
   const etat = {
-    mode: "classique", categorie: "Tous",
+    mode: "classique", categorie: "Tous", modeChoisi: "classique",
     file: [], index: 0, personne: null,
     score: 0, serie: 0, meilleureSerie: 0, exacts: 0, ecarts: [],
     coeurs: 3, tempsRestant: 60, minuterie: 0,
@@ -285,10 +312,11 @@
   function fileDeQuestions(mode, categorie) {
     if (mode === "defi") {
       const hasard = generateur(hachage("devine-age-" + aujourdhui()));
-      const triees = PERSONNES.slice().sort((a, b) => (a.id < b.id ? -1 : 1));
+      const triees = PERSONNES.filter(p => p.categorie !== "Inconnus").sort((a, b) => (a.id < b.id ? -1 : 1));
       return melanger(triees, hasard).slice(0, MODES.defi.nb);
     }
-    const choix = categorie === "Tous" ? PERSONNES : PERSONNES.filter(p => p.categorie === categorie);
+    const celebres = PERSONNES.filter(p => p.categorie !== "Inconnus");
+    const choix = categorie === "Tous" ? celebres : PERSONNES.filter(p => p.categorie === categorie);
     const melange = melanger(choix.slice());
     return mode === "classique" ? melange.slice(0, MODES.classique.nb) : melange;
   }
@@ -308,7 +336,7 @@
       enregistrer();
       if (CATEGORIES.slice(1).every(c => sauvegarde.categories.includes(c))) debloquer("categories");
     }
-    $(".hud-mode").textContent = MODES[mode].nom + (etat.categorie !== "Tous" ? " · " + etat.categorie : "");
+    $(".hud-mode").textContent = MODES[mode].nom + " · " + (etat.categorie === "Tous" ? "Personnes célèbres" : etat.categorie);
     $(".combo").hidden = true;
     $(".pause-fond").hidden = true;
     majScore(false);
@@ -553,7 +581,7 @@
     clearTimeout(etat.suivantAuto);
     $(".pause-fond").hidden = true;
     Poki.finJeu();
-    afficherAccueil();
+    afficherAge();
   }
 
   /* ---------------- Fin de partie ---------------- */
@@ -659,32 +687,56 @@
 
   /* ---------------- Accueil et modes ---------------- */
   function afficherAccueil() {
-    const fait = (sauvegarde.defis || {})[aujourdhui()];
-    $(".defi-etat").textContent = fait !== undefined ? `(${fait} pts)` : "";
-    const meilleurs = Object.entries(MODES).map(([k]) => sauvegarde.meilleurs[k] || 0);
-    const max = Math.max(...meilleurs);
-    $(".record-accueil").textContent = max > 0 ? `Ton meilleur score : ${max} points` : "";
-    humeur($("#ecran-accueil .mascotte-place"), "contente");
     afficher("accueil");
   }
-  function remplirCategories() {
-    const zone = $(".puces");
-    zone.setAttribute("role", "radiogroup");
-    zone.setAttribute("aria-label", "Catégorie");
-    for (const c of CATEGORIES) {
+  function afficherAge() {
+    const fait = (sauvegarde.defis || {})[aujourdhui()];
+    $(".defi-etat").textContent = fait !== undefined ? `(${fait} pts)` : "";
+    $$("[data-choix-mode]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.choixMode === etat.modeChoisi)));
+    $(".aide-mode").textContent = AIDE_MODES[etat.modeChoisi];
+    afficher("age");
+  }
+  function remplirCases() {
+    const zone = $(".cases-jeux");
+    for (const j of JEUX) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "puce";
-      b.textContent = c;
-      b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", String(c === etat.categorie));
+      b.className = "case-jeu " + (j.jouable ? "jouable" : "bientot");
+      b.style.setProperty("--couleur", j.couleur);
+      b.innerHTML = `<span class="etiquette">${j.jouable ? "Jouer" : "Bientôt"}</span><span class="picto" aria-hidden="true">${j.picto}</span><strong></strong><small></small>`;
+      $("strong", b).textContent = j.nom;
+      $("small", b).textContent = j.texte;
+      b.setAttribute("aria-label", `${j.nom} : ${j.texte}${j.jouable ? "" : " (bientôt disponible)"}`);
+      if (j.jouable) b.dataset.focus = "";
       b.addEventListener("click", () => {
-        etat.categorie = c;
-        $$(".puce").forEach(x => x.setAttribute("aria-checked", String(x === b)));
         Son.jouer("clic");
+        if (j.id === "age") afficherAge();
+        else toast(`${j.nom} : bientôt disponible !`);
       });
       zone.appendChild(b);
     }
+    const cats = $(".cases-categories");
+    for (const c of CASES_CATEGORIES) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "case-categorie";
+      b.style.setProperty("--couleur", c.couleur);
+      b.innerHTML = "<strong></strong><span></span>";
+      $("strong", b).textContent = c.cat;
+      $("span", b).textContent = c.texte;
+      if (c.cat === "Tous") b.dataset.focus = "";
+      b.addEventListener("click", () => { Son.jouer("clic"); lancerPartie(etat.modeChoisi, c.cat); });
+      cats.appendChild(b);
+    }
+    $$("[data-choix-mode]").forEach(b => b.addEventListener("click", () => {
+      etat.modeChoisi = b.dataset.choixMode;
+      Son.jouer("clic");
+      afficherAgeSansBouger();
+    }));
+  }
+  function afficherAgeSansBouger() {
+    $$("[data-choix-mode]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.choixMode === etat.modeChoisi)));
+    $(".aide-mode").textContent = AIDE_MODES[etat.modeChoisi];
   }
 
   /* ---------------- Effets : confettis et secousse ---------------- */
@@ -731,7 +783,7 @@
 
   function brancherCommandes() {
     document.addEventListener("pointerdown", e => {
-      const b = e.target.closest(".bouton, .icone-bouton, .bouton-rond, .carte-mode, .puce");
+      const b = e.target.closest(".bouton, .icone-bouton, .bouton-rond, .case-jeu, .case-categorie, .grand-choix, .puce");
       if (b) rebond(b);
     });
     document.addEventListener("click", e => {
@@ -739,8 +791,10 @@
       if (!b) return;
       Son.jouer("clic");
       switch (b.dataset.action) {
-        case "modes": afficher("modes"); break;
         case "accueil": afficherAccueil(); break;
+        case "age": afficherAge(); break;
+        case "celebres": afficher("categories"); break;
+        case "inconnus": lancerPartie(etat.modeChoisi, "Inconnus"); break;
         case "defi": lancerPartie("defi", "Tous"); break;
         case "badges": remplirBadges(); afficher("badges"); break;
         case "credits": remplirCredits(); afficher("credits"); break;
@@ -749,7 +803,6 @@
         case "quitter": quitterPartie(); break;
       }
     });
-    $$(".carte-mode").forEach(c => c.addEventListener("click", () => { Son.jouer("clic"); lancerPartie(c.dataset.mode, etat.categorie); }));
     $$(".bouton-son").forEach(b => b.addEventListener("click", () => Son.basculer()));
     $(".bouton-pause").addEventListener("click", mettreEnPause);
     $(".bouton-valider").addEventListener("click", valider);
@@ -788,7 +841,9 @@
         } else if (etat.phase === "revelation" && e.key === "Enter") {
           e.preventDefault(); suivant(); return;
         }
-      } else if (e.key === "Escape" && ["modes", "badges", "credits"].includes(ecranCourant)) {
+      } else if (e.key === "Escape" && ecranCourant === "categories") {
+        afficherAge();
+      } else if (e.key === "Escape" && ["age", "badges", "credits"].includes(ecranCourant)) {
         afficherAccueil();
       }
     });
@@ -824,11 +879,12 @@
     progression(75);
     await sdk;
     progression(100);
-    remplirCategories();
+    remplirCases();
+    installerMascottes();
     brancherCommandes();
     Poki.chargementTermine();
-    // On arrive directement dans une partie (le menu reste accessible avec Pause → Quitter, ou en fin de partie)
-    setTimeout(() => lancerPartie("classique", "Tous"), 150);
+    // On arrive sur l'accueil, avec toutes les cases « Devine… »
+    setTimeout(afficherAccueil, 150);
   }
 
   // Petit accès pour les tests et la console

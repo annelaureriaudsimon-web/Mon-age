@@ -24,53 +24,60 @@
       <p class="petit">Chargement…</p>
     </section>
 
-    <!-- Accueil -->
+    <!-- Accueil : toutes les cases « Devine… » -->
     <section id="ecran-accueil" class="ecran" aria-label="Accueil">
       <div class="barre-haut">
         <span></span>
+        <h1 class="titre-hub">Devine&nbsp;!</h1>
         <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
       </div>
-      <div class="accueil-centre">
-        <img class="logo" src="images/logo.png" alt="Devine l'âge" width="600" height="300">
-        <div class="mascotte-place" data-humeur="contente"></div>
-        <p class="slogan">Quel âge avaient les stars sur leur photo ? À toi de deviner !</p>
-        <div class="boutons-accueil">
-          <button class="bouton bouton-geant" type="button" data-action="modes" data-focus>Jouer</button>
-          <button class="bouton bouton-rose" type="button" data-action="defi">Défi du jour <span class="defi-etat"></span></button>
-          <div class="ligne-boutons">
-            <button class="bouton bouton-blanc" type="button" data-action="badges">Badges</button>
-            <button class="bouton bouton-blanc" type="button" data-action="credits">Crédits</button>
-          </div>
-        </div>
-        <p class="record-accueil petit"></p>
+      <p class="slogan">Plein de jeux pour deviner. Choisis le tien&nbsp;!</p>
+      <div class="cases-jeux"></div>
+      <div class="ligne-boutons pied-hub">
+        <button class="bouton bouton-blanc bouton-petit" type="button" data-action="badges">Badges</button>
+        <button class="bouton bouton-blanc bouton-petit" type="button" data-action="credits">Crédits</button>
       </div>
     </section>
 
-    <!-- Choix du mode -->
-    <section id="ecran-modes" class="ecran" aria-label="Choix du mode">
+    <!-- Devine l'âge : célèbres ou inconnus -->
+    <section id="ecran-age" class="ecran" aria-label="Devine l'âge">
       <div class="barre-haut">
-        <button class="bouton bouton-blanc bouton-petit" type="button" data-action="accueil">← Retour</button>
-        <h1>Choisis ta partie</h1>
+        <button class="bouton bouton-blanc bouton-petit" type="button" data-action="accueil">← Accueil</button>
+        <h1>Devine l'âge</h1>
         <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
       </div>
-      <fieldset class="categories">
-        <legend>Catégorie</legend>
-        <div class="puces"></div>
-      </fieldset>
-      <div class="cartes-modes">
-        <button class="carte-mode" type="button" data-mode="classique" data-focus>
-          <strong>Classique</strong><span>10 personnalités, un score total</span>
+      <div class="choix-mode" role="radiogroup" aria-label="Mode de jeu">
+        <button type="button" class="puce" role="radio" data-choix-mode="classique" aria-checked="true">Classique</button>
+        <button type="button" class="puce" role="radio" data-choix-mode="chrono" aria-checked="false">Contre-la-montre</button>
+        <button type="button" class="puce" role="radio" data-choix-mode="survie" aria-checked="false">Survie</button>
+      </div>
+      <p class="aide-mode petit"></p>
+      <div class="deux-choix">
+        <button class="grand-choix choix-celebres" type="button" data-action="celebres" data-focus>
+          <span class="pictos-choix" aria-hidden="true"><span>★</span></span>
+          <strong>Personnes célèbres</strong>
+          <span>Sport, musique, cinéma, internet, histoire… choisis ta catégorie</span>
         </button>
-        <button class="carte-mode mode-chrono" type="button" data-mode="chrono">
-          <strong>Contre-la-montre</strong><span>60 secondes, bonus de rapidité</span>
-        </button>
-        <button class="carte-mode mode-survie" type="button" data-mode="survie">
-          <strong>Survie</strong><span>3 cœurs : plus de 5 ans d'écart, un cœur en moins</span>
-        </button>
-        <button class="carte-mode mode-defi" type="button" data-mode="defi">
-          <strong>Défi du jour</strong><span>Les mêmes 5 stars pour tout le monde</span>
+        <button class="grand-choix choix-inconnus" type="button" data-action="inconnus">
+          <span class="pictos-choix" aria-hidden="true"><span>?</span></span>
+          <strong>Inconnus</strong>
+          <span>Des vraies personnes que personne ne connaît : devine rien qu'au visage</span>
         </button>
       </div>
+      <div class="ligne-boutons">
+        <button class="bouton bouton-rose" type="button" data-action="defi">Défi du jour <span class="defi-etat"></span></button>
+      </div>
+    </section>
+
+    <!-- Personnes célèbres : choix de la catégorie -->
+    <section id="ecran-categories" class="ecran" aria-label="Choix de la catégorie">
+      <div class="barre-haut">
+        <button class="bouton bouton-blanc bouton-petit" type="button" data-action="age">← Retour</button>
+        <h1>Personnes célèbres</h1>
+        <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
+      </div>
+      <p class="slogan">Choisis ta catégorie, la partie commence tout de suite.</p>
+      <div class="cases-categories"></div>
     </section>
 
     <!-- Jeu -->
@@ -159,8 +166,8 @@
           <button class="bouton bouton-geant" type="button" data-action="rejouer" data-focus>Rejouer</button>
         </div>
         <div class="ligne-boutons">
-          <button class="bouton bouton-blanc" type="button" data-action="modes">Changer de mode</button>
-          <button class="bouton bouton-blanc" type="button" data-action="accueil">Menu</button>
+          <button class="bouton bouton-blanc" type="button" data-action="age">Changer de catégorie</button>
+          <button class="bouton bouton-blanc" type="button" data-action="accueil">Accueil</button>
         </div>
       </div>
     </section>
