@@ -149,6 +149,91 @@
       </div>
     </section>
 
+    <!-- Devine le prix : choix du mode -->
+    <section id="ecran-prix" class="ecran" aria-label="Devine le prix">
+      <div class="barre-haut">
+        <button class="bouton bouton-blanc bouton-petit" type="button" data-action="accueil">← Accueil</button>
+        <h1>Devine le prix</h1>
+        <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
+      </div>
+      <p class="slogan">Des vrais prix moyens en France, relevés par l'Insee. Choisis ton mode&nbsp;!</p>
+      <div class="trois-choix">
+        <button class="grand-choix choix-prix" type="button" data-prix-mode="classique" data-focus>
+          <span class="pictos-choix" aria-hidden="true"><span>€</span></span>
+          <strong>Classique</strong><span>10 objets, un score total</span>
+        </button>
+        <button class="grand-choix choix-prix chrono" type="button" data-prix-mode="chrono">
+          <span class="pictos-choix" aria-hidden="true"><span>60</span></span>
+          <strong>Contre-la-montre</strong><span>60 secondes, bonus de rapidité</span>
+        </button>
+        <button class="grand-choix choix-prix survie" type="button" data-prix-mode="survie">
+          <span class="pictos-choix" aria-hidden="true"><span>3</span></span>
+          <strong>Survie</strong><span>3 cœurs : plus de 35 % d'écart, un cœur en moins</span>
+        </button>
+      </div>
+      <p class="petit source-prix">Source : Insee, prix moyens de vente au détail en France métropolitaine, novembre 2026.</p>
+    </section>
+
+    <!-- Devine le prix : partie -->
+    <section id="ecran-prix-jeu" class="ecran ecran-partie" aria-label="Partie de Devine le prix">
+      <div class="hud">
+        <div class="hud-gauche">
+          <span class="hud-mode"></span>
+          <span class="hud-progression"></span>
+        </div>
+        <div class="hud-score"><span class="hud-score-valeur">0</span><small>points</small></div>
+        <div class="hud-droite">
+          <span class="combo" hidden></span>
+          <button class="icone-bouton bouton-pause-prix" type="button" aria-label="Pause"><img src="images/ui/pause.png" alt=""></button>
+          <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
+        </div>
+      </div>
+      <div class="zone-jeu">
+        <div class="cote-carte">
+          <div class="carte retournee">
+            <div class="carte-interieur">
+              <div class="face face-photo"><img class="photo" alt=""></div>
+              <div class="face face-dos face-dos-prix"><span>€</span></div>
+            </div>
+          </div>
+          <div class="identite">
+            <h2 class="nom"></h2>
+            <p class="quantite"></p>
+          </div>
+        </div>
+        <div class="cote-reponse">
+          <div class="panneau panneau-choix">
+            <p class="question">Combien ça coûte&nbsp;?</p>
+            <output class="valeur-prix" aria-live="polite"><span>0</span><small>€</small></output>
+            <div class="clavier" role="group" aria-label="Pavé numérique">
+              <button type="button" data-touche="7">7</button><button type="button" data-touche="8">8</button><button type="button" data-touche="9">9</button>
+              <button type="button" data-touche="4">4</button><button type="button" data-touche="5">5</button><button type="button" data-touche="6">6</button>
+              <button type="button" data-touche="1">1</button><button type="button" data-touche="2">2</button><button type="button" data-touche="3">3</button>
+              <button type="button" data-touche="," aria-label="Virgule">,</button><button type="button" data-touche="0">0</button><button type="button" data-touche="effacer" aria-label="Effacer">⌫</button>
+            </div>
+            <button class="bouton bouton-geant bouton-valider-prix" type="button">Valider</button>
+            <p class="aide-clavier petit">Clavier : tape le prix, Entrée pour valider</p>
+          </div>
+          <div class="panneau panneau-revelation" hidden>
+            <div class="mascotte-place" data-humeur="neutre"></div>
+            <p class="message"></p>
+            <div class="compteur compteur-prix"><span>0</span></div>
+            <p class="source petit"></p>
+            <p class="ton-choix petit"></p>
+            <p class="gain"></p>
+            <button class="bouton bouton-geant bouton-suivant-prix" type="button">Suivant →</button>
+          </div>
+        </div>
+      </div>
+      <div class="pause-fond" hidden>
+        <div class="boite" role="dialog" aria-modal="true" aria-labelledby="titre-pause-prix">
+          <h2 id="titre-pause-prix">Pause</h2>
+          <button class="bouton bouton-geant" type="button" data-prix-action="reprendre">Reprendre</button>
+          <button class="bouton bouton-blanc" type="button" data-prix-action="quitter">Quitter la partie</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Fin de partie -->
     <section id="ecran-fin" class="ecran" aria-label="Fin de partie">
       <div class="boite boite-fin">
@@ -166,7 +251,7 @@
           <button class="bouton bouton-geant" type="button" data-action="rejouer" data-focus>Rejouer</button>
         </div>
         <div class="ligne-boutons">
-          <button class="bouton bouton-blanc" type="button" data-action="age">Changer de catégorie</button>
+          <button class="bouton bouton-blanc bouton-changer" type="button" data-action="changer">Changer de catégorie</button>
           <button class="bouton bouton-blanc" type="button" data-action="accueil">Accueil</button>
         </div>
       </div>
@@ -194,6 +279,8 @@
         <p>Jeu « Devine l'âge ». Dates de naissance : <strong>Wikidata</strong> (CC0). Police <strong>Fredoka</strong> (SIL Open Font License). Icônes : <strong>Kenney</strong> (kenney.nl, CC0). Bruitages créés avec <strong>sfxr</strong>.</p>
         <p>Photos issues de <strong>Wikimedia Commons</strong>, recadrées et compressées pour le jeu. Licences CC BY / CC BY-SA : creativecommons.org/licenses. Merci à tous les photographes :</p>
         <ul class="liste-credits"></ul>
+        <p><strong>Devine le prix</strong> : prix moyens de vente au détail en France métropolitaine publiés par l'<strong>Insee</strong> (novembre 2026). Photos issues de Wikimedia Commons :</p>
+        <ul class="liste-credits liste-credits-prix"></ul>
       </div>
     </section>
 
@@ -225,5 +312,6 @@
   </template>
 
   <script src="js/game.js"></script>
+  <script src="js/prix.js"></script>
 </body>
 </html>

@@ -30,6 +30,9 @@ style.css
 js/game.js
 data/personnalites.json
 data/personnalites.js
+data/prix.json
+data/prix.js
+js/prix.js
 images/        (photos, logo, et ui/ avec les icônes)
 fonts/
 sons/

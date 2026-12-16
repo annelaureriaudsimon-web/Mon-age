@@ -1,6 +1,6 @@
 # Devine l'âge 🎂
 
-Un site de jeux « Devine… » en français. L'accueil affiche une case par jeu. Le premier jeu, **Devine l'âge**, est jouable : on voit la photo et le nom d'une personne, et on devine l'âge qu'elle avait sur cette photo. Les autres cases (Devine le prix, Plus ou moins, Devine le drapeau, Devine le pays, Le mot du jour, Devine le lieu, Devine le film, Devine l'animal, Devine le personnage) sont marquées « Bientôt ».
+Un site de jeux « Devine… » en français. L'accueil affiche une case par jeu. Deux jeux sont jouables. **Devine l'âge** : on voit la photo et le nom d'une personne, et on devine l'âge qu'elle avait sur cette photo. **Devine le prix** : on voit un produit ou un service (un kilo de tomates, une heure de plombier, 1 000 litres de fioul…) et on tape son prix sur un pavé numérique ; ce sont les vrais prix moyens en France relevés par l'Insee. Les autres cases (Plus ou moins, Devine le drapeau, Devine le pays, Le mot du jour, Devine le lieu, Devine le film, Devine l'animal, Devine le personnage) sont marquées « Bientôt ».
 Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, téléphone et tablette.
 
 - **120 personnes**, 60 femmes et 60 hommes, de toutes nationalités, en deux grands choix. **Personnes célèbres** : on choisit ensuite une catégorie (Tous, Sport, Musique, Cinéma et télé, Internet, Divers ou Personnages historiques, c'est-à-dire de grandes figures de l'histoire avec une photo de leur époque). **Inconnus** : la partie se lance tout de suite, avec des personnes réelles mais peu connues (il faut deviner rien qu'au visage).
@@ -17,7 +17,9 @@ Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, 
 |---|---|
 | `index.html` | La page du jeu (c'est elle qu'on ouvre) |
 | `style.css` | Les couleurs, les formes, les animations |
-| `js/game.js` | Toute la logique du jeu |
+| `js/game.js` | L'accueil, Devine l'âge et les outils communs (sons, badges, écran de fin, Poki) |
+| `js/prix.js` | Devine le prix |
+| `data/prix.json` | Les objets de Devine le prix : nom, quantité, prix moyen Insee, numéro de série Insee, photo, auteur, licence (copie automatique dans `data/prix.js`) |
 | `data/personnalites.json` | La liste des personnalités : nom, catégorie, date de naissance, description, identifiant Wikidata, photo, date de la photo, auteur, licence, lien |
 | `data/personnalites.js` | Une copie automatique de la liste. Elle sert quand on ouvre `index.html` sans serveur. |
 | `images/` | Les photos (WebP, 400 × 400, moins de 40 Ko chacune), le logo et `ui/` pour les icônes |
