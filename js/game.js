@@ -429,7 +429,8 @@
     const vrai = etat.valeur < plage.min ? plage.min : etat.valeur > plage.max ? plage.max : etat.valeur;
     const base = pointsPourEcart(ecart);
     const bon = ecart <= 2;
-    etat.serie = bon ? etat.serie + 1 : 0;
+    // une erreur remet la série à zéro, sauf si un bouclier de la boutique la protège
+    etat.serie = bon ? etat.serie + 1 : (window.DevineBoutique && window.DevineBoutique.bouclier(etat.serie) ? etat.serie : 0);
     etat.meilleureSerie = Math.max(etat.meilleureSerie, etat.serie);
     const mult = bon ? multiplicateur(etat.serie) : 1;
     let bonus = 0;
@@ -642,6 +643,12 @@
     zoneEtoiles.setAttribute("aria-label", `${etoiles} étoile${etoiles > 1 ? "s" : ""} sur 3`);
     $(".score-fin span").textContent = o.score;
     $(".record-fin").textContent = record && o.score > 0 ? "Nouveau record !" : `Meilleur score : ${Math.max(ancien, o.score)}`;
+    // les points de la partie vont dans la cagnotte (boutique)
+    const cagnotte = window.DevineBoutique ? window.DevineBoutique.crediter(o.score) : null;
+    const zoneCagnotte = $(".cagnotte-fin");
+    zoneCagnotte.hidden = !cagnotte;
+    zoneCagnotte.innerHTML = "";
+    if (cagnotte) cagnotte.lignes.forEach(l => { const span = document.createElement("span"); span.textContent = l; zoneCagnotte.appendChild(span); });
     $$(".stats > div").forEach((d, k) => {
       const st = o.stats[k];
       d.hidden = !st;
@@ -660,7 +667,7 @@
     actionsFin = { rejouer: o.rejouer, changer: o.changer };
     $(".bouton-changer").textContent = o.texteChanger || "Changer de mode";
     Son.jouer("fin");
-    if (etoiles === 3 || record) setTimeout(confettis, 300);
+    if (etoiles === 3 || record || (cagnotte && cagnotte.niveauMonte)) setTimeout(confettis, 300);
     afficher("fin");
     annoncer(`Partie terminée. ${o.score} points, ${etoiles} étoiles sur 3.`);
   }
@@ -715,6 +722,7 @@
 
   /* ---------------- Accueil et modes ---------------- */
   function afficherAccueil() {
+    if (window.DevineBoutique) window.DevineBoutique.majProfil();
     afficher("accueil");
   }
   function afficherAge() {
@@ -829,6 +837,7 @@
         case "defi": lancerPartie("defi", "Tous"); break;
         case "badges": remplirBadges(); afficher("badges"); break;
         case "credits": remplirCredits(); afficher("credits"); break;
+        case "boutique": if (window.DevineBoutique) window.DevineBoutique.ouvrir(); break;
         case "rejouer": actionsFin.rejouer(); break;
         case "changer": actionsFin.changer(); break;
         case "reprendre": reprendre(); break;
@@ -875,7 +884,7 @@
         }
       } else if (e.key === "Escape" && ecranCourant === "categories") {
         afficherAge();
-      } else if (e.key === "Escape" && ["age", "badges", "credits"].includes(ecranCourant)) {
+      } else if (e.key === "Escape" && ["age", "badges", "credits", "boutique"].includes(ecranCourant)) {
         afficherAccueil();
       }
     });

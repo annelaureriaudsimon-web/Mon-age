@@ -37,6 +37,7 @@ data/pays.json
 data/pays.js
 js/plusmoins.js
 js/drapeau.js
+js/boutique.js
 images/        (photos, logo, prix/, drapeaux/ et ui/ avec les icônes)
 fonts/
 sons/

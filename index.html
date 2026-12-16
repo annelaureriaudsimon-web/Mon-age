@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Devine l'âge</title>
-  <meta name="claude:search" content="Site de jeux de devinettes en français : l'accueil affiche des cases colorées, une par jeu. Quatre jeux sont jouables : Devine l'âge (photo d'une personne célèbre ou inconnue, on devine son âge avec un grand curseur), Devine le prix (vrais prix moyens Insee, pavé numérique) et Plus ou moins (deux cartes : pays les plus peuplés avec drapeaux, prix ou âge des stars ; 10 questions par partie, bonus de série) et Devine le drapeau (un grand drapeau, 4 noms de pays au choix, par continent selon l'ONU). Style cartoon violet, rose, jaune et turquoise avec une mascotte, façon jeux Poki.">
+  <meta name="claude:search" content="Site de jeux de devinettes en français : l'accueil affiche des cases colorées, une par jeu. Quatre jeux sont jouables : Devine l'âge (photo d'une personne célèbre ou inconnue, on devine son âge avec un grand curseur), Devine le prix (vrais prix moyens Insee, pavé numérique) et Plus ou moins (deux cartes : pays les plus peuplés avec drapeaux, prix ou âge des stars ; 10 questions par partie, bonus de série) et Devine le drapeau (un grand drapeau, 4 noms de pays au choix, par continent selon l'ONU). Les points gagnés vont dans une cagnotte affichée à l'accueil avec un niveau ; une boutique vend des accessoires pour la mascotte, des fonds d'écran et des jokers (50/50, bouclier de série, points ×2). Style cartoon violet, rose, jaune et turquoise avec une mascotte, façon jeux Poki.">
   <meta name="description" content="Devine l'âge des célébrités ! Un jeu rapide et coloré : sport, musique, cinéma, internet…">
   <meta name="theme-color" content="#6c3bf5">
   <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,9 +31,19 @@
         <h1 class="titre-hub">Devine&nbsp;!</h1>
         <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
       </div>
-      <p class="slogan">Plein de jeux pour deviner. Choisis le tien&nbsp;!</p>
+      <button class="profil-hub" type="button" data-action="boutique">
+        <span class="cadre-niveau" data-palier="bronze"><span class="mascotte-place" data-humeur="neutre"></span></span>
+        <span class="infos-niveau">
+          <strong class="titre-niveau">Niveau 1 · Débutant</strong>
+          <span class="barre-niveau" aria-hidden="true"><i></i></span>
+          <span class="reste-niveau petit"></span>
+        </span>
+        <span class="solde"><img src="images/ui/etoile.png" alt=""><strong class="solde-valeur">0</strong><small>points</small></span>
+        <span class="aller-boutique">Boutique</span>
+      </button>
       <div class="cases-jeux"></div>
       <div class="ligne-boutons pied-hub">
+        <button class="bouton bouton-petit" type="button" data-action="boutique">Boutique</button>
         <button class="bouton bouton-blanc bouton-petit" type="button" data-action="badges">Badges</button>
         <button class="bouton bouton-blanc bouton-petit" type="button" data-action="credits">Crédits</button>
       </div>
@@ -349,9 +359,10 @@
             <button class="bouton reponse" type="button" data-reponse="3"><span class="touche" aria-hidden="true">4</span><span class="nom-reponse"></span></button>
           </div>
           <p class="info-drapeau petit" aria-hidden="true"></p>
+          <button class="bouton bouton-blanc bouton-petit joker-5050" type="button" hidden>Joker 50/50 <span class="nb-joker"></span></button>
         </div>
       </div>
-      <p class="aide-clavier petit">Clavier : touches 1, 2, 3, 4 pour répondre · Échap pour la pause</p>
+      <p class="aide-clavier petit">Clavier : touches 1, 2, 3, 4 pour répondre · J pour le joker 50/50 · Échap pour la pause</p>
       <div class="pause-fond" hidden>
         <div class="boite" role="dialog" aria-modal="true" aria-labelledby="titre-pause-drapeau">
           <h2 id="titre-pause-drapeau">Pause</h2>
@@ -361,6 +372,26 @@
       </div>
     </section>
 
+    <!-- Boutique -->
+    <section id="ecran-boutique" class="ecran" aria-label="Boutique">
+      <div class="barre-haut">
+        <button class="bouton bouton-blanc bouton-petit" type="button" data-action="accueil">← Accueil</button>
+        <h1>Boutique</h1>
+        <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
+      </div>
+      <div class="entete-boutique">
+        <span class="solde"><img src="images/ui/etoile.png" alt=""><strong class="solde-valeur">0</strong><small>points à dépenser</small></span>
+        <span class="niveau-boutique"></span>
+      </div>
+      <div class="puces onglets" role="radiogroup" aria-label="Rayon">
+        <button class="puce" type="button" role="radio" data-onglet="acc" aria-checked="true">Mascotte</button>
+        <button class="puce" type="button" role="radio" data-onglet="fond" aria-checked="false">Fonds d'écran</button>
+        <button class="puce" type="button" role="radio" data-onglet="joker" aria-checked="false">Jokers</button>
+      </div>
+      <div class="articles"></div>
+      <p class="petit aide-boutique">Chaque partie ajoute ton score à ta cagnotte. Acheter ne fait pas baisser ton niveau, et chaque nouveau niveau t'offre un bouclier.</p>
+    </section>
+
     <!-- Fin de partie -->
     <section id="ecran-fin" class="ecran" aria-label="Fin de partie">
       <div class="boite boite-fin">
@@ -368,6 +399,7 @@
         <div class="etoiles" role="img" aria-label=""></div>
         <p class="score-fin"><span>0</span> points</p>
         <p class="record-fin"></p>
+        <p class="cagnotte-fin" hidden></p>
         <dl class="stats">
           <div><dt>Âges exacts</dt><dd class="stat-exacts">0</dd></div>
           <div><dt>Écart moyen</dt><dd class="stat-ecart">0</dd></div>
@@ -421,9 +453,11 @@
   <template id="modele-mascotte">
     <svg class="mascotte" viewBox="0 0 140 140" aria-hidden="true">
       <g class="mascotte-corps">
-        <polygon points="70,4 50,40 90,40" fill="#ff4fa3" stroke="#1d0b4a" stroke-width="4" stroke-linejoin="round"/>
-        <circle cx="64" cy="26" r="3.5" fill="#ffd23f"/><circle cx="75" cy="33" r="3.5" fill="#ffd23f"/>
-        <circle cx="70" cy="6" r="7" fill="#ffd23f" stroke="#1d0b4a" stroke-width="4"/>
+        <g class="acc acc-fete">
+          <polygon points="70,4 50,40 90,40" fill="#ff4fa3" stroke="#1d0b4a" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="64" cy="26" r="3.5" fill="#ffd23f"/><circle cx="75" cy="33" r="3.5" fill="#ffd23f"/>
+          <circle cx="70" cy="6" r="7" fill="#ffd23f" stroke="#1d0b4a" stroke-width="4"/>
+        </g>
         <ellipse cx="70" cy="86" rx="50" ry="46" fill="#2ee6c9" stroke="#1d0b4a" stroke-width="5"/>
         <ellipse cx="54" cy="70" rx="12" ry="7" fill="#fff" opacity=".45"/>
         <circle cx="40" cy="98" r="8" fill="#ff4fa3" opacity=".45"/><circle cx="100" cy="98" r="8" fill="#ff4fa3" opacity=".45"/>
@@ -435,6 +469,44 @@
         <path class="bouche bouche-contente" d="M52 100 Q70 126 88 100 Z" fill="#1d0b4a" stroke="#1d0b4a" stroke-width="4" stroke-linejoin="round"/>
         <ellipse class="bouche bouche-surprise" cx="70" cy="108" rx="8" ry="10" fill="#1d0b4a"/>
         <path class="bouche bouche-triste" d="M56 112 Q70 98 84 112" fill="none" stroke="#1d0b4a" stroke-width="5" stroke-linecap="round"/>
+        <!-- Accessoires de la boutique (un seul visible à la fois) -->
+        <g class="acc acc-noel">
+          <path d="M34 46 Q40 10 82 8 Q112 8 120 34 Q104 24 96 46 Z" fill="#e11d48" stroke="#1d0b4a" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="30" y="38" width="80" height="13" rx="6.5" fill="#fff" stroke="#1d0b4a" stroke-width="4"/>
+          <circle cx="120" cy="36" r="8" fill="#fff" stroke="#1d0b4a" stroke-width="4"/>
+        </g>
+        <g class="acc acc-casquette">
+          <path d="M30 56 Q28 20 70 18 Q112 20 110 56 Q70 44 30 56 Z" fill="#3b82f6" stroke="#1d0b4a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M98 50 Q124 46 134 58 Q114 64 96 60 Z" fill="#1e40af" stroke="#1d0b4a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M70 19 L70 50" stroke="#1d0b4a" stroke-width="3" opacity=".5"/>
+          <circle cx="70" cy="18" r="5" fill="#ffd23f" stroke="#1d0b4a" stroke-width="3"/>
+        </g>
+        <g class="acc acc-lunettes">
+          <rect x="37" y="71" width="31" height="21" rx="8" fill="#1d0b4a"/>
+          <rect x="72" y="71" width="31" height="21" rx="8" fill="#1d0b4a"/>
+          <path d="M66 78 Q70 74 74 78" fill="none" stroke="#1d0b4a" stroke-width="4"/>
+          <path d="M37 76 L24 72 M103 76 L116 72" stroke="#1d0b4a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M43 76 L50 76 M78 76 L85 76" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <g class="acc acc-couronne">
+          <polygon points="42,46 40,16 56,30 70,8 84,30 100,16 98,46" fill="#ffd23f" stroke="#1d0b4a" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="70" cy="36" r="5" fill="#e11d48" stroke="#1d0b4a" stroke-width="2.5"/>
+          <circle cx="53" cy="38" r="3.5" fill="#2ee6c9" stroke="#1d0b4a" stroke-width="2"/><circle cx="87" cy="38" r="3.5" fill="#2ee6c9" stroke="#1d0b4a" stroke-width="2"/>
+        </g>
+        <g class="acc acc-haut-de-forme">
+          <rect x="48" y="2" width="44" height="40" rx="4" fill="#1d0b4a" stroke="#1d0b4a" stroke-width="4"/>
+          <rect x="48" y="30" width="44" height="8" fill="#ff4fa3"/>
+          <ellipse cx="70" cy="44" rx="38" ry="8" fill="#1d0b4a"/>
+          <path d="M55 8 L55 26" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+        </g>
+        <g class="acc acc-viking">
+          <path d="M40 40 Q20 34 14 8 Q30 24 48 30 Z" fill="#fff4d6" stroke="#1d0b4a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M100 40 Q120 34 126 8 Q110 24 92 30 Z" fill="#fff4d6" stroke="#1d0b4a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M32 54 Q32 16 70 16 Q108 16 108 54 Z" fill="#c3cad8" stroke="#1d0b4a" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="29" y="44" width="82" height="12" rx="5" fill="#a26b3a" stroke="#1d0b4a" stroke-width="4"/>
+          <path d="M70 17 L70 44" stroke="#1d0b4a" stroke-width="3"/>
+          <circle cx="44" cy="50" r="2.5" fill="#1d0b4a"/><circle cx="70" cy="50" r="2.5" fill="#1d0b4a"/><circle cx="96" cy="50" r="2.5" fill="#1d0b4a"/>
+        </g>
       </g>
     </svg>
   </template>
@@ -443,5 +515,6 @@
   <script src="js/prix.js"></script>
   <script src="js/plusmoins.js"></script>
   <script src="js/drapeau.js"></script>
+  <script src="js/boutique.js"></script>
 </body>
 </html>

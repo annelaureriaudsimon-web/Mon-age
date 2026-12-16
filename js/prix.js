@@ -151,7 +151,7 @@
     const r = Math.abs(v - o.prix) / o.prix;
     const base = pointsPourEcart(r);
     const bon = r <= 0.10;
-    e.serie = bon ? e.serie + 1 : 0;
+    e.serie = bon ? e.serie + 1 : (window.DevineBoutique && window.DevineBoutique.bouclier(e.serie) ? e.serie : 0); // bouclier de la boutique
     e.meilleureSerie = Math.max(e.meilleureSerie, e.serie);
     const mult = bon ? D.multiplicateur(e.serie) : 1;
     let bonus = 0;

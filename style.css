@@ -42,7 +42,7 @@ img { -webkit-user-drag: none; }
 /* ----- Fond animé ----- */
 #fond {
   position: fixed; inset: 0; z-index: 0; overflow: hidden;
-  background: linear-gradient(135deg, #6c3bf5 0%, #9a3be0 45%, #ff5fa8 100%);
+  background: var(--degrade, linear-gradient(135deg, #6c3bf5 0%, #9a3be0 45%, #ff5fa8 100%));
   background-size: 200% 200%;
   animation: degrade 18s ease-in-out infinite alternate;
 }
@@ -539,4 +539,112 @@ img { -webkit-user-drag: none; }
   .reponses-drapeau { gap: .45em; }
   .reponse { font-size: 1.05em; min-height: 2.4em; }
   #ecran-drapeau-jeu .aide-clavier { display: none; }
+}
+
+/* ----- Boutique : accessoires de la mascotte (un seul visible à la fois) ----- */
+.mascotte .acc { display: none; }
+body:not([data-acc]) .mascotte .acc-fete,
+body[data-acc="fete"] .mascotte .acc-fete,
+body[data-acc="noel"] .mascotte .acc-noel,
+body[data-acc="casquette"] .mascotte .acc-casquette,
+body[data-acc="lunettes"] .mascotte .acc-lunettes,
+body[data-acc="couronne"] .mascotte .acc-couronne,
+body[data-acc="haut-de-forme"] .mascotte .acc-haut-de-forme,
+body[data-acc="viking"] .mascotte .acc-viking { display: inline; }
+.apercu-acc .mascotte .acc { display: none !important; }
+.apercu-acc[data-acc="fete"] .mascotte .acc-fete,
+.apercu-acc[data-acc="noel"] .mascotte .acc-noel,
+.apercu-acc[data-acc="casquette"] .mascotte .acc-casquette,
+.apercu-acc[data-acc="lunettes"] .mascotte .acc-lunettes,
+.apercu-acc[data-acc="couronne"] .mascotte .acc-couronne,
+.apercu-acc[data-acc="haut-de-forme"] .mascotte .acc-haut-de-forme,
+.apercu-acc[data-acc="viking"] .mascotte .acc-viking { display: inline !important; }
+
+/* ----- Boutique : fonds d'écran ----- */
+[data-fond="violet"]  { --degrade: linear-gradient(135deg, #6c3bf5 0%, #9a3be0 45%, #ff5fa8 100%); }
+[data-fond="ocean"]   { --degrade: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 50%, #2ee6c9 100%); }
+[data-fond="coucher"] { --degrade: linear-gradient(135deg, #6d28d9 0%, #ff4f7b 50%, #ffa53d 100%); }
+[data-fond="foret"]   { --degrade: linear-gradient(135deg, #065f46 0%, #16a34a 50%, #a3e635 100%); }
+[data-fond="nuit"]    { --degrade: linear-gradient(135deg, #070b2e 0%, #1e2a78 55%, #4c1d95 100%); }
+[data-fond="arc"]     { --degrade: linear-gradient(135deg, #ff4f7b 0%, #ffa53d 20%, #ffd23f 40%, #3ccf7a 60%, #3b82f6 80%, #8b5cf6 100%); }
+body[data-fond="nuit"] #fond span { opacity: .18; }
+
+/* ----- Accueil : niveau et cagnotte ----- */
+.profil-hub {
+  align-self: center; display: flex; align-items: center; gap: .8em; max-width: 100%;
+  margin: .1em 0 .6em; padding: .35em .5em .35em .4em;
+  background: rgba(29, 11, 74, .4); color: var(--blanc);
+  border: 3px solid var(--encre); border-radius: 999px; box-shadow: var(--ombre); text-align: left;
+  transition: transform .12s;
+}
+.profil-hub:hover { transform: translateY(-2px); }
+.cadre-niveau { flex: 0 0 auto; width: 3em; height: 3em; display: grid; place-items: center; padding: .2em; border-radius: 50%; background: var(--blanc); border: 4px solid #cd7f32; }
+.cadre-niveau[data-palier="argent"] { border-color: #c3cad8; }
+.cadre-niveau[data-palier="or"] { border-color: var(--jaune); }
+.cadre-niveau[data-palier="diamant"] { border-color: var(--turquoise); box-shadow: 0 0 12px var(--turquoise); }
+.cadre-niveau .mascotte-place { width: 100%; }
+.infos-niveau { display: flex; flex-direction: column; gap: .2em; min-width: 10em; }
+.titre-niveau { font-size: 1em; text-shadow: 0 2px 0 var(--encre); }
+.barre-niveau { display: block; height: .6em; border-radius: 999px; background: rgba(255, 255, 255, .25); border: 2px solid var(--encre); overflow: hidden; }
+.barre-niveau i { display: block; height: 100%; width: 0; background: var(--jaune); transition: width .8s ease-out; }
+.reste-niveau { font-size: .7em; }
+.solde { display: inline-flex; align-items: center; gap: .3em; padding: .15em .7em .15em .3em; background: var(--blanc); color: var(--encre); border: 3px solid var(--encre); border-radius: 999px; white-space: nowrap; }
+.solde img { width: 1.5em; height: 1.5em; }
+.solde strong { font-size: 1.2em; font-variant-numeric: tabular-nums; }
+.solde small { font-size: .7em; font-weight: 400; }
+.aller-boutique { padding: .25em .9em; background: var(--jaune); color: var(--encre); border: 3px solid var(--encre); border-radius: 999px; font-weight: 700; }
+@media (orientation: portrait), (max-aspect-ratio: 4/3) {
+  .profil-hub { flex-wrap: wrap; justify-content: center; border-radius: var(--rayon); gap: .5em .7em; padding: .4em .6em; }
+  .infos-niveau { min-width: 0; flex: 1 1 9em; }
+}
+
+/* ----- Écran Boutique ----- */
+.entete-boutique { display: flex; align-items: center; justify-content: center; gap: .6em 1em; flex-wrap: wrap; margin: .2em 0 .6em; }
+.niveau-boutique { text-shadow: 0 2px 0 var(--encre); }
+.onglets { margin-bottom: .7em; }
+.articles { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: .9em; align-content: start; padding: .4em .3em 1em; }
+.article {
+  display: flex; flex-direction: column; align-items: center; gap: .3em; text-align: center; padding: .7em .7em .8em;
+  background: var(--blanc); color: var(--encre); border: 4px solid var(--encre); border-radius: var(--rayon); box-shadow: var(--ombre);
+}
+.article.porte { background: #d4fff5; }
+.apercu { width: 100%; height: 5.2em; display: grid; place-items: center; }
+.apercu-acc { width: 4.4em; }
+.apercu-fond { display: block; width: 100%; height: 100%; border: 3px solid var(--encre); border-radius: calc(var(--rayon) * .7); background: var(--degrade); }
+.apercu-joker svg { width: 4.4em; height: 4.4em; font-family: inherit; }
+.article strong { font-size: 1.05em; }
+.article .description { min-height: 2.3em; }
+.article .detail { min-height: 1.1em; font-weight: 600; }
+.article .bouton { width: 100%; margin-top: auto; }
+.article .bouton[aria-disabled="true"] { opacity: .55; filter: grayscale(.4); cursor: not-allowed; }
+.aide-boutique { text-align: center; padding-top: .3em; }
+
+/* ----- Fin de partie : cagnotte ----- */
+.cagnotte-fin { display: flex; flex-direction: column; gap: .15em; color: var(--jaune); font-size: .95em; }
+
+/* ----- Joker 50/50 ----- */
+.joker-5050 { align-self: center; }
+.joker-5050[aria-disabled="true"] { opacity: .5; }
+.nb-joker { padding: 0 .4em; border-radius: 999px; background: var(--rose); color: var(--blanc); font-size: .85em; }
+.reponse.eliminee { opacity: .22; pointer-events: none; }
+.reponse.eliminee .nom-reponse { text-decoration: line-through; }
+
+/* Accueil en paysage : le niveau et la cagnotte se mettent sur la ligne du titre, pour laisser la place aux cases */
+@media (orientation: landscape) and (min-aspect-ratio: 4/3) {
+  #ecran-accueil.actif { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 1em; }
+  #ecran-accueil .barre-haut { display: contents; }
+  #ecran-accueil .barre-haut > span { display: none; }
+  #ecran-accueil .profil-hub { grid-column: 1; grid-row: 1; justify-self: start; margin: 0; font-size: .9em; }
+  #ecran-accueil .titre-hub { grid-column: 2; grid-row: 1; }
+  #ecran-accueil .barre-haut .bouton-son { grid-column: 3; grid-row: 1; justify-self: end; }
+  #ecran-accueil .cases-jeux { grid-column: 1 / -1; grid-row: 2; margin-top: .6em; }
+  #ecran-accueil .pied-hub { grid-column: 1 / -1; grid-row: 3; }
+  .infos-niveau { min-width: 8em; }
+}
+/* le bouton Boutique du bas suffit : la pastille reste cliquable */
+.aller-boutique { display: none; }
+.cagnotte-fin { font-size: .85em; }
+@media (max-height: 820px) and (orientation: landscape) {
+  .boite-fin .nouveaux-badges { font-size: .85em; }
+  .boite-fin .record-fin { font-size: .9em; }
 }

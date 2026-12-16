@@ -68,7 +68,7 @@
   }
 
   const e = { zone: "Monde", file: [], index: 0, pays: null, options: [], bonnes: 0, score: 0, serie: 0, meilleureSerie: 0,
-              debut: 0, phase: "menu", pause: false, nouveauxBadges: [], parties: 0, attente: 0 };
+              debut: 0, phase: "menu", pause: false, nouveauxBadges: [], parties: 0, attente: 0, elimines: [] };
 
   /* ---------------- Écran de choix ---------------- */
   async function ouvrir() {
@@ -155,11 +155,13 @@
     const suivant = e.file[e.index + 1];
     if (suivant) new Image().src = suivant.drapeau;
     $$(".reponse", ECRAN).forEach((b, k) => {
-      b.classList.remove("juste", "faux", "eteinte");
+      b.classList.remove("juste", "faux", "eteinte", "eliminee");
       b.removeAttribute("aria-disabled");
       $(".nom-reponse", b).textContent = e.options[k].nom;
     });
     ici(".info-drapeau").textContent = "";
+    e.elimines = [];
+    majJoker();
     ici(".hud-progression").textContent = `Drapeau ${e.index + 1}/${TOTAL}`;
     e.debut = performance.now();
     D.annoncer(`Drapeau ${e.index + 1} sur ${TOTAL}. Réponses : ${e.options.map((o, k) => `${k + 1}, ${o.nom}`).join(" ; ")}.`);
@@ -169,7 +171,7 @@
   function repondre(k) {
     if (e.phase !== "choix" || e.pause || D.ecranCourant !== "drapeau-jeu") return;
     const choisi = e.options[k];
-    if (!choisi) return;
+    if (!choisi || e.elimines.includes(k)) return;
     e.phase = "revelation";
     const p = e.pays;
     const juste = choisi === p;
@@ -198,13 +200,14 @@
       if (e.serie % 5 === 0) D.confettis();
       D.annoncer(`Bravo, c'est ${p.nom} ! Plus ${gain} points.`);
     } else {
-      e.serie = 0;
+      if (!(window.DevineBoutique && window.DevineBoutique.bouclier(e.serie))) e.serie = 0; // bouclier de la boutique
       info.textContent = `C'était : ${p.nom} · ${p.continent}`;
       D.Son.jouer("mauvaise");
       D.secouer();
       D.annoncer(`Raté ! C'était ${p.nom}.`);
     }
     majCombo();
+    majJoker();
     e.index++;
     clearTimeout(e.attente);
     e.attente = setTimeout(apres, juste ? 1500 : 2400);
@@ -213,6 +216,31 @@
   function apres() {
     if (e.pause || e.phase !== "revelation") return;
     if (e.index >= e.file.length) terminer(); else question();
+  }
+
+  /* ---------------- Joker 50/50 (acheté dans la boutique) ---------------- */
+  function majJoker() {
+    const b = ici(".joker-5050");
+    const n = (D.sauvegarde.jokers || {}).cinquante || 0;
+    b.hidden = n <= 0 && !e.elimines.length;
+    $(".nb-joker", b).textContent = `×${n}`;
+    const utilisable = e.phase === "choix" && !e.elimines.length && n > 0;
+    if (utilisable) b.removeAttribute("aria-disabled"); else b.setAttribute("aria-disabled", "true");
+  }
+  function cinquante() {
+    if (e.phase !== "choix" || e.pause || e.elimines.length) return;
+    if (!(window.DevineBoutique && window.DevineBoutique.utiliserJoker("cinquante"))) return;
+    // on enlève 2 mauvaises réponses au hasard
+    const faux = D.melanger(e.options.map((o, k) => k).filter(k => e.options[k] !== e.pays));
+    e.elimines = faux.slice(0, 2);
+    const boutons = $$(".reponse", ECRAN);
+    e.elimines.forEach(k => { boutons[k].classList.add("eliminee"); boutons[k].setAttribute("aria-disabled", "true"); });
+    D.Son.jouer("clic");
+    majJoker();
+    const restent = e.options.filter((o, k) => !e.elimines.includes(k));
+    D.annoncer(`Joker 50/50 : il reste ${restent[0].nom} et ${restent[1].nom}.`);
+    const premier = boutons.find((b, k) => !e.elimines.includes(k));
+    if (premier) premier.focus();
   }
 
   /* ---------------- HUD ---------------- */
@@ -276,6 +304,7 @@
   /* ---------------- Commandes ---------------- */
   $$(".reponse", ECRAN).forEach(b => b.addEventListener("click", () => repondre(Number(b.dataset.reponse))));
   ici(".bouton-pause-drapeau").addEventListener("click", pause);
+  ici(".joker-5050").addEventListener("click", cinquante);
   $('[data-drapeau-action="reprendre"]').addEventListener("click", () => { D.Son.jouer("clic"); reprendre(); });
   $('[data-drapeau-action="quitter"]').addEventListener("click", () => { D.Son.jouer("clic"); quitter(); });
   document.addEventListener("keydown", ev => {
@@ -283,10 +312,11 @@
     if (D.ecranCourant !== "drapeau-jeu") return;
     if (ev.key === "Escape" || ev.key === "p" || ev.key === "P") { ev.preventDefault(); e.pause ? reprendre() : pause(); return; }
     if (e.pause || e.phase !== "choix") return;
+    if (ev.key === "j" || ev.key === "J") { ev.preventDefault(); cinquante(); return; }
     const k = ["1", "2", "3", "4"].indexOf(ev.key);
     if (k >= 0) { ev.preventDefault(); repondre(k); }
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
 
-  window.DevineDrapeau = { ouvrir, lancer, repondre, etat: e, TOTAL };
+  window.DevineDrapeau = { ouvrir, lancer, repondre, cinquante, etat: e, TOTAL };
 })();

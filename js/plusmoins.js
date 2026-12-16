@@ -179,7 +179,7 @@
         D.annoncer(`Bien joué ! ${e.b.nom} : ${T.texte(e.b)}. ${e.score} points.`);
       }, 750);
     } else {
-      e.serie = 0;
+      if (!(window.DevineBoutique && window.DevineBoutique.bouclier(e.serie))) e.serie = 0; // bouclier de la boutique
       setTimeout(() => {
         B.classList.add("faux");
         majCombo();

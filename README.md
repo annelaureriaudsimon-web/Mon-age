@@ -1,6 +1,8 @@
 # Devine l'âge 🎂
 
 Un site de jeux « Devine… » en français. L'accueil affiche une case par jeu. Quatre jeux sont jouables. **Devine l'âge** : on voit la photo et le nom d'une personne, et on devine l'âge qu'elle avait sur cette photo. **Devine le prix** : on voit un produit ou un service (un kilo de tomates, une heure de plombier, 1 000 litres de fioul…) et on tape son prix sur un pavé numérique ; ce sont les vrais prix moyens en France relevés par l'Insee. **Plus ou moins** : deux cartes côte à côte ; la valeur de la première est affichée, il faut dire si la deuxième est au-dessus ou en dessous (pays les plus peuplés, prix, âge des stars). Une partie dure 10 questions ; une erreur ne l'arrête pas, mais elle remet la série à zéro. **Devine le drapeau** : un grand drapeau et 4 noms de pays au choix, 10 drapeaux par partie, pour le monde entier ou un seul continent (classement de l'ONU) ; on gagne plus de points en répondant vite. Les autres cases (Devine le pays, Le mot du jour, Devine le lieu, Devine le film, Devine l'animal, Devine le personnage) sont marquées « Bientôt ».
+
+**Points et boutique** : chaque partie ajoute son score à une **cagnotte**, affichée à l'accueil avec ton **niveau** (de Débutant à Devin suprême). Les points se dépensent dans la **Boutique** : accessoires pour la mascotte, fonds d'écran, et jokers (50/50 dans Devine le drapeau, bouclier qui protège ta série dans tous les jeux, points ×2 pour la partie suivante). Dépenser ne fait pas baisser le niveau, et chaque nouveau niveau offre un bouclier. Les nouveaux joueurs reçoivent 1 000 points de bienvenue. Tout est gardé dans le navigateur (localStorage), comme les records et les badges.
 Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, téléphone et tablette.
 
 - **120 personnes**, 60 femmes et 60 hommes, de toutes nationalités, en deux grands choix. **Personnes célèbres** : on choisit ensuite une catégorie (Tous, Sport, Musique, Cinéma et télé, Internet, Divers ou Personnages historiques, c'est-à-dire de grandes figures de l'histoire avec une photo de leur époque). **Inconnus** : la partie se lance tout de suite, avec des personnes réelles mais peu connues (il faut deviner rien qu'au visage).
@@ -21,6 +23,7 @@ Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, 
 | `js/prix.js` | Devine le prix |
 | `js/plusmoins.js` | Plus ou moins |
 | `js/drapeau.js` | Devine le drapeau |
+| `js/boutique.js` | Cagnotte, niveaux et boutique (prix des articles et seuils des niveaux en haut du fichier) |
 | `data/pays.json` | Les 193 pays de Plus ou moins et de Devine le drapeau : nom, population 2025 (Banque mondiale), continent (ONU), drapeau, licence (copie automatique dans `data/pays.js`) |
 | `data/prix.json` | Les objets de Devine le prix : nom, quantité, prix moyen Insee, numéro de série Insee, photo, auteur, licence (copie automatique dans `data/prix.js`) |
 | `data/personnalites.json` | La liste des personnalités : nom, catégorie, date de naissance, description, identifiant Wikidata, photo, date de la photo, auteur, licence, lien |
@@ -104,6 +107,7 @@ Tout est préparé dans **POKI.md** : le texte de présentation, la liste des fi
 - [ ] L'écran Crédits liste bien toutes les photos.
 - [ ] Plus ou moins : les 3 thèmes se lancent ; flèche haut = plus, flèche bas = moins ; la partie s'arrête après 10 questions, même avec des erreurs.
 - [ ] Devine le drapeau : les 6 zones se lancent ; les touches 1 à 4 répondent ; la bonne réponse s'affiche en vert après une erreur.
+- [ ] Boutique : la cagnotte de l'accueil augmente après chaque partie ; un achat baisse la cagnotte mais pas le niveau ; l'accessoire et le fond restent après un rechargement.
 
 **Sur téléphone (en portrait puis en paysage)**
 - [ ] Le jeu remplit tout l'écran, sans bande blanche ni défilement.
