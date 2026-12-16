@@ -3,10 +3,11 @@
 Un jeu web en français : on voit la photo et le nom d'une personnalité célèbre, et on devine l'âge qu'elle avait sur cette photo.
 Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, téléphone et tablette.
 
-- **80 personnalités vivantes** : 40 femmes et 40 hommes, de 21 à 89 ans, de toutes nationalités. Elles sont réparties en 5 catégories : Sport, Musique, Cinéma et télé, Internet et Divers.
+- **120 personnes**, 60 femmes et 60 hommes, de toutes nationalités, réparties en 7 catégories : Sport, Musique, Cinéma et télé, Internet, Divers, **Personnages célèbres** (grandes figures de l'histoire, avec une photo de leur époque) et **Inconnus** (des personnes réelles mais peu connues : il faut deviner rien qu'au visage).
+- **Démarrage direct** : dès que le jeu est chargé, une partie Classique commence. Le menu est accessible avec Pause → Quitter, ou à la fin de la partie.
 - **4 modes** : Classique (10 stars), Contre-la-montre (60 secondes), Survie (3 cœurs) et Défi du jour (les mêmes 5 stars pour tout le monde).
 - **Points** : 100 pour l'âge exact, puis 80, 60, 45, 30, 20 et 10 selon l'écart. Une série de bonnes réponses multiplie les points par 1,5 puis par 2. Le jeu compte aussi les étoiles, les records et 4 badges.
-- La bonne réponse est **l'âge le jour de la photo**. Il est calculé automatiquement à partir de la date de naissance et de la date de la photo (`date_photo`). Après chaque réponse, le jeu montre aussi la date de la photo et l'âge actuel.
+- La bonne réponse est **l'âge le jour de la photo**. Il est calculé automatiquement à partir de la date de naissance et de la date de la photo (`date_photo`). Après chaque réponse, le jeu montre aussi la date de la photo et l'âge actuel (ou l'année du décès). Pour quelques photos anciennes, seule l'année est connue : les deux âges possibles comptent alors comme exacts.
 
 ---
 
@@ -70,14 +71,14 @@ Il faut **Node.js** (gratuit, sur nodejs.org). Dans Visual Studio Code, ouvre **
 node outils/verifier-dates.js
 ```
 
-Le script compare chaque date avec Wikidata et signale les personnes décédées. Pour appliquer les corrections (dates mises à jour, personnes décédées retirées du jeu), tape :
+Le script compare chaque date de naissance avec Wikidata et signale les décès récents. Une personne décédée reste dans le jeu, puisque la bonne réponse est son âge sur la photo. Pour appliquer les corrections (dates mises à jour, dates de décès ajoutées), tape :
 
 ```
 node outils/verifier-dates.js --corriger
 ```
 
 ### 7. Ajouter ou remplacer une personnalité
-1. Ajoute une ligne dans `data/personnalites.json`, en copiant le modèle d'une autre personnalité. La photo doit venir de **Wikimedia Commons**, sous licence CC BY, CC BY-SA, CC0 ou domaine public. Note l'auteur, la licence, le lien et la **date de la photo** (champ `date_photo`, au format AAAA-MM-JJ, indiqué sur la page Commons de la photo). C'est elle qui donne la bonne réponse.
+1. Ajoute une ligne dans `data/personnalites.json`, en copiant le modèle d'une autre personnalité. La photo doit venir de **Wikimedia Commons**, sous licence CC BY, CC BY-SA, CC0 ou domaine public. Note l'auteur, la licence, le lien et la **date de la photo** (champ `date_photo`, au format AAAA-MM-JJ, ou AAAA-MM, ou AAAA si on ne connaît que l'année, indiqué sur la page Commons de la photo). C'est elle qui donne la bonne réponse.
 2. Ajoute aussi une ligne dans `outils/photos.tsv`, au format `identifiant-1` + tabulation + nom exact du fichier sur Commons. GitHub téléchargera la photo tout seul sur la branche `ressources-brutes`.
 3. Recadre la photo en carré de 400 × 400 (Photopea, par exemple), puis convertis-la en WebP de moins de 40 Ko (Squoosh, par exemple). Enregistre-la sous `images/identifiant.webp`.
 4. S'il n'y a pas de photo, le jeu affiche un avatar coloré avec les initiales.

@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /*
-  Vérifie les dates de naissance du jeu sur Wikidata, et repère les personnes décédées.
+  Vérifie les dates de naissance du jeu sur Wikidata, et repère les décès récents.
+  (La bonne réponse est l'âge sur la photo : une personne décédée reste dans le jeu,
+  le script ajoute seulement sa date de décès pour que la révélation l'indique.)
 
   Utilisation (dans un terminal, depuis le dossier du jeu) :
     node outils/verifier-dates.js            → affiche seulement les différences
-    node outils/verifier-dates.js --corriger → corrige les dates et retire les personnes décédées
+    node outils/verifier-dates.js --corriger → corrige les dates et ajoute les dates de décès
 
   Il faut Node.js 18 ou plus récent (gratuit sur nodejs.org) et une connexion internet.
   Après une correction, le script régénère aussi data/personnalites.js (la copie utilisée
@@ -43,10 +45,13 @@ async function main() {
     const e = entites[p.wikidata];
     if (!e || !e.claims) { console.log(`?  ${p.nom} (${p.wikidata}) : introuvable sur Wikidata`); gardees.push(p); continue; }
     const deces = meilleure(e.claims.P570);
-    if (deces) {
-      differences++;
-      console.log(`✝  ${p.nom} : décès indiqué sur Wikidata (${String(deces.time).slice(1, 11)})${corriger ? " → retiré du jeu" : ""}`);
-      if (corriger) continue;
+    if (deces && deces.precision >= 9) {
+      const date = String(deces.time).slice(1, deces.precision >= 11 ? 11 : 5);
+      if (p.deces !== date) {
+        differences++;
+        console.log(`✝  ${p.nom} : décès indiqué sur Wikidata (${date})${corriger ? " → date de décès ajoutée" : ""}`);
+        if (corriger) p.deces = date;
+      }
     }
     const naissance = meilleure(e.claims.P569);
     if (naissance && naissance.precision >= 11) {

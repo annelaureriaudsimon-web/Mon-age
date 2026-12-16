@@ -10,7 +10,7 @@
 
   /* ---------------- Réglages du jeu ---------------- */
   const AGE_DEPART = 40;
-  const CATEGORIES = ["Tous", "Sport", "Musique", "Cinéma et télé", "Internet", "Divers"];
+  const CATEGORIES = ["Tous", "Sport", "Musique", "Cinéma et télé", "Internet", "Divers", "Personnages célèbres", "Inconnus"];
   const MODES = {
     classique: { nom: "Classique", nb: 10, etoiles: [400, 700] },
     chrono:    { nom: "Contre-la-montre", duree: 60, etoiles: [500, 900] },
@@ -21,7 +21,7 @@
     { id: "exact",      nom: "Pile poil",     texte: "Trouver un âge exact",                         icone: "images/ui/badge-exact.png" },
     { id: "serie5",     nom: "En feu",        texte: "5 bonnes réponses d'affilée",                  icone: "images/ui/badge-serie.png" },
     { id: "mille",      nom: "Mille points",  texte: "Marquer 1000 points dans une partie",          icone: "images/ui/badge-mille.png" },
-    { id: "categories", nom: "Touche-à-tout", texte: "Jouer une partie dans chacune des 5 catégories", icone: "images/ui/badge-categories.png" }
+    { id: "categories", nom: "Touche-à-tout", texte: "Jouer une partie dans chacune des 7 catégories", icone: "images/ui/badge-categories.png" }
   ];
   const ICONES = { son: "images/ui/son.png", sonCoupe: "images/ui/son-coupe.png", coeur: "images/ui/coeur.svg", etoile: "images/ui/etoile.png" };
   const COULEURS_AVATAR = ["#6c3bf5", "#ff4fa3", "#14b8a6", "#f59e0b", "#3b82f6", "#e11d48"];
@@ -62,14 +62,20 @@
   const formatMois = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
   function moisLisible(date) {
     const [a, m] = date.split("-").map(Number);
+    if (!m) return String(a); // seule l'année est connue
     return formatMois.format(new Date(Date.UTC(a, m - 1, 15)));
   }
-  /* La bonne réponse : l'âge qu'avait la personne le jour de la photo */
+  /* La bonne réponse : l'âge qu'avait la personne le jour de la photo.
+     date_photo peut être AAAA-MM-JJ, AAAA-MM ou AAAA : si le jour ou le mois manque,
+     la personne a pu avoir deux âges ; les deux comptent alors comme « âge exact ». */
   function ageSurPhoto(p) {
-    if (!p.date_photo) return ageLe(p.naissance);
+    if (!p.date_photo) { const a = ageLe(p.naissance); return { min: a, max: a }; }
     const [a, m, j] = p.date_photo.split("-").map(Number);
-    return ageLe(p.naissance, new Date(a, m - 1, j || 15));
+    const debut = new Date(a, m ? m - 1 : 0, j || 1);
+    const fin = j ? debut : m ? new Date(a, m, 0) : new Date(a, 11, 31);
+    return { min: ageLe(p.naissance, debut), max: ageLe(p.naissance, fin) };
   }
+  function texteAge(plage) { return plage.min === plage.max ? String(plage.min) : `${plage.min} ou ${plage.max}`; }
   function aujourdhui() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -300,7 +306,7 @@
     if (mode !== "defi" && categorie !== "Tous" && !sauvegarde.categories.includes(categorie)) {
       sauvegarde.categories.push(categorie);
       enregistrer();
-      if (["Sport", "Musique", "Cinéma et télé", "Internet", "Divers"].every(c => sauvegarde.categories.includes(c))) debloquer("categories");
+      if (CATEGORIES.slice(1).every(c => sauvegarde.categories.includes(c))) debloquer("categories");
     }
     $(".hud-mode").textContent = MODES[mode].nom + (etat.categorie !== "Tous" ? " · " + etat.categorie : "");
     $(".combo").hidden = true;
@@ -381,8 +387,9 @@
     if (etat.phase !== "choix" || etat.pause || ecranCourant !== "jeu") return;
     etat.phase = "revelation";
     const p = etat.personne;
-    const vrai = ageSurPhoto(p);
-    const ecart = Math.abs(etat.valeur - vrai);
+    const plage = ageSurPhoto(p);
+    const ecart = etat.valeur < plage.min ? plage.min - etat.valeur : etat.valeur > plage.max ? etat.valeur - plage.max : 0;
+    const vrai = etat.valeur < plage.min ? plage.min : etat.valeur > plage.max ? plage.max : etat.valeur;
     const base = pointsPourEcart(ecart);
     const bon = ecart <= 2;
     etat.serie = bon ? etat.serie + 1 : 0;
@@ -413,7 +420,7 @@
     msg.classList.toggle("exact", ecart === 0);
     $(".naissance").textContent = `${p.genre === "F" ? "Née" : "Né"} le ${dateLisible(p.naissance)}`;
     $(".date-photo").textContent = p.date_photo
-      ? `Photo prise en ${moisLisible(p.date_photo)} · aujourd'hui : ${ageLe(p.naissance)} ans`
+      ? `Photo prise en ${moisLisible(p.date_photo)} · ${p.deces ? `${p.genre === "F" ? "décédée" : "décédé"} en ${p.deces.slice(0, 4)}` : `aujourd'hui : ${ageLe(p.naissance)} ans`}`
       : "";
     $(".ton-choix").textContent = `Tu as dit ${etat.valeur} ans · ${ecart === 0 ? "aucun écart" : ecart + (ecart > 1 ? " ans" : " an") + " d'écart"}`;
     let texteGain = gain > 0 ? `+${gain} points` : "0 point";
@@ -422,7 +429,7 @@
     if (etat.mode === "survie" && ecart > 5) texteGain += " · −1 cœur";
     $(".gain").textContent = texteGain;
     humeur($(".panneau-revelation .mascotte-place"), ecart === 0 ? "contente" : ecart <= 2 ? "contente" : ecart <= 5 ? "surprise" : "triste");
-    compterJusqua(etat.valeur, vrai);
+    compterJusqua(etat.valeur, vrai, texteAge(plage));
     majScore(gain > 0);
     majProgression();
     majCombo();
@@ -433,7 +440,7 @@
     else Son.jouer("mauvaise");
     if (ecart >= 10) secouer();
 
-    annoncer(`${messagePourEcart(ecart)} ${p.nom} avait ${vrai} ans sur la photo. ${texteGain}.`);
+    annoncer(`${messagePourEcart(ecart)} ${p.nom} avait ${texteAge(plage)} ans sur la photo. ${texteGain}.`);
 
     const bouton = $(".bouton-suivant");
     bouton.textContent = partieFinie() ? "Voir le résultat" : "Suivant →";
@@ -454,7 +461,7 @@
     poserQuestion();
   }
 
-  function compterJusqua(depart, arrivee) {
+  function compterJusqua(depart, arrivee, texteFinal) {
     const el = $(".compteur span");
     const debut = performance.now();
     const duree = 900;
@@ -463,7 +470,7 @@
       const e = 1 - Math.pow(1 - k, 3);
       el.textContent = Math.round(depart + (arrivee - depart) * e);
       if (k < 1 && etat.phase === "revelation") requestAnimationFrame(pas);
-      else el.textContent = arrivee;
+      else el.textContent = texteFinal || arrivee;
     };
     el.textContent = depart;
     requestAnimationFrame(pas);
@@ -805,7 +812,7 @@
     Son.init();
     try {
       const donnees = await chargerDonnees();
-      PERSONNES = donnees.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p.naissance) && ageLe(p.naissance) >= 1 && ageLe(p.naissance) <= 100);
+      PERSONNES = donnees.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p.naissance) && ageSurPhoto(p).min >= 1 && ageSurPhoto(p).max <= 100);
     } catch (e) {
       $("#ecran-chargement .petit").textContent = "Impossible de charger les personnalités.";
       return;
@@ -820,7 +827,8 @@
     remplirCategories();
     brancherCommandes();
     Poki.chargementTermine();
-    setTimeout(afficherAccueil, 150);
+    // On arrive directement dans une partie (le menu reste accessible avec Pause → Quitter, ou en fin de partie)
+    setTimeout(() => lancerPartie("classique", "Tous"), 150);
   }
 
   // Petit accès pour les tests et la console
