@@ -1,0 +1,2645 @@
+[
+ {
+  "id": "chien",
+  "categorie": "ferme",
+  "nom": "Chien",
+  "latins": [
+   "Canis lupus familiaris",
+   "Canis familiaris"
+  ],
+  "wikidata": "Q26972265",
+  "candidats": [
+   "Karakatschan.jpg",
+   "MasPiri-Puma-FIN.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Karakatschan.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/d/df/Karakatschan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Karakatschan.jpg",
+    "largeur": 637,
+    "hauteur": 440,
+    "mime": "image/jpeg",
+    "auteur": "Andreas Wolber",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Karakatschan",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/chien-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "chat",
+  "categorie": "ferme",
+  "nom": "Chat",
+  "latins": [
+   "Felis catus",
+   "Felis silvestris catus"
+  ],
+  "wikidata": "Q20980826",
+  "candidats": [
+   "Cat November 2010-1a.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Cat November 2010-1a.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/960px-Cat_November_2010-1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg",
+    "largeur": 1795,
+    "hauteur": 2397,
+    "mime": "image/jpeg",
+    "auteur": "Alvesgaspar",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Young male tabby cat, Portugal.",
+    "licences_toutes": [
+     "CC-BY-SA-3.0",
+     "GFDL"
+    ],
+    "local": "photos/chat-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "vache",
+  "categorie": "ferme",
+  "nom": "Vache",
+  "latins": [
+   "Bos taurus"
+  ],
+  "wikidata": "Q19610691",
+  "candidats": [
+   "Hereford Calf Portrait, SC, Vic, 13.10.2007 edit.jpg",
+   "Toro 25M.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Hereford Calf Portrait, SC, Vic, 13.10.2007 edit.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Hereford_Calf_Portrait%2C_SC%2C_Vic%2C_13.10.2007_edit.jpg/960px-Hereford_Calf_Portrait%2C_SC%2C_Vic%2C_13.10.2007_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hereford_Calf_Portrait,_SC,_Vic,_13.10.2007_edit.jpg",
+    "largeur": 1600,
+    "hauteur": 1067,
+    "mime": "image/jpeg",
+    "auteur": "Jjron, edited by Fir0002",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Portrait of an unmarked Hereford cattle calf (Bos taurus). Taken in Victoria, Australia.",
+    "licences_toutes": [
+     "CC-BY-SA-3.0-migrated",
+     "GFDL"
+    ],
+    "local": "photos/vache-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "cochon",
+  "categorie": "ferme",
+  "nom": "Cochon",
+  "latins": [
+   "Sus domesticus",
+   "Sus scrofa domesticus"
+  ],
+  "wikidata": "Q125459958",
+  "candidats": [
+   "Sow with piglet.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Sow with piglet.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Sow_with_piglet.jpg/960px-Sow_with_piglet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sow_with_piglet.jpg",
+    "largeur": 2700,
+    "hauteur": 1674,
+    "mime": "image/jpeg",
+    "auteur": "Scott Bauer, USDA",
+    "licence": "Public domain",
+    "licence_url": "",
+    "description": "Pig: sow with piglet",
+    "licences_toutes": [
+     "PD USDA ARS"
+    ],
+    "local": "photos/cochon-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "mouton",
+  "categorie": "ferme",
+  "nom": "Mouton",
+  "latins": [
+   "Ovis aries"
+  ],
+  "wikidata": "Q29350771",
+  "candidats": [
+   "20180513Ovis aries1.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "20180513Ovis aries1.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/20180513Ovis_aries1.jpg/960px-20180513Ovis_aries1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:20180513Ovis_aries1.jpg",
+    "largeur": 2625,
+    "hauteur": 3500,
+    "mime": "image/jpeg",
+    "auteur": "AnRo0002",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Hausschaf (Ovis aries) im Meerwiesertal im Landschaftsschurtgebiet „St. Johanner Stadtwald“",
+    "licences_toutes": [
+     "CC-Zero"
+    ],
+    "local": "photos/mouton-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "chevre",
+  "categorie": "ferme",
+  "nom": "Chèvre",
+  "latins": [
+   "Capra hircus"
+  ],
+  "wikidata": "Q45320358",
+  "candidats": [
+   "A white irish goat.jpg",
+   "202406 Goat.svg"
+  ],
+  "photos": [
+   {
+    "fichier": "A white irish goat.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/A_white_irish_goat.jpg/960px-A_white_irish_goat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:A_white_irish_goat.jpg",
+    "largeur": 1280,
+    "hauteur": 1920,
+    "mime": "image/jpeg",
+    "auteur": "Michael Palmer",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "A white irish goat",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/chevre-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "cheval",
+  "categorie": "ferme",
+  "nom": "Cheval",
+  "latins": [
+   "Equus caballus",
+   "Equus ferus caballus"
+  ],
+  "wikidata": "Q10758650",
+  "candidats": [
+   "Friesian Stallion.jpg",
+   "Lipicanec PRMO.jpg",
+   "Biandintz eta zaldiak - modified2.jpg",
+   "Seana my chestnut mare.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Friesian Stallion.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Friesian_Stallion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Friesian_Stallion.jpg",
+    "largeur": 619,
+    "hauteur": 812,
+    "mime": "image/jpeg",
+    "auteur": "Larissa Allen",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Male Friesian horse",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/cheval-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "ane",
+  "categorie": "ferme",
+  "nom": "Âne",
+  "latins": [
+   "Equus asinus",
+   "Equus africanus asinus"
+  ],
+  "wikidata": "Q19829417",
+  "candidats": [
+   "Donkey in Clovelly, North Devon, England.jpg",
+   "Marrakech street scene (Morocco).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Donkey in Clovelly, North Devon, England.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Donkey_in_Clovelly%2C_North_Devon%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Donkey_in_Clovelly,_North_Devon,_England.jpg",
+    "largeur": 750,
+    "hauteur": 536,
+    "mime": "image/jpeg",
+    "auteur": "Adrian Pingstone",
+    "licence": "Public domain",
+    "licence_url": "",
+    "description": "A donkey at Clovelly, North Devon, England.",
+    "licences_toutes": [
+     "PD-user"
+    ],
+    "local": "photos/ane-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "poule",
+  "categorie": "ferme",
+  "nom": "Poule",
+  "latins": [
+   "Gallus gallus domesticus"
+  ],
+  "wikidata": "Q780",
+  "candidats": [
+   "Kruppert Cubalaya cropped.JPG"
+  ],
+  "photos": [
+   {
+    "fichier": "Kruppert Cubalaya cropped.JPG",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Kruppert_Cubalaya_cropped.JPG/960px-Kruppert_Cubalaya_cropped.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Kruppert_Cubalaya_cropped.JPG",
+    "largeur": 3768,
+    "hauteur": 2512,
+    "mime": "image/jpeg",
+    "auteur": "Kruppert_Cubalaya.JPG: Kruppert",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Cubalaya in verschiedenen Farbschlägen, Foto: Kruppert",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/poule-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "canard",
+  "categorie": "ferme",
+  "nom": "Canard",
+  "latins": [
+   "Anas platyrhynchos"
+  ],
+  "wikidata": "Q25348",
+  "candidats": [
+   "Anas platyrhynchos (mixed pair) (32428014687).jpg",
+   "Anas platyrhynchos near City Lake, Ivano-Frankivsk.jpg",
+   "Male mallard3.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Anas platyrhynchos (mixed pair) (32428014687).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Anas_platyrhynchos_%28mixed_pair%29_%2832428014687%29.jpg/960px-Anas_platyrhynchos_%28mixed_pair%29_%2832428014687%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_(mixed_pair)_(32428014687).jpg",
+    "largeur": 4488,
+    "hauteur": 3360,
+    "mime": "image/jpeg",
+    "auteur": "Rolf Dietrich Brecher from Germany",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "With Zuiko 2.8/40-150",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/canard-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "lapin",
+  "categorie": "ferme",
+  "nom": "Lapin",
+  "latins": [
+   "Oryctolagus cuniculus"
+  ],
+  "wikidata": "Q25851",
+  "candidats": [
+   "Oryctolagus cuniculus Tasmania 2 (cropped).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Oryctolagus cuniculus Tasmania 2 (cropped).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Oryctolagus_cuniculus_Tasmania_2_%28cropped%29.jpg/960px-Oryctolagus_cuniculus_Tasmania_2_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_Tasmania_2_(cropped).jpg",
+    "largeur": 1010,
+    "hauteur": 1378,
+    "mime": "image/jpeg",
+    "auteur": "JJ Harrison",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "European rabbit (Oryctolagus cuniculus) in Austin's Ferry, Tasmania, Australia",
+    "licences_toutes": [
+     "CC-BY-SA-3.0",
+     "GFDL-1.2"
+    ],
+    "local": "photos/lapin-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "oie",
+  "categorie": "ferme",
+  "nom": "Oie",
+  "latins": [
+   "Anser anser",
+   "Anser anser domesticus"
+  ],
+  "wikidata": "Q25882",
+  "candidats": [
+   "00 3688 Graugans (Anser anser).jpg",
+   "Greylag Goose (Anser anser) (51169983175).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "00 3688 Graugans (Anser anser).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/00_3688_Graugans_%28Anser_anser%29.jpg/960px-00_3688_Graugans_%28Anser_anser%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:00_3688_Graugans_(Anser_anser).jpg",
+    "largeur": 2559,
+    "hauteur": 1660,
+    "mime": "image/jpeg",
+    "auteur": "W. Bulach",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Greylag Goose (Anser anser). A breeding bird found throughout Europe during the breeding season. Wintering areas are mostly the Iberian Peninsula, Algeria and Tunisia. Seen in Iceland.",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/oie-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "lion",
+  "categorie": "savane",
+  "nom": "Lion",
+  "latins": [
+   "Panthera leo"
+  ],
+  "wikidata": "Q140",
+  "candidats": [
+   "PZ lion pride.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "PZ lion pride.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/PZ_lion_pride.jpg/960px-PZ_lion_pride.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:PZ_lion_pride.jpg",
+    "largeur": 4928,
+    "hauteur": 3264,
+    "mime": "image/jpeg",
+    "auteur": "GinaFranchi",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Paignton Zoo's lion pride",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/lion-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "elephant",
+  "categorie": "savane",
+  "nom": "Éléphant",
+  "latins": [
+   "Loxodonta africana"
+  ],
+  "wikidata": "Q36557",
+  "candidats": [
+   "African bush elephant, Loxodonta africana at Punda Maria, Kruger National Park, South Africa. Includes lots of baby elephant. (20591203310).jpg",
+   "African Bush Elephant.jpg",
+   "178 Male African bush elephant in Etosha National Park Photo by Giles Laurent.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "African bush elephant, Loxodonta africana at Punda Maria, Kruger National Park, South Africa. Includes lots of baby elephant. (20591203310).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/African_bush_elephant%2C_Loxodonta_africana_at_Punda_Maria%2C_Kruger_National_Park%2C_South_Africa._Includes_lots_of_baby_elephant._%2820591203310%29.jpg/960px-African_bush_elephant%2C_Loxodonta_africana_at_Punda_Maria%2C_Kruger_National_Park%2C_South_Africa._Includes_lots_of_baby_elephant._%2820591203310%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:African_bush_elephant,_Loxodonta_africana_at_Punda_Maria,_Kruger_National_Park,_South_Africa._Includes_lots_of_baby_elephant._(20591203310).jpg",
+    "largeur": 1938,
+    "hauteur": 2595,
+    "mime": "image/jpeg",
+    "auteur": "Derek Keats from Johannesburg, South Africa",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "African bush elephant, Loxodonta africana at Punda Maria, Kruger National Park, South Africa. Includes lots of baby elephant.",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/elephant-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "girafe",
+  "categorie": "savane",
+  "nom": "Girafe",
+  "latins": [
+   "Giraffa camelopardalis"
+  ],
+  "wikidata": "Q15083",
+  "candidats": [
+   "Rothschild's giraffe (Giraffa camelopardalis rothschildi) - Murchison Falls National Park.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Rothschild's giraffe (Giraffa camelopardalis rothschildi) - Murchison Falls National Park.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Rothschild%27s_giraffe_%28Giraffa_camelopardalis_rothschildi%29_-_Murchison_Falls_National_Park.jpg/960px-Rothschild%27s_giraffe_%28Giraffa_camelopardalis_rothschildi%29_-_Murchison_Falls_National_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Rothschild%27s_giraffe_(Giraffa_camelopardalis_rothschildi)_-_Murchison_Falls_National_Park.jpg",
+    "largeur": 5281,
+    "hauteur": 3521,
+    "mime": "image/jpeg",
+    "auteur": "Thomas Fuhrmann",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "The image was taken during 5 weeks of traveling on an overlander camping tour through east and south Africa in 2015.",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/girafe-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "zebre",
+  "categorie": "savane",
+  "nom": "Zèbre",
+  "latins": [
+   "Equus quagga",
+   "Equus grevyi",
+   "Equus zebra"
+  ],
+  "wikidata": "Q245305",
+  "candidats": [
+   "GrantsZebra2.jpg",
+   "Plains Zebra Equus quagga.jpg",
+   "Zebra portrait.jpg",
+   "Equus grevyi in Samburu.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "GrantsZebra2.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/e/eb/GrantsZebra2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:GrantsZebra2.jpg",
+    "largeur": 668,
+    "hauteur": 572,
+    "mime": "image/jpeg",
+    "auteur": "Ltshears",
+    "licence": "Public domain",
+    "licence_url": "",
+    "description": "Grants Zebra",
+    "licences_toutes": [
+     "PD-self"
+    ],
+    "local": "photos/zebre-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "hippopotame",
+  "categorie": "savane",
+  "nom": "Hippopotame",
+  "latins": [
+   "Hippopotamus amphibius"
+  ],
+  "wikidata": "Q34505",
+  "candidats": [
+   "Portrait Hippopotamus in the water.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Portrait Hippopotamus in the water.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Portrait_Hippopotamus_in_the_water.jpg/960px-Portrait_Hippopotamus_in_the_water.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Portrait_Hippopotamus_in_the_water.jpg",
+    "largeur": 4117,
+    "hauteur": 2745,
+    "mime": "image/jpeg",
+    "auteur": "Muhammad Mahdi Karim",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Portrait of a Hippopotamus in water in Saadani National Park",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/hippopotame-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "rhinoceros",
+  "categorie": "savane",
+  "nom": "Rhinocéros",
+  "latins": [
+   "Ceratotherium simum"
+  ],
+  "wikidata": "Q159918",
+  "candidats": [
+   "White rhinoceros africa.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "White rhinoceros africa.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/White_rhinoceros_africa.jpg/960px-White_rhinoceros_africa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:White_rhinoceros_africa.jpg",
+    "largeur": 4886,
+    "hauteur": 3260,
+    "mime": "image/jpeg",
+    "auteur": "Payamfarahani",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Nature of Kenya",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/rhinoceros-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "guepard",
+  "categorie": "savane",
+  "nom": "Guépard",
+  "latins": [
+   "Acinonyx jubatus"
+  ],
+  "wikidata": "Q23907",
+  "candidats": [
+   "TheCheethcat.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "TheCheethcat.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/0/09/TheCheethcat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:TheCheethcat.jpg",
+    "largeur": 853,
+    "hauteur": 1280,
+    "mime": "image/jpeg",
+    "auteur": "James Temple",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Cheetah in Sabi Sands",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/guepard-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "suricate",
+  "categorie": "savane",
+  "nom": "Suricate",
+  "latins": [
+   "Suricata suricatta"
+  ],
+  "wikidata": "Q134015",
+  "candidats": [
+   "Meerkat (Suricata suricatta).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Meerkat (Suricata suricatta).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Meerkat_%28Suricata_suricatta%29.jpg/960px-Meerkat_%28Suricata_suricatta%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Meerkat_(Suricata_suricatta).jpg",
+    "largeur": 2444,
+    "hauteur": 1833,
+    "mime": "image/jpeg",
+    "auteur": "Hans Hillewaert",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Meerkat at Antwerp Zoo.",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/suricate-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "autruche",
+  "categorie": "savane",
+  "nom": "Autruche",
+  "latins": [
+   "Struthio camelus"
+  ],
+  "wikidata": "Q17592",
+  "candidats": [
+   "North African Ostrich - Masai Ostrich (Struthio camelus massaicus) - Flickr - Lip Kee.jpg",
+   "North African Ostrich - Masai Ostrich - female non-breeding (Struthio camelus) - Flickr - Lip Kee (1).jpg",
+   "Ostrich in a garden.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "North African Ostrich - Masai Ostrich (Struthio camelus massaicus) - Flickr - Lip Kee.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/8/87/North_African_Ostrich_-_Masai_Ostrich_%28Struthio_camelus_massaicus%29_-_Flickr_-_Lip_Kee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:North_African_Ostrich_-_Masai_Ostrich_(Struthio_camelus_massaicus)_-_Flickr_-_Lip_Kee.jpg",
+    "largeur": 800,
+    "hauteur": 640,
+    "mime": "image/jpeg",
+    "auteur": "Lip Kee from Singapore, Republic of Singapore",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "North African Ostrich / Masai Ostrich, - male non-breeding Struthio camelus ssp Struthio camelus massaicus Swahili: Mbuni Masai Tsavo East, Kenya August 26, 2008 More widespread race masasaicus (above",
+    "licences_toutes": [
+     "CC-BY-SA-2.0"
+    ],
+    "local": "photos/autruche-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "dromadaire",
+  "categorie": "savane",
+  "nom": "Dromadaire",
+  "latins": [
+   "Camelus dromedarius"
+  ],
+  "wikidata": "Q71516",
+  "candidats": [
+   "Camelcalf-feeding.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Camelcalf-feeding.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Camelcalf-feeding.jpg/960px-Camelcalf-feeding.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Camelcalf-feeding.jpg",
+    "largeur": 1600,
+    "hauteur": 1200,
+    "mime": "image/jpeg",
+    "auteur": "Garrondo",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Sahara camel calf feeding from her mother",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/dromadaire-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "crocodile",
+  "categorie": "savane",
+  "nom": "Crocodile",
+  "latins": [
+   "Crocodylus niloticus"
+  ],
+  "wikidata": "Q168745",
+  "candidats": [
+   "Crocodylus niloticus6.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Crocodylus niloticus6.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Crocodylus_niloticus6.jpg/960px-Crocodylus_niloticus6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Crocodylus_niloticus6.jpg",
+    "largeur": 1024,
+    "hauteur": 768,
+    "mime": "image/jpeg",
+    "auteur": "Tim Muttoo",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Nile Crocodile (Crocodylus niloticus) in Gulu, Uganda",
+    "licences_toutes": [
+     "CC-BY-SA-2.0"
+    ],
+    "local": "photos/crocodile-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "kangourou",
+  "categorie": "savane",
+  "nom": "Kangourou",
+  "latins": [
+   "Osphranter rufus",
+   "Macropus rufus"
+  ],
+  "wikidata": "Q104831614",
+  "candidats": [
+   "RedKangaroo1.jpg",
+   "Red kangaroo - melbourne zoo.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "RedKangaroo1.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/RedKangaroo1.jpg/960px-RedKangaroo1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:RedKangaroo1.jpg",
+    "largeur": 3560,
+    "hauteur": 2484,
+    "mime": "image/jpeg",
+    "auteur": "Ltshears",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Red Kangaroo at Nashville Zoo",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/kangourou-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "tigre",
+  "categorie": "jungle",
+  "nom": "Tigre",
+  "latins": [
+   "Panthera tigris"
+  ],
+  "wikidata": "Q19939",
+  "candidats": [
+   "Adult male Royal Bengal tiger.jpg",
+   "Bengal tiger (Panthera tigris tigris) female 3.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Adult male Royal Bengal tiger.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Adult_male_Royal_Bengal_tiger.jpg/960px-Adult_male_Royal_Bengal_tiger.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Adult_male_Royal_Bengal_tiger.jpg",
+    "largeur": 4608,
+    "hauteur": 3456,
+    "mime": "image/jpeg",
+    "auteur": "Seemaleena",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "A tiger in Kanha National Park",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/tigre-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "gorille",
+  "categorie": "jungle",
+  "nom": "Gorille",
+  "latins": [
+   "Gorilla gorilla",
+   "Gorilla beringei"
+  ],
+  "wikidata": "Q737838",
+  "candidats": [
+   "Gorille.jpg",
+   "Gorilla gorilla at the Bronx Zoo 007.jpg",
+   "Stavenn Gorilla gorilla 00.jpg",
+   "Gorillas in Uganda-1, by Fiver Löcker.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Gorille.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Gorille.jpg/960px-Gorille.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Gorille.jpg",
+    "largeur": 2304,
+    "hauteur": 2304,
+    "mime": "image/jpeg",
+    "auteur": "Macinate",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Gorilla gorilla at the zoo in Melbourne, Australia",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/gorille-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "chimpanze",
+  "categorie": "jungle",
+  "nom": "Chimpanzé",
+  "latins": [
+   "Pan troglodytes"
+  ],
+  "wikidata": "Q4126704",
+  "candidats": [
+   "013 Alpha male chimpanzee at Kibale forest National Park Photo by Giles Laurent.jpg",
+   "Gombe Stream NP Beute.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "013 Alpha male chimpanzee at Kibale forest National Park Photo by Giles Laurent.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/013_Alpha_male_chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg/960px-013_Alpha_male_chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:013_Alpha_male_chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg",
+    "largeur": 8640,
+    "hauteur": 5760,
+    "mime": "image/jpeg",
+    "auteur": "Giles Laurent",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Alpha male chimpanzee at Kibale forest National Park",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/chimpanze-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "orang-outan",
+  "categorie": "jungle",
+  "nom": "Orang-outan",
+  "latins": [
+   "Pongo pygmaeus"
+  ],
+  "wikidata": "Q599672",
+  "candidats": [
+   "OrangutanP1.jpg",
+   "Nanga with male baby.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "OrangutanP1.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/d/d3/OrangutanP1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:OrangutanP1.jpg",
+    "largeur": 400,
+    "hauteur": 518,
+    "mime": "image/jpeg",
+    "auteur": "Ltshears",
+    "licence": "Public domain",
+    "licence_url": "",
+    "description": "Bornean Orangutan",
+    "licences_toutes": [
+     "PD-self"
+    ],
+    "local": "photos/orang-outan-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "panda",
+  "categorie": "jungle",
+  "nom": "Panda",
+  "latins": [
+   "Ailuropoda melanoleuca"
+  ],
+  "wikidata": "Q33602",
+  "candidats": [
+   "Grosser Panda.JPG",
+   "Giant Panda 2004-03-2.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Grosser Panda.JPG",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Grosser_Panda.JPG/960px-Grosser_Panda.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG",
+    "largeur": 4272,
+    "hauteur": 2848,
+    "mime": "image/jpeg",
+    "auteur": "J. Patrick Fischer",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Giant Panda at Ocean Park Hong Kong",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/panda-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "koala",
+  "categorie": "jungle",
+  "nom": "Koala",
+  "latins": [
+   "Phascolarctos cinereus"
+  ],
+  "wikidata": "Q36101",
+  "candidats": [
+   "Koala climbing tree.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Koala climbing tree.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Koala_climbing_tree.jpg/960px-Koala_climbing_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg",
+    "largeur": 1132,
+    "hauteur": 1113,
+    "mime": "image/jpeg",
+    "auteur": "Diliff",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "A koala climbing up a tree, Great Otway National Park, Victoria, Australia. Canon 10D, 70-200mm f/2.8L @ f/3.2 1/200s",
+    "licences_toutes": [
+     "CC-BY-SA-3.0",
+     "GFDL"
+    ],
+    "local": "photos/koala-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "paresseux",
+  "categorie": "jungle",
+  "nom": "Paresseux",
+  "latins": [
+   "Bradypus variegatus"
+  ],
+  "wikidata": "Q148752",
+  "candidats": [
+   "MC Drei-Finger-Faultier.jpg",
+   "Bradypus.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "MC Drei-Finger-Faultier.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/MC_Drei-Finger-Faultier.jpg/960px-MC_Drei-Finger-Faultier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:MC_Drei-Finger-Faultier.jpg",
+    "largeur": 2000,
+    "hauteur": 1334,
+    "mime": "image/jpeg",
+    "auteur": "Christian Mehlführer, User:Chmehl",
+    "licence": "CC BY 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by/2.5",
+    "description": "Three-toed-sloth, picture taken in the Cahuita National Park in the southeast of Costa Rica",
+    "licences_toutes": [
+     "CC-BY-2.5"
+    ],
+    "local": "photos/paresseux-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "toucan",
+  "categorie": "jungle",
+  "nom": "Toucan",
+  "latins": [
+   "Ramphastos toco"
+  ],
+  "wikidata": "Q376038",
+  "candidats": [
+   "006 Toco toucan in Encontro das Águas State Park Photo by Giles Laurent.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "006 Toco toucan in Encontro das Águas State Park Photo by Giles Laurent.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg/960px-006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg",
+    "largeur": 6914,
+    "hauteur": 4609,
+    "mime": "image/jpeg",
+    "auteur": "Giles Laurent",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Toco toucan in Parque Estadual Encontro das Águas, Brazil",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/toucan-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "ara",
+  "categorie": "jungle",
+  "nom": "Perroquet ara",
+  "latins": [
+   "Ara macao"
+  ],
+  "wikidata": "Q243761",
+  "candidats": [
+   "Ara macao -Puntarenas Province, Costa Rica-8.jpg",
+   "Scarlet macaw (Ara macao cyanopterus) Copan.jpg",
+   "Scharlachara (Ara macao).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Ara macao -Puntarenas Province, Costa Rica-8.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Ara_macao_-Puntarenas_Province%2C_Costa_Rica-8.jpg/960px-Ara_macao_-Puntarenas_Province%2C_Costa_Rica-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Ara_macao_-Puntarenas_Province,_Costa_Rica-8.jpg",
+    "largeur": 2187,
+    "hauteur": 2325,
+    "mime": "image/jpeg",
+    "auteur": "chuck624 from Upstate NY, USA",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "A Scarlet Macaw in Puntarenas Province, Costa Rica.",
+    "licences_toutes": [
+     "CC-BY-SA-2.0"
+    ],
+    "local": "photos/ara-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "cameleon",
+  "categorie": "jungle",
+  "nom": "Caméléon",
+  "latins": [
+   "Furcifer pardalis",
+   "Chamaeleo calyptratus"
+  ],
+  "wikidata": "Q838578",
+  "candidats": [
+   "Panther chameleon (Furcifer pardalis) male Nosy Be.jpg",
+   "Chamaeleo pardalis 050725 02w.jpg",
+   "Chamaeleo calyptratus 01.jpg",
+   "Chameleon head.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Panther chameleon (Furcifer pardalis) male Nosy Be.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Panther_chameleon_%28Furcifer_pardalis%29_male_Nosy_Be.jpg/960px-Panther_chameleon_%28Furcifer_pardalis%29_male_Nosy_Be.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
+    "largeur": 4355,
+    "hauteur": 2903,
+    "mime": "image/jpeg",
+    "auteur": "Charles J. Sharp",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Panther chameleon (Furcifer pardalis) male, Lokobe Strict Reserve, Nosy Be, Madagascar",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/cameleon-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "grenouille",
+  "categorie": "jungle",
+  "nom": "Grenouille",
+  "latins": [
+   "Agalychnis callidryas"
+  ],
+  "wikidata": "Q337616",
+  "candidats": [
+   "Red eyed tree frog edit2.jpg",
+   "Red-eyed tree froglet (03337).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Red eyed tree frog edit2.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Red_eyed_tree_frog_edit2.jpg/960px-Red_eyed_tree_frog_edit2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Red_eyed_tree_frog_edit2.jpg",
+    "largeur": 2293,
+    "hauteur": 1720,
+    "mime": "image/jpeg",
+    "auteur": "Careyjamesbalboa (Carey James Balboa)",
+    "licence": "Public domain",
+    "licence_url": "",
+    "description": "Red-eyed Tree Frog (Agalychnis callidryas), photographed near Playa Jaco in Costa Rica (retouched version).",
+    "licences_toutes": [
+     "Featured photographs in the public domain",
+     "PD-user"
+    ],
+    "local": "photos/grenouille-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "panda-roux",
+  "categorie": "jungle",
+  "nom": "Panda roux",
+  "latins": [
+   "Ailurus fulgens"
+  ],
+  "wikidata": "Q41960",
+  "candidats": [
+   "RedPanda SingalilaNationalPark DFrame.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "RedPanda SingalilaNationalPark DFrame.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/RedPanda_SingalilaNationalPark_DFrame.jpg/960px-RedPanda_SingalilaNationalPark_DFrame.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:RedPanda_SingalilaNationalPark_DFrame.jpg",
+    "largeur": 1121,
+    "hauteur": 896,
+    "mime": "image/jpeg",
+    "auteur": "Ajit Hota",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Red Panda in wild at Singalila National Park",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/panda-roux-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "dauphin",
+  "categorie": "ocean",
+  "nom": "Dauphin",
+  "latins": [
+   "Tursiops truncatus"
+  ],
+  "wikidata": "Q174199",
+  "candidats": [
+   "Tursiops truncatus 01-cropped.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Tursiops truncatus 01-cropped.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Tursiops_truncatus_01-cropped.jpg/960px-Tursiops_truncatus_01-cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg",
+    "largeur": 1387,
+    "hauteur": 1025,
+    "mime": "image/jpeg",
+    "auteur": "NASA",
+    "licence": "Public domain",
+    "licence_url": "",
+    "description": "Bottlenose Dolphin - Tursiops truncatus A dolphin surfs the wake of a research boat on the Banana River - near the Kennedy Space Center.",
+    "licences_toutes": [
+     "PD NASA"
+    ],
+    "local": "photos/dauphin-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "baleine",
+  "categorie": "ocean",
+  "nom": "Baleine",
+  "latins": [
+   "Megaptera novaeangliae"
+  ],
+  "wikidata": "Q132905",
+  "candidats": [
+   "Humpback whales in singing position.jpg",
+   "202312 Humpback whale.svg"
+  ],
+  "photos": [
+   {
+    "fichier": "Humpback whales in singing position.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Humpback_whales_in_singing_position.jpg/960px-Humpback_whales_in_singing_position.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Humpback_whales_in_singing_position.jpg",
+    "largeur": 1736,
+    "hauteur": 1172,
+    "mime": "image/jpeg",
+    "auteur": "Dr. Louis M. Herman.",
+    "licence": "Public domain",
+    "licence_url": "",
+    "description": "Humpback whales in the singing position. Humpback Whale NMS.",
+    "licences_toutes": [
+     "PD US NOAA"
+    ],
+    "local": "photos/baleine-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "requin",
+  "categorie": "ocean",
+  "nom": "Requin",
+  "latins": [
+   "Carcharodon carcharias"
+  ],
+  "wikidata": "Q129026",
+  "candidats": [
+   "White shark.jpg",
+   "202410 Great white shark.svg",
+   "Carcharodon carcharias.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "White shark.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/White_shark.jpg/960px-White_shark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:White_shark.jpg",
+    "largeur": 1200,
+    "hauteur": 835,
+    "mime": "image/jpeg",
+    "auteur": "Pterantula (Terry Goss) at en.wikipedia",
+    "licence": "CC BY 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by/2.5",
+    "description": "Great white shark at Isla Guadalupe, Mexico, August 2006. Shot with Nikon D70s in Ikelite housing, in natural light. Animal estimated at 11-12 feet (3.3 to 3.6 m) in length, age unknown.",
+    "licences_toutes": [
+     "CC-BY-2.5",
+     "CC-BY-SA-3.0-migrated",
+     "GFDL"
+    ],
+    "local": "photos/requin-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "orque",
+  "categorie": "ocean",
+  "nom": "Orque",
+  "latins": [
+   "Orcinus orca"
+  ],
+  "wikidata": "Q26843",
+  "candidats": [
+   "Killerwhales jumping.jpg",
+   "202402 Killer whale.svg",
+   "Anim1133 - Flickr - NOAA Photo Library.jpg",
+   "Killer Whale Types.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Killerwhales jumping.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Killerwhales_jumping.jpg/960px-Killerwhales_jumping.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg",
+    "largeur": 2186,
+    "hauteur": 1453,
+    "mime": "image/jpeg",
+    "auteur": "Robert Pittman",
+    "licence": "Public domain",
+    "licence_url": "",
+    "description": "Two killer whales photographed off the south side of Unimak Island, eastern Aleutian Islands, Alaska",
+    "licences_toutes": [
+     "PD US NOAA"
+    ],
+    "local": "photos/orque-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "pieuvre",
+  "categorie": "ocean",
+  "nom": "Pieuvre",
+  "latins": [
+   "Octopus vulgaris"
+  ],
+  "wikidata": "Q651361",
+  "candidats": [
+   "Octopus vulgaris2.jpg",
+   "Octopus vulgaris Merculiano.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Octopus vulgaris2.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Octopus_vulgaris2.jpg/960px-Octopus_vulgaris2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Octopus_vulgaris2.jpg",
+    "largeur": 1465,
+    "hauteur": 977,
+    "mime": "image/jpeg",
+    "auteur": "Beckmannjan",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Gewöhnlicher Krake (Octopus vulgaris), Ostkreta, Griechenland, Tiefe 2-4m",
+    "licences_toutes": [
+     "CC-BY-SA-3.0-migrated",
+     "GFDL",
+     "User-created GFDL images"
+    ],
+    "local": "photos/pieuvre-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "tortue",
+  "categorie": "ocean",
+  "nom": "Tortue de mer",
+  "latins": [
+   "Chelonia mydas"
+  ],
+  "wikidata": "Q199458",
+  "candidats": [
+   "Green sea turtle (Chelonia mydas) Moorea.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Green sea turtle (Chelonia mydas) Moorea.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Green_sea_turtle_%28Chelonia_mydas%29_Moorea.jpg/960px-Green_sea_turtle_%28Chelonia_mydas%29_Moorea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg",
+    "largeur": 6671,
+    "hauteur": 4448,
+    "mime": "image/jpeg",
+    "auteur": "Charles J. Sharp",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Green sea turtle (Chelonia mydas), Moorea, French Polynesia",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/tortue-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "phoque",
+  "categorie": "ocean",
+  "nom": "Phoque",
+  "latins": [
+   "Phoca vitulina"
+  ],
+  "wikidata": "Q26913",
+  "candidats": [
+   "Common Seal Phoca vitulina.jpg",
+   "Harbor seal in Holyoke, MA. Connecticut River. 01.jpg",
+   "Harbor Seal, Phoca vitulina - Flickr - GregTheBusker.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Common Seal Phoca vitulina.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Common_Seal_Phoca_vitulina.jpg/960px-Common_Seal_Phoca_vitulina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_Seal_Phoca_vitulina.jpg",
+    "largeur": 2892,
+    "hauteur": 1928,
+    "mime": "image/jpeg",
+    "auteur": "Andreas Trepte",
+    "licence": "CC BY-SA 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "description": "Common Seal",
+    "licences_toutes": [
+     "CC-BY-SA-2.5"
+    ],
+    "local": "photos/phoque-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "morse",
+  "categorie": "ocean",
+  "nom": "Morse",
+  "latins": [
+   "Odobenus rosmarus"
+  ],
+  "wikidata": "Q40994",
+  "candidats": [
+   "Walrus in the Russian Arctic National Park, Novaya Zemlya 2015-2.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Walrus in the Russian Arctic National Park, Novaya Zemlya 2015-2.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Walrus_in_the_Russian_Arctic_National_Park%2C_Novaya_Zemlya_2015-2.jpg/960px-Walrus_in_the_Russian_Arctic_National_Park%2C_Novaya_Zemlya_2015-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Walrus_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-2.jpg",
+    "largeur": 5472,
+    "hauteur": 3648,
+    "mime": "image/jpeg",
+    "auteur": "Nixette",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Национальный парк Русская Арктика: северная часть архипелага Новая Земля,Новая Земля, Архангельская область",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/morse-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "manchot",
+  "categorie": "ocean",
+  "nom": "Manchot",
+  "latins": [
+   "Aptenodytes forsteri"
+  ],
+  "wikidata": "Q161829",
+  "candidats": [
+   "Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg",
+   "Penguin diving statistics.svg",
+   "Penguin in Antarctica jumping out of the water.jpg",
+   "202501 Emperor penguin.svg"
+  ],
+  "photos": [
+   {
+    "fichier": "Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Aptenodytes_forsteri_-Snow_Hill_Island%2C_Antarctica_-adults_and_juvenile-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg",
+    "largeur": 872,
+    "hauteur": 1400,
+    "mime": "image/jpeg",
+    "auteur": "Ian Duffy from UK",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Two adult Emperor Penguins with a juvenile on Snow Hill Island, Antarctica.",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/manchot-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "ours-polaire",
+  "categorie": "ocean",
+  "nom": "Ours polaire",
+  "latins": [
+   "Ursus maritimus"
+  ],
+  "wikidata": "Q33609",
+  "candidats": [
+   "Polar Bear - Alaska (cropped).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Polar Bear - Alaska (cropped).jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/6/66/Polar_Bear_-_Alaska_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg",
+    "largeur": 563,
+    "hauteur": 565,
+    "mime": "image/jpeg",
+    "auteur": "Alan Wilson",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Female polar bear (Ursus maritimus) near Kaktovik, Barter Island, Alaska.",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/ours-polaire-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "poisson-clown",
+  "categorie": "ocean",
+  "nom": "Poisson-clown",
+  "latins": [
+   "Amphiprion ocellaris",
+   "Amphiprion percula"
+  ],
+  "wikidata": "Q1126155",
+  "candidats": [
+   "A. percula.jpg",
+   "Clownfisch (Amphiprion ocellaris).jpg",
+   "Amphiprion percula 1.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "A. percula.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/9/9b/A._percula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:A._percula.jpg",
+    "largeur": 500,
+    "hauteur": 346,
+    "mime": "image/jpeg",
+    "auteur": "CrisisRose",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Amphiprion percula, commonly known as the Percula clownfish. Most images here labeled as A. percula are actually A. ocellaris, a similar species of clownfish. This is a true specimen of A. percula. No",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/poisson-clown-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "hippocampe",
+  "categorie": "ocean",
+  "nom": "Hippocampe",
+  "latins": [
+   "Hippocampus hippocampus",
+   "Hippocampus kuda"
+  ],
+  "wikidata": "Q302969",
+  "candidats": [
+   "Hippocampus hippocampus (on Ascophyllum nodosum).jpg",
+   "Hippocampus kuda (Estuary seahorse) - yellow.jpg",
+   "Hippocampus kuda (Yellow estuary seahorse).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Hippocampus hippocampus (on Ascophyllum nodosum).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Hippocampus_hippocampus_%28on_Ascophyllum_nodosum%29.jpg/960px-Hippocampus_hippocampus_%28on_Ascophyllum_nodosum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Hippocampus_hippocampus_(on_Ascophyllum_nodosum).jpg",
+    "largeur": 2533,
+    "hauteur": 3378,
+    "mime": "image/jpeg",
+    "auteur": "Hans Hillewaert",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Short-snouted seahorse on knotted wrack. The animal was caught at 51°36′18.48″N 2°40′56.92″E﻿ / ﻿51.6051333°N 2.6824778°E﻿ / 51.6051333; 2.6824778 on the Oosthinder banks in the Belgian part of the No",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/hippocampe-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "ours",
+  "categorie": "foret",
+  "nom": "Ours brun",
+  "latins": [
+   "Ursus arctos"
+  ],
+  "wikidata": "Q36341",
+  "candidats": [
+   "Kamchatka Brown Bear near Dvuhyurtochnoe on 2015-07-23.jpg",
+   "Brown bear.jpg",
+   "202309 Ezo brown bear.svg"
+  ],
+  "photos": [
+   {
+    "fichier": "Kamchatka Brown Bear near Dvuhyurtochnoe on 2015-07-23.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Kamchatka_Brown_Bear_near_Dvuhyurtochnoe_on_2015-07-23.jpg/960px-Kamchatka_Brown_Bear_near_Dvuhyurtochnoe_on_2015-07-23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Kamchatka_Brown_Bear_near_Dvuhyurtochnoe_on_2015-07-23.jpg",
+    "largeur": 3456,
+    "hauteur": 2592,
+    "mime": "image/jpeg",
+    "auteur": "Robert F. Tobler",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "A Kamchatka Brown Bear near Dvuhyurtochnoe taken on July 23rd, 2015.",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/ours-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "loup",
+  "categorie": "foret",
+  "nom": "Loup",
+  "latins": [
+   "Canis lupus"
+  ],
+  "wikidata": "Q18498",
+  "candidats": [
+   "Eurasian wolf 2.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Eurasian wolf 2.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Eurasian_wolf_2.jpg/960px-Eurasian_wolf_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg",
+    "largeur": 3440,
+    "hauteur": 2664,
+    "mime": "image/jpeg",
+    "auteur": "User:Mas3cf",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Eurasian wolf at Polar Zoo in Bardu, Norway",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/loup-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "renard",
+  "categorie": "foret",
+  "nom": "Renard",
+  "latins": [
+   "Vulpes vulpes"
+  ],
+  "wikidata": "Q8332",
+  "candidats": [
+   "Portrait of a red fox in Rautas fjällurskog (4×3).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Portrait of a red fox in Rautas fjällurskog (4×3).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/960px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg",
+    "largeur": 3840,
+    "hauteur": 2880,
+    "mime": "image/jpeg",
+    "auteur": "ClaudiaTen",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Portrait of a red fox in Rautas fjällurskog nature reserve, Sweden.",
+    "licences_toutes": [
+     "CC-BY-SA-4.0",
+     "Creative Commons Attribution-Share Alike 4.0 missing SDC copyright license",
+     "Creative Commons Attribution-Share Alike missing SDC copyright status"
+    ],
+    "local": "photos/renard-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "cerf",
+  "categorie": "foret",
+  "nom": "Cerf",
+  "latins": [
+   "Cervus elaphus"
+  ],
+  "wikidata": "Q79794",
+  "candidats": [
+   "Cervus elaphus Luc Viatour 6.jpg",
+   "Red deer (Cervus elaphus) hind.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Cervus elaphus Luc Viatour 6.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Cervus_elaphus_Luc_Viatour_6.jpg/960px-Cervus_elaphus_Luc_Viatour_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Cervus_elaphus_Luc_Viatour_6.jpg",
+    "largeur": 4135,
+    "hauteur": 2757,
+    "mime": "image/jpeg",
+    "auteur": "Lviatour",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Cervus elaphus",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/cerf-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "ecureuil",
+  "categorie": "foret",
+  "nom": "Écureuil",
+  "latins": [
+   "Sciurus vulgaris"
+  ],
+  "wikidata": "Q4388",
+  "candidats": [
+   "Squirrel posing.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Squirrel posing.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Squirrel_posing.jpg/960px-Squirrel_posing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg",
+    "largeur": 1706,
+    "hauteur": 1426,
+    "mime": "image/jpeg",
+    "auteur": "Peter Trimming",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "A red squirrel in the forest (Sciurus vulgaris).",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/ecureuil-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "herisson",
+  "categorie": "foret",
+  "nom": "Hérisson",
+  "latins": [
+   "Erinaceus europaeus"
+  ],
+  "wikidata": "Q6145",
+  "candidats": [
+   "Erinaceus europaeus (Linnaeus, 1758).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Erinaceus europaeus (Linnaeus, 1758).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Erinaceus_europaeus_%28Linnaeus%2C_1758%29.jpg/960px-Erinaceus_europaeus_%28Linnaeus%2C_1758%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_(Linnaeus,_1758).jpg",
+    "largeur": 2014,
+    "hauteur": 1559,
+    "mime": "image/jpeg",
+    "auteur": "Michael Gäbler",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Young European hedgehog (Erinaceus europaeus), or common hedgehog, is a hedgehog species found in northern and western Europe.",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/herisson-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "hibou",
+  "categorie": "foret",
+  "nom": "Hibou",
+  "latins": [
+   "Asio otus",
+   "Bubo virginianus",
+   "Bubo bubo"
+  ],
+  "wikidata": "Q25384",
+  "candidats": [
+   "Bubo virginianus -Canada-6.jpg",
+   "Asio otus Downsview Park Toronto2.jpg",
+   "Asio otus11.JPG",
+   "Bubo virginianus1.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Bubo virginianus -Canada-6.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Bubo_virginianus_-Canada-6.jpg/960px-Bubo_virginianus_-Canada-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Bubo_virginianus_-Canada-6.jpg",
+    "largeur": 1350,
+    "hauteur": 1456,
+    "mime": "image/jpeg",
+    "auteur": "brendan.lally",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Great Horned Owl (Bubo virginianus) at Reifel Migratory Bird Sanctuary. Delta, BC, Canada.",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/hibou-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "castor",
+  "categorie": "foret",
+  "nom": "Castor",
+  "latins": [
+   "Castor fiber",
+   "Castor canadensis"
+  ],
+  "wikidata": "Q181191",
+  "candidats": [
+   "Beaver pho34.jpg",
+   "North American Beaver, Humber River near Kleinburg, Ontario (39637607974).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Beaver pho34.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Beaver_pho34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Beaver_pho34.jpg",
+    "largeur": 711,
+    "hauteur": 554,
+    "mime": "image/jpeg",
+    "auteur": "Per Harald Olsen",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A European Beaver in Norway.",
+    "licences_toutes": [
+     "CC-BY-SA-2.5,2.0,1.0",
+     "CC-BY-SA-3.0-migrated",
+     "GFDL"
+    ],
+    "local": "photos/castor-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "sanglier",
+  "categorie": "foret",
+  "nom": "Sanglier",
+  "latins": [
+   "Sus scrofa"
+  ],
+  "wikidata": "Q58697",
+  "candidats": [
+   "Wildschwein, Nähe Pulverstampftor.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Wildschwein, Nähe Pulverstampftor.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Wildschwein%2C_N%C3%A4he_Pulverstampftor.jpg/960px-Wildschwein%2C_N%C3%A4he_Pulverstampftor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Wildschwein,_N%C3%A4he_Pulverstampftor.jpg",
+    "largeur": 3248,
+    "hauteur": 2165,
+    "mime": "image/jpeg",
+    "auteur": "Valentin Panzirsch",
+    "licence": "CC BY-SA 3.0 at",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+    "description": "This media shows the nature reserve in Vienna with the ID 1.",
+    "licences_toutes": [
+     "CC-BY-SA-3.0-AT"
+    ],
+    "local": "photos/sanglier-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "lynx",
+  "categorie": "foret",
+  "nom": "Lynx",
+  "latins": [
+   "Lynx lynx"
+  ],
+  "wikidata": "Q43375",
+  "candidats": [
+   "Lynx lynx 2 (Martin Mecnarowski) (cropped).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Lynx lynx 2 (Martin Mecnarowski) (cropped).jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Lynx_lynx_2_%28Martin_Mecnarowski%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Lynx_lynx_2_(Martin_Mecnarowski)_(cropped).jpg",
+    "largeur": 392,
+    "hauteur": 580,
+    "mime": "image/jpeg",
+    "auteur": "Martin Mecnarowski (http://www.photomecan.eu/)",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Lynx lynx, Nationalpark Bayerischer Wald, Deutschland",
+    "licences_toutes": [
+     "CC-BY-SA-3.0-migrated",
+     "GFDL"
+    ],
+    "local": "photos/lynx-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "aigle",
+  "categorie": "foret",
+  "nom": "Aigle",
+  "latins": [
+   "Aquila chrysaetos"
+  ],
+  "wikidata": "Q41181",
+  "candidats": [
+   "Maakotka (Aquila chrysaetos) by Jarkko Järvinen.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Maakotka (Aquila chrysaetos) by Jarkko Järvinen.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Maakotka_%28Aquila_chrysaetos%29_by_Jarkko_J%C3%A4rvinen.jpg/960px-Maakotka_%28Aquila_chrysaetos%29_by_Jarkko_J%C3%A4rvinen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Maakotka_(Aquila_chrysaetos)_by_Jarkko_J%C3%A4rvinen.jpg",
+    "largeur": 2802,
+    "hauteur": 2048,
+    "mime": "image/jpeg",
+    "auteur": "Jarkko Järvinen",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Maakotka Aquila chrysaetos, Utajärvi, Suomi / Finland",
+    "licences_toutes": [
+     "CC-BY-SA-2.0"
+    ],
+    "local": "photos/aigle-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "raton-laveur",
+  "categorie": "foret",
+  "nom": "Raton laveur",
+  "latins": [
+   "Procyon lotor"
+  ],
+  "wikidata": "Q121439",
+  "candidats": [
+   "Raccoon in Central Park (35264).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Raccoon in Central Park (35264).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Raccoon_in_Central_Park_%2835264%29.jpg/960px-Raccoon_in_Central_Park_%2835264%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Raccoon_in_Central_Park_(35264).jpg",
+    "largeur": 3855,
+    "hauteur": 3019,
+    "mime": "image/jpeg",
+    "auteur": "Rhododendrites",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Raccoon (Procyon lotor) in the Central Park Ramble",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/raton-laveur-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "abeille",
+  "categorie": "petites",
+  "nom": "Abeille",
+  "latins": [
+   "Apis mellifera"
+  ],
+  "wikidata": "Q30034",
+  "candidats": [
+   "(MHNT) Apis mellifera (female) - on viburnum tinus flowers.jpg",
+   "Apis_mellifera_-_iNaturalist_217394043.jpeg"
+  ],
+  "photos": [
+   {
+    "fichier": "(MHNT) Apis mellifera (female) - on viburnum tinus flowers.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%28MHNT%29_Apis_mellifera_%28female%29_-_on_viburnum_tinus_flowers.jpg/960px-%28MHNT%29_Apis_mellifera_%28female%29_-_on_viburnum_tinus_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:(MHNT)_Apis_mellifera_(female)_-_on_viburnum_tinus_flowers.jpg",
+    "largeur": 6120,
+    "hauteur": 4786,
+    "mime": "image/jpeg",
+    "auteur": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Apis mellifera (female) on Viburum tinus flowers",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/abeille-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "guepe",
+  "categorie": "petites",
+  "nom": "Guêpe",
+  "latins": [
+   "Vespula vulgaris",
+   "Vespula germanica"
+  ],
+  "wikidata": "Q260482",
+  "candidats": [
+   "Flying Vespula vulgaris.jpg",
+   "European wasp white bg.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Flying Vespula vulgaris.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Flying_Vespula_vulgaris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Flying_Vespula_vulgaris.jpg",
+    "largeur": 715,
+    "hauteur": 635,
+    "mime": "image/jpeg",
+    "auteur": "soebe",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "A photo of a flying Vespula vulgaris. Taken by Soebe in Northern Germany and released under GNU FDL.",
+    "licences_toutes": [
+     "CC-BY-SA-3.0-migrated",
+     "GFDL"
+    ],
+    "local": "photos/guepe-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "coccinelle",
+  "categorie": "petites",
+  "nom": "Coccinelle",
+  "latins": [
+   "Coccinella septempunctata"
+  ],
+  "wikidata": "Q159543",
+  "candidats": [
+   "BIEDRONA.JPG"
+  ],
+  "photos": [
+   {
+    "fichier": "BIEDRONA.JPG",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/BIEDRONA.JPG/960px-BIEDRONA.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:BIEDRONA.JPG",
+    "largeur": 1248,
+    "hauteur": 1248,
+    "mime": "image/jpeg",
+    "auteur": "",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "",
+    "licences_toutes": [
+     "CC-BY-SA-3.0-migrated",
+     "GFDL"
+    ],
+    "local": "photos/coccinelle-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "papillon",
+  "categorie": "petites",
+  "nom": "Papillon",
+  "latins": [
+   "Danaus plexippus"
+  ],
+  "wikidata": "Q212398",
+  "candidats": [
+   "Danaus plexippus MHNT.jpg",
+   "Danaus plexippus MHNT femelle.jpg",
+   "Monarch caterpillar (23229).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Danaus plexippus MHNT.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Danaus_plexippus_MHNT.jpg/960px-Danaus_plexippus_MHNT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Danaus_plexippus_MHNT.jpg",
+    "largeur": 5612,
+    "hauteur": 7104,
+    "mime": "image/jpeg",
+    "auteur": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "♂ - Two views of same specimen Locality: Lac Valmont, Quebec, Canada.",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/papillon-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "escargot",
+  "categorie": "petites",
+  "nom": "Escargot",
+  "latins": [
+   "Cornu aspersum",
+   "Helix pomatia"
+  ],
+  "wikidata": "Q22019793",
+  "candidats": [
+   "Helix pomatia 89a.jpg",
+   "Snail-wiki-120-Zachi-Evenor.jpg",
+   "Helix pomatia (Dourbes).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Helix pomatia 89a.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Helix_pomatia_89a.jpg/960px-Helix_pomatia_89a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Helix_pomatia_89a.jpg",
+    "largeur": 3425,
+    "hauteur": 2283,
+    "mime": "image/jpeg",
+    "auteur": "Waugsberg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Weinbergschnecke, Helix pomatia",
+    "licences_toutes": [
+     "CC-BY-SA-2.5,2.0,1.0",
+     "CC-BY-SA-3.0-migrated",
+     "GFDL"
+    ],
+    "local": "photos/escargot-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "fourmi",
+  "categorie": "petites",
+  "nom": "Fourmi",
+  "latins": [
+   "Formica rufa"
+  ],
+  "wikidata": "Q148769",
+  "candidats": [
+   "A Formica rufa sideview.jpg",
+   "Hormiga roja de la madera (Formica rufa), Hartelholz, Múnich, Alemania, 2020-06-28, DD 72-83 FS.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "A Formica rufa sideview.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/A_Formica_rufa_sideview.jpg/960px-A_Formica_rufa_sideview.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Formica_rufa_sideview.jpg",
+    "largeur": 2000,
+    "hauteur": 1200,
+    "mime": "image/jpeg",
+    "auteur": "Richard Bartz, Munich Makro Freak",
+    "licence": "CC BY-SA 2.5",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "description": "Description: detailed sideview of a Formica rufa",
+    "licences_toutes": [
+     "CC-BY-SA-2.5"
+    ],
+    "local": "photos/fourmi-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "libellule",
+  "categorie": "petites",
+  "nom": "Libellule",
+  "latins": [
+   "Anax imperator"
+  ],
+  "wikidata": "Q527496",
+  "candidats": [
+   "Anax imperator qtl2.jpg",
+   "Anax imperator qtl1.jpg",
+   "Emperor dragonfly (Anax imperator) female.JPG"
+  ],
+  "photos": [
+   {
+    "fichier": "Anax imperator qtl2.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Anax_imperator_qtl2.jpg/960px-Anax_imperator_qtl2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Anax_imperator_qtl2.jpg",
+    "largeur": 3528,
+    "hauteur": 2704,
+    "mime": "image/jpeg",
+    "auteur": "Quartl",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "description": "Male Emperor Dragonfly (Anax imperator) in Puerto de la Cruz, Tenerife, Spain.",
+    "licences_toutes": [
+     "CC-BY-3.0",
+     "GFDL"
+    ],
+    "local": "photos/libellule-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "mante",
+  "categorie": "petites",
+  "nom": "Mante religieuse",
+  "latins": [
+   "Mantis religiosa"
+  ],
+  "wikidata": "Q268319",
+  "candidats": [
+   "Mantid August 2007-2.jpg",
+   "Mantis religiosa MHNT entière.jpg",
+   "Mantis religiosa (Tsoutsouros).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Mantid August 2007-2.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Mantid_August_2007-2.jpg/960px-Mantid_August_2007-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Mantid_August_2007-2.jpg",
+    "largeur": 1964,
+    "hauteur": 1440,
+    "mime": "image/jpeg",
+    "auteur": "Alvesgaspar",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Mantis religiosa. Lisboa, Portugal.",
+    "licences_toutes": [
+     "CC-BY-SA-3.0",
+     "GFDL"
+    ],
+    "local": "photos/mante-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "scarabee",
+  "categorie": "petites",
+  "nom": "Scarabée",
+  "latins": [
+   "Lucanus cervus"
+  ],
+  "wikidata": "Q190491",
+  "candidats": [
+   "Escanyapolls.JPG"
+  ],
+  "photos": [
+   {
+    "fichier": "Escanyapolls.JPG",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Escanyapolls.JPG/960px-Escanyapolls.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Escanyapolls.JPG",
+    "largeur": 1600,
+    "hauteur": 1200,
+    "mime": "image/jpeg",
+    "auteur": "No machine-readable author provided. Esv assumed (based on copyright claims).",
+    "licence": "Public domain",
+    "licence_url": "",
+    "description": "Lucanus cervus, photo taken in Asturias, Spain.",
+    "licences_toutes": [
+     "PD-self"
+    ],
+    "local": "photos/scarabee-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "sauterelle",
+  "categorie": "petites",
+  "nom": "Sauterelle",
+  "latins": [
+   "Tettigonia viridissima"
+  ],
+  "wikidata": "Q261181",
+  "candidats": [
+   "(MHNT) Tettigonia viridissima on Avena fatua.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "(MHNT) Tettigonia viridissima on Avena fatua.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/%28MHNT%29_Tettigonia_viridissima_on_Avena_fatua.jpg/960px-%28MHNT%29_Tettigonia_viridissima_on_Avena_fatua.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:(MHNT)_Tettigonia_viridissima_on_Avena_fatua.jpg",
+    "largeur": 5686,
+    "hauteur": 4372,
+    "mime": "image/jpeg",
+    "auteur": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Tettigonia viridissima Male on Avena fatua",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/sauterelle-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "araignee",
+  "categorie": "petites",
+  "nom": "Araignée",
+  "latins": [
+   "Araneus diadematus"
+  ],
+  "wikidata": "Q337509",
+  "candidats": [
+   "Araneus diadematus MHNT Femelle Fronton.jpg",
+   "Araneus diadematus, male (37101899151).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Araneus diadematus MHNT Femelle Fronton.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Araneus_diadematus_MHNT_Femelle_Fronton.jpg/960px-Araneus_diadematus_MHNT_Femelle_Fronton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Araneus_diadematus_MHNT_Femelle_Fronton.jpg",
+    "largeur": 4729,
+    "hauteur": 4619,
+    "mime": "image/jpeg",
+    "auteur": "Didier Descouens",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "European garden spider",
+    "licences_toutes": [
+     "CC-BY-SA-3.0"
+    ],
+    "local": "photos/araignee-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "ver",
+  "categorie": "petites",
+  "nom": "Ver de terre",
+  "latins": [
+   "Lumbricus terrestris"
+  ],
+  "wikidata": "Q30092",
+  "candidats": [
+   "Lumbricus terrestris (26559560801).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Lumbricus terrestris (26559560801).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Lumbricus_terrestris_%2826559560801%29.jpg/960px-Lumbricus_terrestris_%2826559560801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lumbricus_terrestris_(26559560801).jpg",
+    "largeur": 5472,
+    "hauteur": 3648,
+    "mime": "image/jpeg",
+    "auteur": "Donald Hobern from Copenhagen, Denmark",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Lumbricus terrestris Linnaeus, 1758, Søborg, Denmark, 24 April 2016",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/ver-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "axolotl",
+  "categorie": "bizarres",
+  "nom": "Axolotl",
+  "latins": [
+   "Ambystoma mexicanum"
+  ],
+  "wikidata": "Q22718",
+  "candidats": [
+   "Ambystoma mexicanum Natural History Museum University of Pisa (cropped).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Ambystoma mexicanum Natural History Museum University of Pisa (cropped).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Ambystoma_mexicanum_Natural_History_Museum_University_of_Pisa_%28cropped%29.jpg/960px-Ambystoma_mexicanum_Natural_History_Museum_University_of_Pisa_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum_Natural_History_Museum_University_of_Pisa_(cropped).jpg",
+    "largeur": 3932,
+    "hauteur": 2622,
+    "mime": "image/jpeg",
+    "auteur": "Mattia Nocciola",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Axolotl, Ambystoma mexicanum (Shaw & Nodder, 1798), Natural History Museum University of Pisa",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/axolotl-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "ornithorynque",
+  "categorie": "bizarres",
+  "nom": "Ornithorynque",
+  "latins": [
+   "Ornithorhynchus anatinus"
+  ],
+  "wikidata": "Q15343",
+  "candidats": [
+   "Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg/960px-Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg",
+    "largeur": 5022,
+    "hauteur": 3348,
+    "mime": "image/jpeg",
+    "auteur": "Charles J. Sharp",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Duck-billed platypus (Ornithorhynchus anatinus), Scottsdale, TAS, Australia",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/ornithorynque-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "okapi",
+  "categorie": "bizarres",
+  "nom": "Okapi",
+  "latins": [
+   "Okapia johnstoni"
+  ],
+  "wikidata": "Q82037",
+  "candidats": [
+   "Okapia johnstoni -Marwell Wildlife, Hampshire, England-8a.jpg",
+   "Okapi and son.jpg",
+   "Saint-Aignan (Loir-et-Cher). Okapi.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Okapia johnstoni -Marwell Wildlife, Hampshire, England-8a.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Okapia_johnstoni_-Marwell_Wildlife%2C_Hampshire%2C_England-8a.jpg/960px-Okapia_johnstoni_-Marwell_Wildlife%2C_Hampshire%2C_England-8a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Okapia_johnstoni_-Marwell_Wildlife,_Hampshire,_England-8a.jpg",
+    "largeur": 1066,
+    "hauteur": 1599,
+    "mime": "image/jpeg",
+    "auteur": "Charles Miller",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "An okapi at Marwell Wildlife, Hampshire, England.",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/okapi-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "tatou",
+  "categorie": "bizarres",
+  "nom": "Tatou",
+  "latins": [
+   "Dasypus novemcinctus"
+  ],
+  "wikidata": "Q649549",
+  "candidats": [
+   "Nine-banded Armadillo.jpg",
+   "Armadillo en Montemorelos.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Nine-banded Armadillo.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Nine-banded_Armadillo.jpg/960px-Nine-banded_Armadillo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Nine-banded_Armadillo.jpg",
+    "largeur": 3393,
+    "hauteur": 2046,
+    "mime": "image/jpeg",
+    "auteur": "http://www.birdphotos.com",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "description": "A Nine-banded Armadillo in the Green Swamp, central Florida.",
+    "licences_toutes": [
+     "CC-BY-3.0"
+    ],
+    "local": "photos/tatou-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "fourmilier",
+  "categorie": "bizarres",
+  "nom": "Fourmilier",
+  "latins": [
+   "Myrmecophaga tridactyla"
+  ],
+  "wikidata": "Q203033",
+  "candidats": [
+   "Myresluger2.jpg",
+   "Giant anteater at MAV-USP.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Myresluger2.jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Myresluger2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Myresluger2.jpg",
+    "largeur": 850,
+    "hauteur": 575,
+    "mime": "image/jpeg",
+    "auteur": "Malene Thyssen",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Giant anteater (Myrmecophaga tridactyla), Copenhagen Zoo, Denmark, 2005.",
+    "licences_toutes": [
+     "CC-BY-SA-2.5",
+     "CC-BY-SA-3.0-migrated",
+     "GFDL"
+    ],
+    "local": "photos/fourmilier-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "narval",
+  "categorie": "bizarres",
+  "nom": "Narval",
+  "latins": [
+   "Monodon monoceros"
+  ],
+  "wikidata": "Q159426",
+  "candidats": [
+   "Нарвал в российской Арктике.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Нарвал в российской Арктике.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/%D0%9D%D0%B0%D1%80%D0%B2%D0%B0%D0%BB_%D0%B2_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%90%D1%80%D0%BA%D1%82%D0%B8%D0%BA%D0%B5.jpg/960px-%D0%9D%D0%B0%D1%80%D0%B2%D0%B0%D0%BB_%D0%B2_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%90%D1%80%D0%BA%D1%82%D0%B8%D0%BA%D0%B5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%80%D0%B2%D0%B0%D0%BB_%D0%B2_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%90%D1%80%D0%BA%D1%82%D0%B8%D0%BA%D0%B5.jpg",
+    "largeur": 1500,
+    "hauteur": 1000,
+    "mime": "image/jpeg",
+    "auteur": "пресс-служба ПАО \"Газпром нефть\"",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Нарвал у островов Карла-Александра и Джексона (северная часть архипелага Земля Франца-Иосифа), июнь 2019",
+    "licences_toutes": [
+     "CC-BY-SA-4.0"
+    ],
+    "local": "photos/narval-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "pangolin",
+  "categorie": "bizarres",
+  "nom": "Pangolin",
+  "latins": [
+   "Smutsia temminckii",
+   "Manis pentadactyla"
+  ],
+  "wikidata": "Q28173017",
+  "candidats": [
+   "Manis pentadactyla (29054818144).jpg",
+   "Manis temminckii (29645803646).jpg",
+   "Pangolin's tail.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Manis pentadactyla (29054818144).jpg",
+    "miniature": "https://upload.wikimedia.org/wikipedia/commons/9/94/Manis_pentadactyla_%2829054818144%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Manis_pentadactyla_(29054818144).jpg",
+    "largeur": 881,
+    "hauteur": 589,
+    "mime": "image/jpeg",
+    "auteur": "U.S. Fish and Wildlife Service Headquarters",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Photo credit to Ms. Sarita Jnawali of NTNC – Central Zoo The United States is co-sponsoring four separate proposals to increase CITES protections for pangolins from Appendix II to Appendix I",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/pangolin-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "capybara",
+  "categorie": "bizarres",
+  "nom": "Capybara",
+  "latins": [
+   "Hydrochoerus hydrochaeris"
+  ],
+  "wikidata": "Q131538",
+  "candidats": [
+   "Capybaras (Hydrochoerus hydrachaeris) female and young suckling ... (48427191032).jpg",
+   "Capybara (Hydrochoerus hydrochaeris) alpha male.JPG"
+  ],
+  "photos": [
+   {
+    "fichier": "Capybaras (Hydrochoerus hydrachaeris) female and young suckling ... (48427191032).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Capybaras_%28Hydrochoerus_hydrachaeris%29_female_and_young_suckling_..._%2848427191032%29.jpg/960px-Capybaras_%28Hydrochoerus_hydrachaeris%29_female_and_young_suckling_..._%2848427191032%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Capybaras_(Hydrochoerus_hydrachaeris)_female_and_young_suckling_..._(48427191032).jpg",
+    "largeur": 4753,
+    "hauteur": 2929,
+    "mime": "image/jpeg",
+    "auteur": "Bernard DUPONT from FRANCE",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Cuiaba River, Porto Jofre, Transpantaneira, Poconé, Mato Grosso, BRAZIL",
+    "licences_toutes": [
+     "CC-BY-SA-2.0"
+    ],
+    "local": "photos/capybara-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "nasique",
+  "categorie": "bizarres",
+  "nom": "Nasique",
+  "latins": [
+   "Nasalis larvatus"
+  ],
+  "wikidata": "Q192029",
+  "candidats": [
+   "Proboscis Monkey in Borneo.jpg",
+   "Proboscis monkey (Nasalis larvatus) male Labuk Bay.jpg",
+   "Proboscis Monkeys (Nasalis larvatus) female with young (14130225406).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Proboscis Monkey in Borneo.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Proboscis_Monkey_in_Borneo.jpg/960px-Proboscis_Monkey_in_Borneo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Proboscis_Monkey_in_Borneo.jpg",
+    "largeur": 4356,
+    "hauteur": 3111,
+    "mime": "image/jpeg",
+    "auteur": "David Dennis",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "Proboscis Monkey in Borneo",
+    "licences_toutes": [
+     "CC-BY-SA-2.0"
+    ],
+    "local": "photos/nasique-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "aye-aye",
+  "categorie": "bizarres",
+  "nom": "Aye-aye",
+  "latins": [
+   "Daubentonia madagascariensis"
+  ],
+  "wikidata": "Q186778",
+  "candidats": [
+   "Aye-aye (Daubentonia madagascariensis), Tsimbazaza Zoo, Madagascar (3897947810).jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Aye-aye (Daubentonia madagascariensis), Tsimbazaza Zoo, Madagascar (3897947810).jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Aye-aye_%28Daubentonia_madagascariensis%29%2C_Tsimbazaza_Zoo%2C_Madagascar_%283897947810%29.jpg/960px-Aye-aye_%28Daubentonia_madagascariensis%29%2C_Tsimbazaza_Zoo%2C_Madagascar_%283897947810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Aye-aye_(Daubentonia_madagascariensis),_Tsimbazaza_Zoo,_Madagascar_(3897947810).jpg",
+    "largeur": 4224,
+    "hauteur": 3168,
+    "mime": "image/jpeg",
+    "auteur": "Frank Vassen from Brussels, Belgium",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "The Aye-aye, the largest nocturnal lemur of Madgascar, is certainly one of the most amazing creatures on earth. Compared to other lemurs, it is unusual in having rodent-like continuously growing incis",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/aye-aye-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "komodo",
+  "categorie": "bizarres",
+  "nom": "Dragon de Komodo",
+  "latins": [
+   "Varanus komodoensis"
+  ],
+  "wikidata": "Q4504",
+  "candidats": [
+   "Komodo dragon Varanus komodoensis Ragunan Zoo 2.JPG",
+   "Varan komodský 3.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Komodo dragon Varanus komodoensis Ragunan Zoo 2.JPG",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Komodo_dragon_Varanus_komodoensis_Ragunan_Zoo_2.JPG/960px-Komodo_dragon_Varanus_komodoensis_Ragunan_Zoo_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Komodo_dragon_Varanus_komodoensis_Ragunan_Zoo_2.JPG",
+    "largeur": 2848,
+    "hauteur": 2136,
+    "mime": "image/jpeg",
+    "auteur": "Midori",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "description": "Komodo dragon, Varanus komodoensis (Ragunan Zoo, Jakarta, Indonesia)",
+    "licences_toutes": [
+     "CC-BY-SA-2.1-JP",
+     "CC-BY-SA-3.0-migrated",
+     "GFDL"
+    ],
+    "local": "photos/komodo-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "tarsier",
+  "categorie": "bizarres",
+  "nom": "Tarsier",
+  "latins": [
+   "Carlito syrichta",
+   "Tarsius syrichta"
+  ],
+  "wikidata": "Q536862",
+  "candidats": [
+   "Tarsier Hugs Mossy Branch.jpg",
+   "Babytarsier.jpg",
+   "Tarsier.jpg"
+  ],
+  "photos": [
+   {
+    "fichier": "Tarsier Hugs Mossy Branch.jpg",
+    "miniature": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Tarsier_Hugs_Mossy_Branch.jpg/960px-Tarsier_Hugs_Mossy_Branch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Tarsier_Hugs_Mossy_Branch.jpg",
+    "largeur": 2304,
+    "hauteur": 3072,
+    "mime": "image/jpeg",
+    "auteur": "Kok Leng Yeo",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Philippine Tarsier (Carlito syrichta) hugging a mossy branch. Photo taken at the Tarsier Sanctuary, Corella, Bohol",
+    "licences_toutes": [
+     "CC-BY-2.0"
+    ],
+    "local": "photos/tarsier-1.jpg"
+   }
+  ]
+ }
+]
