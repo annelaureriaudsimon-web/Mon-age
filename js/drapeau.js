@@ -165,6 +165,7 @@
     e.phase = "choix";
     const img = ici(".image-drapeau");
     img.classList.remove("entre"); void img.offsetWidth; img.classList.add("entre");
+    ici(".bonus-vitesse").classList.remove("montre"); // sinon l'ancien « +points » réapparaît
     if (window.DevineBoutique) window.DevineBoutique.poserVariante(img, e.variante);
     img.src = p.drapeau;
     // on prépare le drapeau suivant pour qu'il s'affiche sans attendre

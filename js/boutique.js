@@ -89,10 +89,12 @@
       { id: "pm-densite",    jeu: "pm",      nom: "Pays les plus entassés", texte: "Combien d'habitants au km² ?", theme: "densite", image: "images/drapeaux/mc.webp" },
       { id: "dr-animaux",    jeu: "drapeau", nom: "Drapeaux d'animaux",     texte: "Aigles, lions, dragons, perroquets…", zone: "Animaux", image: "images/drapeaux/bt.webp" },
       { id: "dr-zoom",       jeu: "drapeau", nom: "Zoom mystère",           texte: "Le drapeau dézoome petit à petit", variante: "zoom", image: "images/drapeaux/br.webp" },
-      { id: "dr-nb",         jeu: "drapeau", nom: "Noir et blanc",          texte: "Les drapeaux sans leurs couleurs", variante: "nb", image: "images/drapeaux/de.webp" }
+      { id: "dr-nb",         jeu: "drapeau", nom: "Noir et blanc",          texte: "Les drapeaux sans leurs couleurs", variante: "nb", image: "images/drapeaux/de.webp" },
+      { id: "fo-tourne",     jeu: "forme",   nom: "Pays tournés",           texte: "Les pays sont couchés ou la tête en bas", variante: "tourne", image: "images/formes/it.svg" },
+      { id: "fo-zoom",       jeu: "forme",   nom: "Zoom mystère",           texte: "Le pays dézoome petit à petit", variante: "zoom", image: "images/formes/fr.svg" }
     ],
     joker: [
-      { id: "cinquante", nom: "50/50 (×3)", texte: "Devine le drapeau : enlève 2 mauvaises réponses. Touche J.", prix: 500, quantite: 3 },
+      { id: "cinquante", nom: "50/50 (×3)", texte: "Devine le drapeau et Devine le pays : enlève 2 mauvaises réponses. Touche J.", prix: 500, quantite: 3 },
       { id: "bouclier",  nom: "Bouclier",   texte: "Tous les jeux : ta prochaine erreur ne casse pas ta série.", prix: 400, quantite: 1 },
       { id: "double",    nom: "Points ×2",  texte: "Ta prochaine partie rapporte le double à ta cagnotte.", prix: 600, quantite: 1 }
     ]
@@ -298,6 +300,7 @@
     else if (a.jeu === "prix" && prix) prix.lancer("classique", a.variante);
     else if (a.jeu === "pm" && pm) pm.lancer(a.theme);
     else if (a.jeu === "drapeau" && dr) dr.lancer(a.zone || "Monde", a.variante);
+    else if (a.jeu === "forme" && window.DevineForme) window.DevineForme.lancer("Monde", a.variante);
   }
   // Prix de la boîte mystère : de plus en plus cher à chaque ouverture dans un même jeu
   const PRIX_MYSTERE = [2000, 3000, 4000];
@@ -413,6 +416,7 @@
     void img.offsetWidth; // relance l'animation à chaque question
     img.style.setProperty("--zx", `${30 + Math.random() * 40}%`);
     img.style.setProperty("--zy", `${30 + Math.random() * 40}%`);
+    img.style.setProperty("--rot", `${[90, 180, 270][Math.floor(Math.random() * 3)]}deg`); // pour « Pays tournés »
     img.dataset.variante = v;
   }
   function revelerVariante(img) { if (img.dataset.variante) img.dataset.revele = "1"; }

@@ -37,13 +37,16 @@ data/pays.json
 data/pays.js
 js/plusmoins.js
 js/drapeau.js
+js/forme.js
+data/formes.json
+data/formes.js
 js/boutique.js
-images/        (photos, logo, prix/, drapeaux/ et ui/ avec les icônes)
+images/        (photos, logo, prix/, drapeaux/, formes/ et ui/ avec les icônes)
 fonts/
 sons/
 ```
 
-Ne mets **pas** `outils/`, `.github/`, `README.md` ni `POKI.md` dans le zip. Le tout pèse environ 3,6 Mo, bien en dessous des 8 à 10 Mo conseillés par Poki.
+Ne mets **pas** `outils/`, `.github/`, `README.md` ni `POKI.md` dans le zip. Le tout pèse environ 4,7 Mo, bien en dessous des 8 à 10 Mo conseillés par Poki.
 
 **Vignette :** une image carrée d'au moins 628 × 628 pixels, sans texte et sans bordure. Elle a été créée dans Canva (voir le lien dans la conversation). Exporte-la en PNG, en 1080 × 1080.
 
