@@ -1,6 +1,6 @@
 /* ==========================================================
    Plus ou moins — deux cartes : la deuxième est-elle au-dessus ou en dessous ?
-   Thèmes : population des pays (Banque mondiale), prix (Insee), âge des stars.
+   Thèmes : population des pays (Banque mondiale), âge des stars ; superficie et densité en catégories drôles.
    Mode classique : 10 questions par partie, une erreur ne l'arrête pas. Utilise les outils communs (window.Devine).
    ========================================================== */
 (() => {
@@ -13,7 +13,6 @@
   const A = ici(".carte-a"), B = ici(".carte-b");
   const TOTAL = 10; // nombre de questions par partie
 
-  const EUROS = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
   const ENTIER = new Intl.NumberFormat("fr-FR");
   const UN = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
   const DEUX = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
@@ -39,17 +38,6 @@
       precis: p => `${ENTIER.format(p.population)} habitants (2025)`,
       detail: () => "",
       image: p => p.drapeau, drapeau: true
-    },
-    prix: {
-      nom: "Prix",
-      question: "C'est plus cher ou moins cher ?",
-      plus: "Plus cher", moins: "Moins cher",
-      charger: () => chargerJson("data/prix.json", "data/prix.js", "PRIX"),
-      valeur: o => o.prix,
-      texte: o => EUROS.format(o.prix),
-      precis: () => "Prix moyen en France (Insee)",
-      detail: o => o.quantite,
-      image: o => o.photo
     },
     // Catégories drôles (boutique) : superficie et densité, mêmes pays et drapeaux
     superficie: {
@@ -112,7 +100,7 @@
   /* ---------------- Écrans ---------------- */
   function ouvrir() {
     const r = D.sauvegarde.meilleurs;
-    $(".pm-records").textContent = `Records : pays ${r["pm10:pays"] || 0} pts · prix ${r["pm10:prix"] || 0} pts · âge ${r["pm10:age"] || 0} pts. Sources : Banque mondiale, Insee (novembre 2026), Wikidata.`;
+    $(".pm-records").textContent = `Records : pays ${r["pm10:pays"] || 0} pts · âge ${r["pm10:age"] || 0} pts. Sources : Banque mondiale, Wikidata.`;
     if (window.DevineBoutique) window.DevineBoutique.remplirDroles($('.rangee-droles[data-jeu="pm"]'), "pm");
     D.afficher("pm");
   }
@@ -247,7 +235,7 @@
       const k = Math.min(1, (t - t0) / 700);
       const x = 1 - Math.pow(1 - k, 3);
       const v = fin * x;
-      el.textContent = e.theme === "prix" ? EUROS.format(v) : habitants(Math.round(v));
+      el.textContent = habitants(Math.round(v));
       if (k < 1) requestAnimationFrame(pas); else el.textContent = T.texte(c);
     };
     requestAnimationFrame(pas);

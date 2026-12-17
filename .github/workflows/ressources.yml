@@ -6,7 +6,7 @@ name: Télécharger les ressources
 on:
   push:
     branches: [main]
-    paths: [outils/photos.tsv, outils/photos-prix.tsv, outils/photos-drapeaux.tsv, .github/workflows/ressources.yml]
+    paths: [outils/photos.tsv, outils/photos-drapeaux.tsv, .github/workflows/ressources.yml]
   workflow_dispatch:
 
 permissions:
@@ -40,7 +40,7 @@ jobs:
             url="https://commons.wikimedia.org/wiki/Special:FilePath/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$fichier")?width=$largeur"
             curl -sSfL -A "$UA" --retry 3 --retry-delay 3 -o "brut/photos/$id" "$url" || echo "ECHEC $id $fichier" | tee -a brut/echecs.txt
             sleep 1
-          done < <(cat outils/photos.tsv outils/photos-prix.tsv outils/photos-drapeaux.tsv)
+          done < <(cat outils/photos.tsv outils/photos-drapeaux.tsv)
           ls -la brut/photos | head -200
 
       - name: Ranger sur la branche ressources-brutes

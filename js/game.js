@@ -21,21 +21,13 @@
     { cat: "Divers",                 texte: "Sciences, cuisine, espace…",  couleur: "#ffb03b" },
     { cat: "Personnages historiques", texte: "Les légendes d'hier",        couleur: "#ffffff" }
   ];
-  /* Les cases de l'accueil : « Devine l'âge » est jouable, les autres arrivent bientôt */
+  /* Les cases de l'accueil : une case par jeu jouable */
   const SVG_PAYS = '<svg viewBox="0 0 100 80"><path d="M18 30 L30 14 L48 18 L58 8 L74 16 L86 34 L78 50 L84 64 L62 72 L50 62 L34 70 L20 58 L12 44 Z" fill="#fff" stroke="#1d0b4a" stroke-width="5" stroke-linejoin="round"/></svg>';
-  const SVG_LIEU = '<svg viewBox="0 0 60 80"><path d="M30 76 C30 76 6 46 6 28 A24 24 0 0 1 54 28 C54 46 30 76 30 76 Z" fill="#fff" stroke="#1d0b4a" stroke-width="5" stroke-linejoin="round"/><circle cx="30" cy="28" r="9" fill="#ff6b6b" stroke="#1d0b4a" stroke-width="4"/></svg>';
-  const SVG_PATTE = '<svg viewBox="0 0 80 80"><g fill="#fff" stroke="#1d0b4a" stroke-width="4"><ellipse cx="40" cy="54" rx="18" ry="15"/><ellipse cx="17" cy="34" rx="8" ry="10"/><ellipse cx="31" cy="19" rx="8" ry="10"/><ellipse cx="49" cy="19" rx="8" ry="10"/><ellipse cx="63" cy="34" rx="8" ry="10"/></g></svg>';
   const JEUX = [
     { id: "age",       nom: "Devine l'âge",        texte: "Quel âge avait-il sur la photo ?",        couleur: "#ffd23f", jouable: true, picto: '<div class="mascotte-place" data-humeur="contente"></div>' },
-    { id: "prix",      nom: "Devine le prix",      texte: "Le juste prix des objets du quotidien",   couleur: "#ff8a3d", jouable: true, picto: "€?" },
-    { id: "plusmoins", nom: "Plus ou moins",       texte: "Le plus cher, le plus peuplé, le plus vieux ?", couleur: "#2ee6c9", jouable: true, picto: "▲▼" },
+    { id: "plusmoins", nom: "Plus ou moins",       texte: "Le plus peuplé ou le plus âgé ?", couleur: "#2ee6c9", jouable: true, picto: "▲▼" },
     { id: "drapeau",   nom: "Devine le drapeau",   texte: "Reconnais les drapeaux du monde",         couleur: "#5b9bff", jouable: true, picto: '<span class="drapeau"><i style="background:#2ecc71"></i><i style="background:#fff"></i><i style="background:#ff6b6b"></i></span>' },
-    { id: "pays",      nom: "Devine le pays",      texte: "Trouve le pays grâce à sa forme",         couleur: "#3ccf7a", jouable: true, picto: SVG_PAYS },
-    { id: "mot",       nom: "Le mot du jour",      texte: "Un mot de 5 lettres en 6 essais",         couleur: "#ffffff", picto: '<span class="lettres"><i class="v">M</i><i class="j">O</i><i>T</i></span>' },
-    { id: "lieu",      nom: "Devine le lieu",      texte: "Où a été prise cette photo ?",            couleur: "#ff6b6b", picto: SVG_LIEU },
-    { id: "film",      nom: "Devine le film",      texte: "Le titre caché derrière des émojis",      couleur: "#b08cff", picto: "▶" },
-    { id: "animal",    nom: "Devine l'animal",     texte: "Une photo zoomée qui se dévoile",         couleur: "#ffb03b", picto: SVG_PATTE },
-    { id: "perso",     nom: "Devine le personnage", texte: "Pose des questions, trouve qui c'est",   couleur: "#ff7ab8", picto: "?" }
+    { id: "pays",      nom: "Devine le pays",      texte: "Trouve le pays grâce à sa forme",         couleur: "#3ccf7a", jouable: true, picto: SVG_PAYS }
   ];
   const AIDE_MODES = { classique: "10 personnes, un score total", chrono: "60 secondes, bonus de rapidité", survie: "3 cœurs : plus de 5 ans d'écart, un cœur en moins" };
   const MODES = {
@@ -49,7 +41,6 @@
     { id: "serie5",     nom: "En feu",        texte: "5 bonnes réponses d'affilée",                  icone: "images/ui/badge-serie.png" },
     { id: "mille",      nom: "Mille points",  texte: "Marquer 1000 points dans une partie",          icone: "images/ui/badge-mille.png" },
     { id: "categories", nom: "Touche-à-tout", texte: "Jouer une partie dans chacune des 7 catégories", icone: "images/ui/badge-categories.png" },
-    { id: "justeprix",  nom: "Le juste prix", texte: "Devine le prix : trouver un prix à 2 % près",  icone: "images/ui/badge-prix.png" },
     { id: "pm10",       nom: "Sans faute",    texte: "Plus ou moins : 10 bonnes réponses sur 10",   icone: "images/ui/badge-pm.png" },
     { id: "drapeau10",  nom: "Globe-trotteur", texte: "Devine le drapeau : 10 drapeaux sur 10",      icone: "images/ui/badge-drapeau.png" },
     { id: "forme10",    nom: "Cartographe",    texte: "Devine le pays : 10 pays sur 10",             icone: "images/ui/badge-forme.png" }
@@ -327,7 +318,7 @@
 
   // nombre de parties jouées depuis l'ouverture, tous jeux confondus
   function partiesJouees() {
-    return [etat, window.DevinePrix, window.DevinePM, window.DevineDrapeau, window.DevineForme]
+    return [etat, window.DevinePM, window.DevineDrapeau, window.DevineForme]
       .reduce((n, x) => n + ((x && (x.etat || x).parties) || 0), 0);
   }
 
@@ -751,21 +742,19 @@
     for (const j of JEUX) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "case-jeu " + (j.jouable ? "jouable" : "bientot");
+      b.className = "case-jeu jouable";
       b.style.setProperty("--couleur", j.couleur);
-      b.innerHTML = `<span class="etiquette">${j.jouable ? "Jouer" : "Bientôt"}</span><span class="picto" aria-hidden="true">${j.picto}</span><strong></strong><small></small>`;
+      b.innerHTML = `<span class="etiquette">Jouer</span><span class="picto" aria-hidden="true">${j.picto}</span><strong></strong><small></small>`;
       $("strong", b).textContent = j.nom;
       $("small", b).textContent = j.texte;
-      b.setAttribute("aria-label", `${j.nom} : ${j.texte}${j.jouable ? "" : " (bientôt disponible)"}`);
-      if (j.jouable) b.dataset.focus = "";
+      b.setAttribute("aria-label", `${j.nom} : ${j.texte}`);
+      b.dataset.focus = "";
       b.addEventListener("click", () => {
         Son.jouer("clic");
         if (j.id === "age") afficherAge();
-        else if (j.id === "prix" && window.DevinePrix) window.DevinePrix.ouvrir();
         else if (j.id === "plusmoins" && window.DevinePM) window.DevinePM.ouvrir();
         else if (j.id === "drapeau" && window.DevineDrapeau) window.DevineDrapeau.ouvrir();
         else if (j.id === "pays" && window.DevineForme) window.DevineForme.ouvrir();
-        else toast(`${j.nom} : bientôt disponible !`);
       });
       zone.appendChild(b);
     }
@@ -863,7 +852,7 @@
 
   function brancherCommandes() {
     document.addEventListener("pointerdown", e => {
-      const b = e.target.closest(".bouton, .icone-bouton, .bouton-rond, .case-jeu, .case-categorie, .grand-choix, .puce, .clavier button");
+      const b = e.target.closest(".bouton, .icone-bouton, .bouton-rond, .case-jeu, .case-categorie, .grand-choix, .puce");
       if (b) rebond(b);
     });
     document.addEventListener("click", e => {
