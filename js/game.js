@@ -385,7 +385,10 @@
       $(".description").textContent = p.description;
       avatar.hidden = true;
       img.hidden = false;
-      img.alt = `Photo de ${p.nom}`;
+      // catégorie drôle : nom caché et bonus pour les rapides
+      const autres = etat.variante === "envers" ? [] : [{ el: $(".description"), cache: "Qui est-ce ?", vrai: p.description }];
+      const cache = window.DevineBoutique && window.DevineBoutique.demarrerDefi({ variante: etat.variante, carte: $(".carte"), nomEl: $(".nom"), nom: p.nom, autres });
+      img.alt = cache ? "Photo d'une personne mystère" : `Photo de ${p.nom}`;
       const montrer = () => { carte.classList.remove("retournee"); };
       img.onload = montrer;
       img.onerror = () => {
@@ -406,7 +409,9 @@
     regler(AGE_DEPART, false);
     majProgression();
     etat.debutQuestion = performance.now();
-    annoncer(`Question ${etat.index + 1}. ${p.nom}, ${p.description}. Quel âge avait cette personne sur la photo ?`);
+    annoncer(etat.variante
+      ? `Question ${etat.index + 1}. Personne mystère${etat.variante === "envers" ? ", " + p.description : ""}. Quel âge avait cette personne sur la photo ? Plus tu réponds vite, plus ça rapporte.`
+      : `Question ${etat.index + 1}. ${p.nom}, ${p.description}. Quel âge avait cette personne sur la photo ?`);
     setTimeout(() => { if (etat.phase === "choix") $(".curseur").focus({ preventScroll: true }); }, 260);
   }
 
@@ -428,6 +433,7 @@
     if (etat.phase !== "choix" || etat.pause || ecranCourant !== "jeu") return;
     etat.phase = "revelation";
     if (window.DevineBoutique) window.DevineBoutique.revelerVariante($(".photo"));
+    const facteurDrole = window.DevineBoutique ? window.DevineBoutique.finirDefi() : 1; // bonus de la catégorie drôle
     const p = etat.personne;
     const plage = ageSurPhoto(p);
     const ecart = etat.valeur < plage.min ? plage.min - etat.valeur : etat.valeur > plage.max ? etat.valeur - plage.max : 0;
@@ -443,7 +449,7 @@
       const secondes = (performance.now() - etat.debutQuestion) / 1000;
       bonus = Math.round(base * 0.5 * Math.max(0, 1 - secondes / 8));
     }
-    const gain = Math.round(base * mult) + bonus;
+    const gain = Math.round((Math.round(base * mult) + bonus) * facteurDrole);
     etat.score += gain;
     etat.ecarts.push(ecart);
     if (ecart === 0) etat.exacts++;
@@ -468,6 +474,7 @@
     $(".ton-choix").textContent = `Tu as dit ${etat.valeur} ans · ${ecart === 0 ? "aucun écart" : ecart + (ecart > 1 ? " ans" : " an") + " d'écart"}`;
     let texteGain = gain > 0 ? `+${gain} points` : "0 point";
     if (mult > 1) texteGain += ` (série ×${String(mult).replace(".", ",")})`;
+    if (facteurDrole > 1 && gain > 0) texteGain += ` · bonus ×${String(facteurDrole).replace(".", ",")}`;
     if (bonus > 0) texteGain += ` · dont ${bonus} de rapidité`;
     if (etat.mode === "survie" && ecart > 5) texteGain += " · −1 cœur";
     $(".gain").textContent = texteGain;
@@ -590,6 +597,7 @@
     } else $(".curseur").focus();
   }
   function quitterPartie() {
+    if (window.DevineBoutique) window.DevineBoutique.arreterDefi();
     etat.pause = false;
     etat.phase = "menu";
     arreterMinuterie();

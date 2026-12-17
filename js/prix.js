@@ -93,6 +93,12 @@
     return e.index >= e.file.length;
   }
 
+  // Pendant le défi des catégories drôles, ces quantités donneraient la réponse : on montre une version neutre
+  const QUANTITE_NEUTRE = {
+    baguette: "1 kg", tulipe: "à l'unité", cyclamen: "à l'unité", fioul: "1 000 litres", eau: "pour une année",
+    garagiste: "une heure de travail", coiffeur: "une prestation", cola: "à l'unité"
+  };
+
   function poser() {
     if (finie()) return terminer();
     if (e.mode === "chrono" && e.index >= e.file.length) e.file = e.file.concat(D.melanger(OBJETS.slice()));
@@ -107,7 +113,10 @@
     setTimeout(() => {
       ici(".nom").textContent = o.nom;
       ici(".quantite").textContent = o.quantite;
-      img.alt = `Photo : ${o.nom.toLowerCase()} (${o.quantite})`;
+      // catégorie drôle : nom caché et bonus pour les rapides
+      const autres = QUANTITE_NEUTRE[o.id] ? [{ el: ici(".quantite"), cache: QUANTITE_NEUTRE[o.id], vrai: o.quantite }] : [];
+      const cache = window.DevineBoutique && window.DevineBoutique.demarrerDefi({ variante: e.variante, carte: ici(".carte"), nomEl: ici(".nom"), nom: o.nom, autres });
+      img.alt = cache ? `Photo d'un objet mystère (${QUANTITE_NEUTRE[o.id] || o.quantite})` : `Photo : ${o.nom.toLowerCase()} (${o.quantite})`;
       img.onload = () => carte.classList.remove("retournee");
       img.onerror = () => carte.classList.remove("retournee");
       if (window.DevineBoutique) window.DevineBoutique.poserVariante(img, e.variante);
@@ -120,7 +129,7 @@
     afficherSaisie();
     majProgression();
     e.debut = performance.now();
-    D.annoncer(`${o.nom}, ${o.quantite}. Combien ça coûte ?`);
+    D.annoncer(e.variante ? `Objet mystère, ${QUANTITE_NEUTRE[o.id] || o.quantite}. Combien ça coûte ? Plus tu réponds vite, plus ça rapporte.` : `${o.nom}, ${o.quantite}. Combien ça coûte ?`);
   }
 
   /* ---------------- Saisie du prix ---------------- */
@@ -151,6 +160,7 @@
     if (v <= 0) { D.toast("Tape un prix d'abord !"); return; }
     e.phase = "revelation";
     if (window.DevineBoutique) window.DevineBoutique.revelerVariante(ici(".photo"));
+    const facteurDrole = window.DevineBoutique ? window.DevineBoutique.finirDefi() : 1; // bonus de la catégorie drôle
     const o = e.objet;
     const r = Math.abs(v - o.prix) / o.prix;
     const base = pointsPourEcart(r);
@@ -163,7 +173,7 @@
       const s = (performance.now() - e.debut) / 1000;
       bonus = Math.round(base * 0.5 * Math.max(0, 1 - s / 10));
     }
-    const gain = Math.round(base * mult) + bonus;
+    const gain = Math.round((Math.round(base * mult) + bonus) * facteurDrole);
     e.score += gain;
     e.ecarts.push(r);
     if (r <= 0.02) { e.justes++; D.debloquer("justeprix", e.nouveauxBadges); }
@@ -182,6 +192,7 @@
     let texteGain = gain > 0 ? `+${gain} points` : "0 point";
     if (mult > 1) texteGain += ` (série ×${String(mult).replace(".", ",")})`;
     if (bonus > 0) texteGain += ` · dont ${bonus} de rapidité`;
+    if (facteurDrole > 1 && gain > 0) texteGain += ` · bonus ×${String(facteurDrole).replace(".", ",")}`;
     if (e.mode === "survie" && r > 0.35) texteGain += " · −1 cœur";
     ici(".gain").textContent = texteGain;
     D.humeur(ici(".panneau-revelation .mascotte-place"), r <= 0.10 ? "contente" : r <= 0.35 ? "surprise" : "triste");
@@ -293,6 +304,7 @@
     }
   }
   function quitter() {
+    if (window.DevineBoutique) window.DevineBoutique.arreterDefi();
     e.pause = false;
     e.phase = "menu";
     clearInterval(e.minuterie);

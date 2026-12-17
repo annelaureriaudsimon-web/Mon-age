@@ -777,3 +777,11 @@ body[data-theme="neon"] :is(.bouton, .case-jeu, .case-categorie, .grand-choix, .
 .cases-categories { align-content: safe center; }
 /* aperçu des silhouettes de pays dans les cases drôles et la boîte mystère */
 :is(.mini-drole, .apercu-cat) img[src$=".svg"] { object-fit: contain; background: #9edcf7; padding: 2px; }
+
+/* ----- Défi des catégories drôles : nom caché et bonus ----- */
+.carte { position: relative; }
+.nom.nom-mystere { letter-spacing: .15em; color: var(--jaune); animation: mystere-nom 1.2s ease-in-out infinite; }
+@keyframes mystere-nom { 50% { opacity: .55; } }
+.bonus-drole { position: absolute; top: -.8em; left: 50%; z-index: 5; transform: translateX(-50%); padding: .2em .8em; border: 3px solid var(--encre); border-radius: 999px; background: var(--jaune); color: var(--encre); font-weight: 700; white-space: nowrap; box-shadow: 0 3px 0 var(--encre); animation: rebond .45s; }
+.bonus-drole[data-niveau="fort"] { background: var(--rose); color: var(--blanc); }
+@media (prefers-reduced-motion: reduce) { .nom.nom-mystere { animation: none; } }

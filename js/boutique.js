@@ -81,10 +81,10 @@
     ],
     // Catégories drôles : gagnées en ouvrant la boîte mystère de chaque jeu
     cat: [
-      { id: "age-flou",      jeu: "age",     nom: "Photos floues",          texte: "La photo devient nette petit à petit", variante: "flou",   image: "images/kylian-mbappe.webp" },
-      { id: "age-envers",    jeu: "age",     nom: "Têtes à l'envers",       texte: "Toutes les photos sont retournées", variante: "envers", image: "images/lionel-messi.webp" },
-      { id: "prix-flou",     jeu: "prix",    nom: "Photos floues",          texte: "Devine le prix d'un objet flou", variante: "flou",   image: "images/prix/tomates.webp" },
-      { id: "prix-zoom",     jeu: "prix",    nom: "Zoom mystère",           texte: "La photo dézoome petit à petit", variante: "zoom",   image: "images/prix/avocat.webp" },
+      { id: "age-flou",      jeu: "age",     nom: "Photos floues",          texte: "Photo floue et nom caché : réponds vite pour gagner jusqu'à 2 fois plus", variante: "flou",   image: "images/kylian-mbappe.webp" },
+      { id: "age-envers",    jeu: "age",     nom: "Têtes à l'envers",       texte: "Photos retournées et nom caché : 1,5 fois plus de points", variante: "envers", image: "images/lionel-messi.webp" },
+      { id: "prix-flou",     jeu: "prix",    nom: "Photos floues",          texte: "Objet flou et nom caché : réponds vite pour gagner jusqu'à 2 fois plus", variante: "flou",   image: "images/prix/tomates.webp" },
+      { id: "prix-zoom",     jeu: "prix",    nom: "Zoom mystère",           texte: "Photo zoomée et nom caché : réponds vite pour gagner jusqu'à 2 fois plus", variante: "zoom",   image: "images/prix/avocat.webp" },
       { id: "pm-superficie", jeu: "pm",      nom: "Superficie des pays",    texte: "Le plus grand ou le plus petit ?", theme: "superficie", image: "images/drapeaux/ru.webp" },
       { id: "pm-densite",    jeu: "pm",      nom: "Pays les plus entassés", texte: "Combien d'habitants au km² ?", theme: "densite", image: "images/drapeaux/mc.webp" },
       { id: "dr-animaux",    jeu: "drapeau", nom: "Drapeaux d'animaux",     texte: "Aigles, lions, dragons, perroquets…", zone: "Animaux", image: "images/drapeaux/bt.webp" },
@@ -421,9 +421,71 @@
   }
   function revelerVariante(img) { if (img.dataset.variante) img.dataset.revele = "1"; }
 
+  /* ---------------- Le défi des catégories drôles (Devine l'âge et Devine le prix) ----------------
+     Sans contrainte, le nom écrit sous la photo donne la réponse et le flou ne sert à rien. Alors :
+     - le nom est caché (« ??? ») ; avec le flou et le zoom, il apparaît quand l'image devient nette ;
+     - plus on répond tôt, plus ça rapporte : ×2 tant que c'est très flou, ×1,5 ensuite, ×1 une fois net ;
+       les têtes à l'envers rapportent ×1,5 (le nom reste caché jusqu'à la réponse). */
+  const DUREE_EFFET = 9000; // durée du flou et du zoom, comme dans style.css
+  let defi = null;
+  // autres : d'autres indices à cacher avec le nom, [{ el, cache, vrai }] (quantité trop parlante, description…)
+  function demarrerDefi({ variante, carte, nomEl, nom, autres = [] }) {
+    arreterDefi();
+    nomEl.classList.remove("nom-mystere");
+    if (!["flou", "zoom", "envers"].includes(variante)) return false;
+    const debut = performance.now();
+    nomEl.textContent = "???";
+    nomEl.classList.add("nom-mystere");
+    for (const a of autres) a.el.textContent = a.cache;
+    let pastille = carte.querySelector(".bonus-drole");
+    if (!pastille) {
+      pastille = document.createElement("span");
+      pastille.className = "bonus-drole";
+      pastille.setAttribute("aria-hidden", "true");
+      carte.appendChild(pastille);
+    }
+    const facteur = () => {
+      if (variante === "envers") return 1.5;
+      const t = performance.now() - debut;
+      return t < DUREE_EFFET / 3 ? 2 : t < DUREE_EFFET * 2 / 3 ? 1.5 : 1;
+    };
+    const montrerNom = () => {
+      if (!nomEl.classList.contains("nom-mystere")) return;
+      nomEl.textContent = nom;
+      nomEl.classList.remove("nom-mystere");
+      for (const a of autres) a.el.textContent = a.vrai;
+    };
+    const maj = () => {
+      const f = facteur();
+      pastille.hidden = f <= 1;
+      pastille.textContent = `Bonus ×${String(f).replace(".", ",")}`;
+      pastille.dataset.niveau = f >= 2 ? "fort" : "moyen";
+      if (variante !== "envers" && performance.now() - debut >= DUREE_EFFET) montrerNom();
+    };
+    defi = { facteur, montrerNom, pastille, minuterie: setInterval(maj, 200) };
+    maj();
+    return true;
+  }
+  // À la réponse : on fige le bonus, on montre le nom et on enlève la pastille
+  function finirDefi() {
+    if (!defi) return 1;
+    const f = defi.facteur();
+    clearInterval(defi.minuterie);
+    defi.montrerNom();
+    defi.pastille.hidden = true;
+    defi = null;
+    return f;
+  }
+  function arreterDefi() {
+    if (!defi) return;
+    clearInterval(defi.minuterie);
+    defi.pastille.hidden = true;
+    defi = null;
+  }
+
   $$("[data-onglet]").forEach(b => b.addEventListener("click", () => { D.Son.jouer("clic"); onglet = b.dataset.onglet; remplir(); }));
 
   appliquer();
   window.DevineBoutique = { ouvrir, crediter, bouclier, utiliserJoker, majProfil, niveau, appliquer, remplirDroles, prixMystere,
-    ouvrirCadeau, jouerCategorie, nomCategorie, poserVariante, revelerVariante, ARTICLES, NIVEAUX };
+    ouvrirCadeau, jouerCategorie, nomCategorie, poserVariante, revelerVariante, demarrerDefi, finirDefi, arreterDefi, ARTICLES, NIVEAUX };
 })();
