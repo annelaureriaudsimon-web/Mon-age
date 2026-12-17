@@ -55,11 +55,16 @@
       });
     }
   }
+  // fabrique l'image de la silhouette à partir de son dessin : contour dessous, remplissage dessus
+  function imageForme(chemin) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="${chemin}" fill="none" stroke="#1d0b4a" stroke-width="6" stroke-linejoin="round"/><path d="${chemin}" fill="#fff7d6"/></svg>`;
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+  }
   async function charger() {
     if (PAYS) return PAYS;
     const [tous, formes] = await Promise.all([lireJson("data/pays.json", "data/pays.js", "PAYS"), lireJson("data/formes.json", "data/formes.js", "FORMES")]);
     // on ne garde que les pays qui ont une silhouette (pas les poussières d'îles)
-    PAYS = tous.filter(p => formes[p.id]).map(p => Object.assign({}, p, formes[p.id]));
+    PAYS = tous.filter(p => formes[p.id]).map(p => Object.assign({}, p, formes[p.id], { forme: imageForme(formes[p.id].chemin) }));
     // rang de population (0 = le plus peuplé), pour doser la difficulté
     RANG = new Map(PAYS.slice().sort((a, b) => b.population - a.population).map((p, i) => [p.id, i]));
     return PAYS;
@@ -80,7 +85,7 @@
       b.type = "button";
       b.className = "case-categorie case-zone";
       b.style.setProperty("--couleur", z.couleur);
-      b.innerHTML = `<span class="mini-drapeaux mini-formes" aria-hidden="true">${z.mini.map(id => `<img src="images/formes/${id}.svg" alt="">`).join("")}</span><strong></strong><span class="texte-zone"></span>`;
+      b.innerHTML = `<span class="mini-drapeaux mini-formes" aria-hidden="true">${z.mini.map(id => `<img src="${(PAYS.find(p => p.id === id) || {}).forme || ""}" alt="">`).join("")}</span><strong></strong><span class="texte-zone"></span>`;
       $("strong", b).textContent = z.id;
       const record = r["forme:" + z.id];
       $(".texte-zone", b).textContent = `${n} pays` + (record ? ` · record ${record}` : "");

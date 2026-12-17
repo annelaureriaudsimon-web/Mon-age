@@ -1,6 +1,7 @@
 // Fabrique les silhouettes des pays pour « Devine le pays », à partir de Natural Earth 1:50m (domaine public).
-// Sorties : images/formes/<id>.svg (une silhouette par pays), images/formes/monde.svg (petite carte du monde)
-// et data/formes.json (+ data/formes.js) : position du pays sur la carte du monde, voisins, pays retenus.
+// Sorties : data/formes.json (+ data/formes.js) : pour chaque pays retenu, le dessin de sa silhouette (« chemin » SVG),
+// sa position sur la petite carte du monde et ses voisins ; le jeu fabrique l'image lui-même (un seul fichier à charger).
+// Plus images/formes/monde.svg (petite carte du monde) et deux silhouettes d'exemple pour la boîte mystère.
 import { createRequire } from "module";
 import fs from "fs";
 const require = createRequire(import.meta.url);
@@ -117,6 +118,7 @@ const isoParIndex = listeGeoms.map(g => {
 });
 
 /* ---------- Une silhouette par pays ---------- */
+const EXEMPLES = ["it", "fr"]; // images d'aperçu des catégories drôles (boutique)
 const sortie = {};
 let total = 0;
 for (const p of retenus) {
@@ -130,20 +132,21 @@ for (const p of retenus) {
   const centre = d3.geoCentroid(geo);
   const proj = d3.geoAzimuthalEqualArea().rotate([-centre[0], -centre[1]]).fitExtent([[8, 8], [192, 192]], geo);
   const d = chemin(geo, proj);
-  // contour dessiné dessous, remplissage dessus : pas de trait au milieu du pays
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="${d}" fill="none" stroke="#1d0b4a" stroke-width="6" stroke-linejoin="round"/><path d="${d}" fill="#fff7d6"/></svg>\n`;
-  fs.writeFileSync(`${RACINE}/images/formes/${p.id}.svg`, svg);
-  total += svg.length;
+  // contour dessiné dessous, remplissage dessus : pas de trait au milieu du pays (même dessin que dans js/forme.js)
+  if (EXEMPLES.includes(p.id)) {
+    fs.writeFileSync(`${RACINE}/images/formes/${p.id}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="${d}" fill="none" stroke="#1d0b4a" stroke-width="6" stroke-linejoin="round"/><path d="${d}" fill="#fff7d6"/></svg>\n`);
+  }
+  total += d.length;
   // position sur la carte du monde, et voisins
   const [x, y] = projMonde(centre);
   const idx = listeGeoms.findIndex(g => (p.iso3 === "XKX" ? g.properties.name === "Kosovo" : g.id === numeriques[p.iso3]));
   let voisins = idx >= 0 ? voisinsIdx[idx].map(i => isoParIndex[i]).filter(Boolean) : [];
   if (p.iso3 === "UKR" && !voisins.includes("RUS")) voisins.push("RUS");
   const idParIso = Object.fromEntries(pays.map(q => [q.iso3, q.id]));
-  sortie[p.id] = { forme: `images/formes/${p.id}.svg`, x: +x.toFixed(1), y: +y.toFixed(1),
+  sortie[p.id] = { chemin: d, x: +x.toFixed(1), y: +y.toFixed(1),
                    voisins: [...new Set(voisins.map(v => idParIso[v]).filter(v => v && v !== p.id))] };
 }
 const json = JSON.stringify(sortie);
-fs.writeFileSync(`${RACINE}/data/formes.json`, JSON.stringify(sortie, null, 1) + "\n");
+fs.writeFileSync(`${RACINE}/data/formes.json`, JSON.stringify(sortie) + "\n");
 fs.writeFileSync(`${RACINE}/data/formes.js`, "// Copie automatique de formes.json (ne pas modifier à la main)\nwindow.FORMES = " + json + ";\n");
 console.log(Object.keys(sortie).length, "silhouettes,", Math.round(total / 1024), "Ko en tout ; formes.json", Math.round(json.length / 1024), "Ko");

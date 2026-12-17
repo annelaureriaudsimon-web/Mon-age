@@ -24,13 +24,13 @@ Il est coloré, rapide et se joue en parties de 2 à 5 minutes, sur ordinateur, 
 | `js/plusmoins.js` | Plus ou moins |
 | `js/drapeau.js` | Devine le drapeau |
 | `js/forme.js` | Devine le pays (silhouettes) |
-| `data/formes.json` | Pour chaque pays de Devine le pays : son image, sa place sur la carte du monde, ses voisins (copie automatique dans `data/formes.js`) |
+| `data/formes.json` | Pour chaque pays de Devine le pays : le dessin de sa silhouette, sa place sur la carte du monde, ses voisins (copie automatique dans `data/formes.js`) ; le jeu fabrique l'image lui-même |
 | `js/boutique.js` | Cagnotte, niveaux et boutique (prix des articles et seuils des niveaux en haut du fichier) |
 | `data/pays.json` | Les 193 pays de Plus ou moins et de Devine le drapeau : nom, population 2025 (Banque mondiale), continent (ONU), drapeau, licence (copie automatique dans `data/pays.js`) |
 | `data/prix.json` | Les objets de Devine le prix : nom, quantité, prix moyen Insee, numéro de série Insee, photo, auteur, licence (copie automatique dans `data/prix.js`) |
 | `data/personnalites.json` | La liste des personnalités : nom, catégorie, date de naissance, description, identifiant Wikidata, photo, date de la photo, auteur, licence, lien |
 | `data/personnalites.js` | Une copie automatique de la liste. Elle sert quand on ouvre `index.html` sans serveur. |
-| `images/` | Les photos (WebP, 400 × 400, moins de 40 Ko chacune), le logo, `prix/` (photos des objets), `drapeaux/` (drapeaux des pays), `formes/` (silhouettes des pays et petite carte du monde) et `ui/` pour les icônes |
+| `images/` | Les photos (WebP, 400 × 400, moins de 40 Ko chacune), le logo, `prix/` (photos des objets), `drapeaux/` (drapeaux des pays), `formes/` (petite carte du monde et deux silhouettes d'exemple) et `ui/` pour les icônes |
 | `fonts/` | La police Fredoka (licence libre OFL) |
 | `sons/` | Les 5 bruitages (fabriqués avec sfxr) |
 | `outils/verifier-dates.js` | Revérifie les dates de naissance sur Wikidata |
