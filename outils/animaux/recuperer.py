@@ -54,10 +54,11 @@ def nettoyer(t):
     t = re.sub(r"<[^>]+>", "", t or ""); return html.unescape(re.sub(r"\s+", " ", t)).strip()
 infos = {}
 tous = sorted({f for a in animaux for f in a["candidats"]})
-for i in range(0, len(tous), 40):
-    titres = "|".join("File:" + f for f in tous[i:i + 40])
-    q = urllib.parse.urlencode({"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime",
-                                "iiurlwidth": "900", "titles": titres, "formatversion": "2"})
+for i in range(0, len(tous), 20):
+    titres = "|".join("File:" + f for f in tous[i:i + 20])
+    # les catégories cachées donnent toutes les licences (un fichier GFDL est souvent aussi en CC BY-SA)
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "prop": "imageinfo|categories", "iiprop": "url|extmetadata|size|mime",
+                                "iiurlwidth": "900", "titles": titres, "formatversion": "2", "cllimit": "max", "clshow": "hidden"})
     r = json.loads(lire("https://commons.wikimedia.org/w/api.php?" + q))
     norm = {n["to"]: n["from"] for n in r["query"].get("normalized", [])}
     for p in r["query"]["pages"]:
@@ -67,14 +68,15 @@ for i in range(0, len(tous), 40):
         infos[nom] = {"fichier": p["title"][5:], "miniature": ii.get("thumburl", ii["url"]), "page": ii.get("descriptionurl", ""),
                       "largeur": ii.get("width"), "hauteur": ii.get("height"), "mime": ii.get("mime"),
                       "auteur": nettoyer(m.get("Artist", {}).get("value")), "licence": nettoyer(m.get("LicenseShortName", {}).get("value")),
-                      "licence_url": nettoyer(m.get("LicenseUrl", {}).get("value")), "description": nettoyer(m.get("ImageDescription", {}).get("value"))[:200]}
+                      "licence_url": nettoyer(m.get("LicenseUrl", {}).get("value")), "description": nettoyer(m.get("ImageDescription", {}).get("value"))[:200],
+                      "licences_toutes": [c["title"][9:] for c in p.get("categories", []) if re.search(r"CC|GFDL|domain|PD|Attribution", c["title"])]}
     time.sleep(1)
 
-# 3. Téléchargement des deux premiers candidats
+# 3. Téléchargement : la photo imposée, sinon les trois premiers candidats
 resultat = []
 for a in animaux:
     a["photos"] = []
-    for k, fic in enumerate(a["candidats"][:2]):
+    for k, fic in enumerate(a["candidats"][:1 if a["impose"] else 3]):
         inf = infos.get(fic)
         if not inf: continue
         ext = ".png" if inf["mime"] == "image/png" or inf["miniature"].endswith(".png") else ".jpg"
