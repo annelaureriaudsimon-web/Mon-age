@@ -129,13 +129,14 @@ img { -webkit-user-drag: none; }
 #ecran-accueil, #ecran-age, #ecran-categories { gap: .8em; }
 #ecran-accueil .slogan, #ecran-categories .slogan { text-align: center; }
 .titre-hub { font-size: 2.6em !important; color: var(--jaune); text-shadow: 0 4px 0 var(--encre), 0 0 18px rgba(255, 210, 63, .35) !important; letter-spacing: .02em; }
-/* 4 jeux : une rangée de 4 grandes cases en paysage, 2 × 2 en portrait */
+/* Les jeux : une rangée de grandes cases en paysage, deux colonnes en portrait (la dernière case seule prend toute la largeur) */
 .cases-jeux {
-  flex: 1; min-height: 0; padding: .4em .2em .6em; width: min(100%, 60em); max-height: 24em; margin-inline: auto; align-self: center;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 1.1em;
+  flex: 1; min-height: 0; padding: .4em .2em .6em; width: min(100%, 72em); max-height: 24em; margin-inline: auto; align-self: center;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 1.1em;
 }
 @media (orientation: portrait), (max-aspect-ratio: 4/3) {
-  .cases-jeux { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); max-height: 34em; }
+  .cases-jeux { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); max-height: 40em; }
+  .cases-jeux .case-jeu:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 .case-jeu {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: .35em;
@@ -755,3 +756,75 @@ body[data-theme="neon"] :is(.bouton, .case-jeu, .case-categorie, .grand-choix, .
 .bonus-drole { position: absolute; top: -.8em; left: 50%; z-index: 5; transform: translateX(-50%); padding: .2em .8em; border: 3px solid var(--encre); border-radius: 999px; background: var(--jaune); color: var(--encre); font-weight: 700; white-space: nowrap; box-shadow: 0 3px 0 var(--encre); animation: rebond .45s; }
 .bonus-drole[data-niveau="fort"] { background: var(--rose); color: var(--blanc); }
 @media (prefers-reduced-motion: reduce) { .nom.nom-mystere { animation: none; } }
+
+/* ----- Séries : flamme dans la pastille, grande annonce aux paliers ----- */
+.combo { display: inline-flex; align-items: center; gap: .25em; }
+.combo .flamme { width: 1.05em; height: 1.2em; flex: 0 0 auto; transform-origin: 50% 90%; }
+.combo[data-niveau="2"] .flamme { animation: flamme .5s ease-in-out infinite alternate; }
+.combo[data-niveau="3"] { background: #ff8a3d; box-shadow: 0 3px 0 var(--encre), 0 0 14px rgba(255, 210, 63, .9); }
+.combo[data-niveau="3"] .flamme { animation: flamme .32s ease-in-out infinite alternate; width: 1.25em; height: 1.4em; }
+@keyframes flamme { from { transform: scale(1) rotate(-6deg); } to { transform: scale(1.18) rotate(6deg); } }
+.fete-serie {
+  position: fixed; left: 50%; top: 26%; z-index: 60; pointer-events: none; opacity: 0; white-space: nowrap;
+  font-size: clamp(1.4rem, 5vw, 2.8rem); font-weight: 700; color: var(--jaune); -webkit-text-stroke: 2px var(--encre);
+  text-shadow: 0 4px 0 var(--encre); transform: translate(-50%, 0);
+}
+.fete-serie[data-niveau="2"] { color: #ff8a3d; }
+.fete-serie[data-niveau="3"] { color: #ff4fa3; }
+.fete-serie.montre { animation: fete-serie 1.5s cubic-bezier(.25, 1.3, .45, 1) forwards; }
+@keyframes fete-serie {
+  0% { opacity: 0; transform: translate(-50%, 20px) scale(.5) rotate(-4deg); }
+  18% { opacity: 1; transform: translate(-50%, 0) scale(1.12) rotate(2deg); }
+  30% { transform: translate(-50%, 0) scale(1) rotate(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -24px) scale(.96); }
+}
+@media (prefers-reduced-motion: reduce) { .fete-serie.montre { animation: fete-calme 1.5s forwards; } @keyframes fete-calme { 0%, 80% { opacity: 1; } 100% { opacity: 0; } } }
+
+/* ----- Fin de partie : l'objectif tout proche et le bouton Rejouer qui appelle ----- */
+.objectif-fin { margin: .2em 0 0; font-weight: 700; color: var(--encre); background: var(--jaune); border: 3px solid var(--encre); border-radius: 999px; padding: .15em .9em; display: inline-block; box-shadow: 0 3px 0 var(--encre); }
+.record-fin.nouveau { font-weight: 700; color: #ff4fa3; animation: rebond .6s cubic-bezier(.3, 1.6, .5, 1) 2; }
+#ecran-fin [data-action="rejouer"] { animation: appel 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { #ecran-fin [data-action="rejouer"] { animation: none; } }
+
+/* ----- Devine l'animal ----- */
+.mini-animaux { display: flex; justify-content: center; }
+.mini-animaux img { width: 2.6em; height: 2.6em; object-fit: cover; border-radius: 50%; border: 3px solid var(--encre); margin-inline: -.3em; background: var(--blanc); }
+.cadre-animal { overflow: visible; }
+.photo-animal {
+  position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden;
+  border: 4px solid var(--encre); border-radius: 1.2em; box-shadow: 0 8px 0 rgba(29, 11, 74, .55); background: #1d0b4a;
+}
+.photo-animal.entre { animation: drapeau-entre .45s cubic-bezier(.25, 1.3, .45, 1); }
+.image-animal { display: block; width: 100%; height: 100%; object-fit: cover; }
+.image-animal[data-variante="flou"] { animation: v-flou 9s ease-in forwards; }
+.image-animal[data-variante="zoom"] { animation: v-zoom 9s ease-in-out forwards; transform-origin: var(--zx, 50%) var(--zy, 50%); }
+.image-animal[data-variante][data-revele] { animation: none; filter: none; transform: none; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), filter .4s; }
+.photo-animal.en-pause .image-animal { animation-play-state: paused; }
+/* Cache-cache : 16 volets colorés qui s'ouvrent un à un */
+.caches { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); }
+.caches span {
+  background: hsl(calc(var(--k) * 23 + 250) 85% 62%); border: 2px solid var(--encre);
+  transition: transform .35s cubic-bezier(.5, -0.4, .7, .3), opacity .35s;
+}
+.caches span:nth-child(odd) { background: hsl(calc(var(--k) * 23 + 300) 90% 70%); }
+.caches span.ouvert { transform: scale(0) rotate(25deg); opacity: 0; }
+/* l'anecdote, posée en bas de la photo */
+.savais-tu {
+  position: absolute; left: 50%; bottom: .2em; transform: translateX(-50%); z-index: 3; width: min(94%, 30em);
+  display: grid; grid-template-columns: 1fr auto; gap: .1em .6em; align-items: center;
+  background: var(--blanc); color: var(--encre); border: 4px solid var(--encre); border-radius: 1em; box-shadow: 0 5px 0 var(--encre);
+  padding: .5em .7em; font-size: .95em; line-height: 1.2;
+}
+.savais-tu .nom-animal { grid-column: 1 / -1; font-size: 1.15em; color: #1f9d55; }
+.savais-tu.rate .nom-animal { color: #d63c3c; }
+.savais-tu .titre-savais { grid-column: 1 / -1; font-size: .8em; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: .04em; }
+.savais-tu .anecdote { grid-column: 1; }
+.savais-tu .bouton-suivant-animal { grid-column: 2; grid-row: 2 / 4; align-self: end; }
+.savais-tu.entre { animation: savais .45s cubic-bezier(.25, 1.4, .45, 1); }
+@keyframes savais { from { transform: translate(-50%, 30px) scale(.85); opacity: 0; } }
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .savais-tu { font-size: .82em; padding: .35em .55em; }
+  #ecran-animal-jeu .aide-clavier { display: none; }
+}
+[data-apercu="cache"] { -webkit-mask-image: conic-gradient(#000 25%, transparent 0 50%, #000 0 75%, transparent 0); mask-image: conic-gradient(#000 25%, transparent 0 50%, #000 0 75%, transparent 0); -webkit-mask-size: 50% 50%; mask-size: 50% 50%; }

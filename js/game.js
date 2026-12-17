@@ -23,11 +23,13 @@
   ];
   /* Les cases de l'accueil : une case par jeu jouable */
   const SVG_PAYS = '<svg viewBox="0 0 100 80"><path d="M18 30 L30 14 L48 18 L58 8 L74 16 L86 34 L78 50 L84 64 L62 72 L50 62 L34 70 L20 58 L12 44 Z" fill="#fff" stroke="#1d0b4a" stroke-width="5" stroke-linejoin="round"/></svg>';
+  const SVG_PATTE = '<svg viewBox="0 0 100 90"><g fill="#fff" stroke="#1d0b4a" stroke-width="6"><ellipse cx="50" cy="62" rx="22" ry="19"/><ellipse cx="22" cy="38" rx="10" ry="13" transform="rotate(-20 22 38)"/><ellipse cx="40" cy="20" rx="10" ry="14"/><ellipse cx="60" cy="20" rx="10" ry="14"/><ellipse cx="78" cy="38" rx="10" ry="13" transform="rotate(20 78 38)"/></g></svg>';
   const JEUX = [
     { id: "age",       nom: "Devine l'âge",        texte: "Quel âge avait-il sur la photo ?",        couleur: "#ffd23f", jouable: true, picto: '<div class="mascotte-place" data-humeur="contente"></div>' },
     { id: "plusmoins", nom: "Plus ou moins",       texte: "Le plus peuplé ou le plus âgé ?", couleur: "#2ee6c9", jouable: true, picto: "▲▼" },
     { id: "drapeau",   nom: "Devine le drapeau",   texte: "Reconnais les drapeaux du monde",         couleur: "#5b9bff", jouable: true, picto: '<span class="drapeau"><i style="background:#2ecc71"></i><i style="background:#fff"></i><i style="background:#ff6b6b"></i></span>' },
-    { id: "pays",      nom: "Devine le pays",      texte: "Trouve le pays grâce à sa forme",         couleur: "#3ccf7a", jouable: true, picto: SVG_PAYS }
+    { id: "pays",      nom: "Devine le pays",      texte: "Trouve le pays grâce à sa forme",         couleur: "#3ccf7a", jouable: true, picto: SVG_PAYS },
+    { id: "animal",    nom: "Devine l'animal",     texte: "Reconnais l'animal sur la photo",          couleur: "#ff8a3d", jouable: true, picto: SVG_PATTE }
   ];
   const AIDE_MODES = { classique: "10 personnes, un score total", chrono: "60 secondes, bonus de rapidité", survie: "3 cœurs : plus de 5 ans d'écart, un cœur en moins" };
   const MODES = {
@@ -43,7 +45,8 @@
     { id: "categories", nom: "Touche-à-tout", texte: "Jouer une partie dans chacune des 7 catégories", icone: "images/ui/badge-categories.png" },
     { id: "pm10",       nom: "Sans faute",    texte: "Plus ou moins : 10 bonnes réponses sur 10",   icone: "images/ui/badge-pm.png" },
     { id: "drapeau10",  nom: "Globe-trotteur", texte: "Devine le drapeau : 10 drapeaux sur 10",      icone: "images/ui/badge-drapeau.png" },
-    { id: "forme10",    nom: "Cartographe",    texte: "Devine le pays : 10 pays sur 10",             icone: "images/ui/badge-forme.png" }
+    { id: "forme10",    nom: "Cartographe",    texte: "Devine le pays : 10 pays sur 10",             icone: "images/ui/badge-forme.png" },
+    { id: "animal10",   nom: "Zoologiste",     texte: "Devine l'animal : 10 animaux sur 10",         icone: "images/ui/badge-animal.png" }
   ];
   const ICONES = { son: "images/ui/son.png", sonCoupe: "images/ui/son-coupe.png", coeur: "images/ui/coeur.svg", etoile: "images/ui/etoile.png" };
   const COULEURS_AVATAR = ["#6c3bf5", "#ff4fa3", "#14b8a6", "#f59e0b", "#3b82f6", "#e11d48"];
@@ -61,6 +64,40 @@
   }
   /* Série : 3 bonnes réponses d'affilée = ×1,5 ; 5 = ×2 */
   function multiplicateur(serie) { return serie >= 5 ? 2 : serie >= 3 ? 1.5 : 1; }
+
+  /* ---------------- Séries : on les entend et on les voit (tous les jeux) ---------------- */
+  // la note monte de 2 demi-tons à chaque bonne réponse d'affilée (jusqu'à une octave)
+  function sonSerie(serie) {
+    if (serie > 0 && serie % 5 === 0) Son.jouer("exact");
+    else Son.jouer("bonne", Math.min(12, 2 * Math.max(0, serie - 1)));
+  }
+  const PALIERS = { 3: "Série de 3 ! Points ×1,5", 5: "Série de 5 ! Points ×2", 8: "Série de 8 : inarrêtable !", 10: "10 d'affilée : parfait !" };
+  function feterSerie(serie) {
+    const texte = PALIERS[serie];
+    if (!texte) return;
+    let el = $(".fete-serie");
+    if (!el) { el = document.createElement("div"); el.className = "fete-serie"; el.setAttribute("aria-hidden", "true"); document.body.appendChild(el); }
+    el.textContent = texte;
+    el.dataset.niveau = serie >= 8 ? 3 : serie >= 5 ? 2 : 1;
+    el.classList.remove("montre"); void el.offsetWidth; el.classList.add("montre");
+  }
+  // à appeler après une bonne réponse, avec la série déjà augmentée
+  function bonneReponse(serie) {
+    sonSerie(serie);
+    feterSerie(serie);
+    if (serie > 0 && serie % 5 === 0) confettis();
+  }
+  const FLAMME = '<svg class="flamme" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2c1 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 3 5-1-4 0-8 1-12z" fill="#ffd23f" stroke="#1d0b4a" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 15c2 2 3 3 3 5a3 3 0 0 1-6 0c0-2 1-3 3-5z" fill="#ff8a3d"/></svg>';
+  // la pastille « Série » du haut de l'écran : une flamme qui grandit avec la série
+  function majComboCommun(el, serie) {
+    if (!el) return;
+    const m = multiplicateur(serie);
+    if (m > 1) {
+      el.hidden = false;
+      el.dataset.niveau = serie >= 8 ? 3 : m >= 2 ? 2 : 1;
+      el.innerHTML = `${FLAMME}<span class="combo-long">Série ${serie} · </span>×${String(m).replace(".", ",")}`;
+    } else { el.hidden = true; el.removeAttribute("data-niveau"); }
+  }
   function messagePourEcart(e) {
     if (e === 0) return "Pile poil !";
     if (e <= 2) return "Tout proche !";
@@ -161,18 +198,21 @@
       const reveil = () => { if (this.contexte && this.contexte.state === "suspended") this.contexte.resume().catch(() => {}); };
       ["pointerdown", "keydown", "touchend"].forEach(t => document.addEventListener(t, reveil, { passive: true }));
     },
-    jouer(nom) {
+    // demiTons : joue le son plus aigu (une série qui monte d'une note à chaque bonne réponse)
+    jouer(nom, demiTons = 0) {
       if (!sauvegarde.son || this.enPub) return;
+      const vitesse = Math.pow(2, demiTons / 12);
       try {
         if (this.contexte && this.tampons[nom]) {
           const src = this.contexte.createBufferSource();
           src.buffer = this.tampons[nom];
+          src.playbackRate.value = vitesse;
           src.connect(this.contexte.destination);
           src.start();
           return;
         }
         const el = this.elements[nom];
-        if (el) { el.currentTime = 0; el.play().catch(() => {}); }
+        if (el) { el.currentTime = 0; el.preservesPitch = false; el.playbackRate = vitesse; el.play().catch(() => {}); }
       } catch (e) { /* pas de son, tant pis */ }
     },
     basculer() {
@@ -318,7 +358,7 @@
 
   // nombre de parties jouées depuis l'ouverture, tous jeux confondus
   function partiesJouees() {
-    return [etat, window.DevinePM, window.DevineDrapeau, window.DevineForme]
+    return [etat, window.DevinePM, window.DevineDrapeau, window.DevineForme, window.DevineAnimal]
       .reduce((n, x) => n + ((x && (x.etat || x).parties) || 0), 0);
   }
 
@@ -475,8 +515,8 @@
     majProgression();
     majCombo();
 
-    if (ecart === 0) { Son.jouer("exact"); confettis(); }
-    else if (ecart <= 2) Son.jouer("bonne");
+    if (ecart === 0) { Son.jouer("exact"); confettis(); feterSerie(etat.serie); }
+    else if (ecart <= 2) { sonSerie(etat.serie); feterSerie(etat.serie); }
     else if (ecart <= 5) Son.jouer("clic");
     else Son.jouer("mauvaise");
     if (ecart >= 10) secouer();
@@ -522,12 +562,7 @@
     $(".hud-score-valeur").textContent = etat.score;
     if (anime) { const s = $(".hud-score"); s.classList.remove("gagne"); void s.offsetWidth; s.classList.add("gagne"); }
   }
-  function majCombo() {
-    const c = $(".combo");
-    const m = multiplicateur(etat.serie);
-    if (m > 1) { c.hidden = false; c.innerHTML = `<span class="combo-long">Série ${etat.serie} · </span>×${String(m).replace(".", ",")}`; }
-    else c.hidden = true;
-  }
+  function majCombo() { majComboCommun($(".combo"), etat.serie); }
   function majProgression() {
     const el = $(".hud-progression");
     el.classList.remove("urgent");
@@ -647,6 +682,18 @@
     zoneEtoiles.setAttribute("aria-label", `${etoiles} étoile${etoiles > 1 ? "s" : ""} sur 3`);
     $(".score-fin span").textContent = o.score;
     $(".record-fin").textContent = record && o.score > 0 ? "Nouveau record !" : `Meilleur score : ${Math.max(ancien, o.score)}`;
+    $(".record-fin").classList.toggle("nouveau", record && o.score > 0);
+    // un objectif tout proche donne envie de rejouer
+    let objectif = "";
+    if (etoiles < 3) {
+      const manque = o.seuils[etoiles - 1] - o.score;
+      objectif = `Plus que ${manque} point${manque > 1 ? "s" : ""} pour ${etoiles + 1} étoiles !`;
+    } else if (!record) {
+      const manque = ancien - o.score + 1;
+      objectif = `Plus que ${manque} point${manque > 1 ? "s" : ""} pour battre ton record !`;
+    }
+    $(".objectif-fin").textContent = objectif;
+    $(".objectif-fin").hidden = !objectif;
     // les points de la partie vont dans la cagnotte (boutique)
     const cagnotte = window.DevineBoutique ? window.DevineBoutique.crediter(o.score) : null;
     const zoneCagnotte = $(".cagnotte-fin");
@@ -755,6 +802,7 @@
         else if (j.id === "plusmoins" && window.DevinePM) window.DevinePM.ouvrir();
         else if (j.id === "drapeau" && window.DevineDrapeau) window.DevineDrapeau.ouvrir();
         else if (j.id === "pays" && window.DevineForme) window.DevineForme.ouvrir();
+        else if (j.id === "animal" && window.DevineAnimal) window.DevineAnimal.ouvrir();
       });
       zone.appendChild(b);
     }
@@ -866,7 +914,7 @@
         case "inconnus": lancerPartie(etat.modeChoisi, "Inconnus"); break;
         case "defi": lancerPartie("defi", "Tous"); break;
         case "badges": remplirBadges(); afficher("badges"); break;
-        case "credits": remplirCredits(); afficher("credits"); break;
+        case "credits": remplirCredits(); if (window.DevineAnimal) window.DevineAnimal.remplirCredits($(".liste-credits-animaux")); afficher("credits"); break;
         case "boutique": if (window.DevineBoutique) window.DevineBoutique.ouvrir(); break;
         case "rejouer": actionsFin.rejouer(); break;
         case "changer": actionsFin.changer(); break;
@@ -960,7 +1008,7 @@
 
   // Petit accès pour les tests et la console
   window.Devine = { partiesJouees, $, $$, afficher, annoncer, toast, humeur, Son, Poki, sauvegarde, enregistrer, melanger, hachage, aujourdhui, ageLe, dateLisible,
-    confettis, secouer, debloquer, afficherFin, afficherAccueil, multiplicateur, ICONES, get ecranCourant() { return ecranCourant; } };
+    confettis, secouer, debloquer, afficherFin, afficherAccueil, multiplicateur, bonneReponse, sonSerie, feterSerie, majCombo: majComboCommun, ICONES, get ecranCourant() { return ecranCourant; } };
   window.DevineAge = { etat, ageLe, ageSurPhoto, pointsPourEcart, multiplicateur, fileDeQuestions, lancerPartie, valider, regler, suivant, terminer, get personnes() { return PERSONNES; } };
 
   demarrer();

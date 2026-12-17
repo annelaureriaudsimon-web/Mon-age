@@ -89,10 +89,14 @@
       { id: "dr-zoom",       jeu: "drapeau", nom: "Zoom mystère",           texte: "Le drapeau dézoome petit à petit", variante: "zoom", image: "images/drapeaux/br.webp" },
       { id: "dr-nb",         jeu: "drapeau", nom: "Noir et blanc",          texte: "Les drapeaux sans leurs couleurs", variante: "nb", image: "images/drapeaux/de.webp" },
       { id: "fo-tourne",     jeu: "forme",   nom: "Pays tournés",           texte: "Les pays sont couchés ou la tête en bas", variante: "tourne", image: "images/formes/it.svg" },
-      { id: "fo-zoom",       jeu: "forme",   nom: "Zoom mystère",           texte: "Le pays dézoome petit à petit", variante: "zoom", image: "images/formes/fr.svg" }
+      { id: "fo-zoom",       jeu: "forme",   nom: "Zoom mystère",           texte: "Le pays dézoome petit à petit", variante: "zoom", image: "images/formes/fr.svg" },
+      { id: "an-bizarres",   jeu: "animal",  nom: "Animaux bizarres",       texte: "Axolotl, narval, ornithorynque…", zone: "bizarres", image: "images/animaux/axolotl.webp" },
+      { id: "an-cache",      jeu: "animal",  nom: "Cache-cache",            texte: "Des volets cachent la photo et s'ouvrent un à un : réponds tôt, jusqu'à +100", variante: "cache", image: "images/animaux/panda.webp" },
+      { id: "an-zoom",       jeu: "animal",  nom: "Zoom mystère",           texte: "La photo dézoome petit à petit : réponds tôt, jusqu'à +100", variante: "zoom", image: "images/animaux/tigre.webp" },
+      { id: "an-flou",       jeu: "animal",  nom: "Photos floues",          texte: "La photo devient nette petit à petit : réponds tôt, jusqu'à +100", variante: "flou", image: "images/animaux/koala.webp" }
     ],
     joker: [
-      { id: "cinquante", nom: "50/50 (×3)", texte: "Devine le drapeau et Devine le pays : enlève 2 mauvaises réponses. Touche J.", prix: 500, quantite: 3 },
+      { id: "cinquante", nom: "50/50 (×3)", texte: "Devine le drapeau, le pays et l'animal : enlève 2 mauvaises réponses. Touche J.", prix: 500, quantite: 3 },
       { id: "bouclier",  nom: "Bouclier",   texte: "Tous les jeux : ta prochaine erreur ne casse pas ta série.", prix: 400, quantite: 1 },
       { id: "double",    nom: "Points ×2",  texte: "Ta prochaine partie rapporte le double à ta cagnotte.", prix: 600, quantite: 1 }
     ]
@@ -298,9 +302,10 @@
     else if (a.jeu === "pm" && pm) pm.lancer(a.theme);
     else if (a.jeu === "drapeau" && dr) dr.lancer(a.zone || "Monde", a.variante);
     else if (a.jeu === "forme" && window.DevineForme) window.DevineForme.lancer("Monde", a.variante);
+    else if (a.jeu === "animal" && window.DevineAnimal) window.DevineAnimal.lancer(a.zone || "tous", a.variante);
   }
   // Prix de la boîte mystère : de plus en plus cher à chaque ouverture dans un même jeu
-  const PRIX_MYSTERE = [2000, 3000, 4000];
+  const PRIX_MYSTERE = [2000, 3000, 4000, 5000];
   const SVG_CADEAU = '<svg viewBox="0 0 60 60"><rect x="8" y="26" width="44" height="29" rx="4" fill="#ff4fa3" stroke="#1d0b4a" stroke-width="4"/><rect x="4" y="17" width="52" height="12" rx="3" fill="#ff7ab8" stroke="#1d0b4a" stroke-width="4"/><rect x="26" y="17" width="8" height="38" fill="#ffd23f" stroke="#1d0b4a" stroke-width="3"/><path d="M30 17 C21 3 7 8 15 17 Z M30 17 C39 3 53 8 45 17 Z" fill="#ffd23f" stroke="#1d0b4a" stroke-width="3" stroke-linejoin="round"/><text x="30" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#1d0b4a">?</text></svg>';
   function dejaGagnees(jeu) { return categoriesDe(jeu).filter(a => S.boutique.possede.includes(a.id)); }
   function prixMystere(jeu) { return PRIX_MYSTERE[Math.min(dejaGagnees(jeu).length, PRIX_MYSTERE.length - 1)]; }

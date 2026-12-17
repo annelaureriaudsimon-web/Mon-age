@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Devine l'âge</title>
-  <meta name="claude:search" content="Site de jeux de devinettes en français : l'accueil affiche des cases colorées, une par jeu. Quatre jeux sont jouables : Devine l'âge (photo d'une personne célèbre ou inconnue, on devine son âge avec un grand curseur), Plus ou moins (deux cartes : pays les plus peuplés avec drapeaux ou âge des stars ; 10 questions par partie, bonus de série), Devine le drapeau (un grand drapeau, 4 noms de pays au choix, par continent selon l'ONU) et Devine le pays (la silhouette d'un pays à reconnaître, puis une petite carte du monde montre où il est). Les points gagnés vont dans une cagnotte affichée à l'accueil avec un niveau ; une boutique vend des accessoires pour la mascotte, des fonds d'écran, des thèmes d'interface, des effets de victoire, et, dans chaque jeu, une catégorie drôle mystère qui s'ouvre comme un cadeau (photos floues, têtes à l'envers, zoom mystère, drapeaux d'animaux, noir et blanc, superficie et densité des pays) et des jokers (50/50, bouclier de série, points ×2). Style cartoon violet, rose, jaune et turquoise avec une mascotte, façon jeux Poki.">
+  <meta name="claude:search" content="Site de jeux de devinettes en français : l'accueil affiche des cases colorées, une par jeu. Cinq jeux sont jouables : Devine l'âge (photo d'une personne célèbre ou inconnue, on devine son âge avec un grand curseur), Plus ou moins (deux cartes : pays les plus peuplés avec drapeaux ou âge des stars ; 10 questions par partie, bonus de série), Devine le drapeau (un grand drapeau, 4 noms de pays au choix, par continent selon l'ONU) et Devine le pays (la silhouette d'un pays à reconnaître, puis une petite carte du monde montre où il est) et Devine l'animal (photo d'un animal, 4 noms au choix, une anecdote après chaque réponse). Les points gagnés vont dans une cagnotte affichée à l'accueil avec un niveau ; une boutique vend des accessoires pour la mascotte, des fonds d'écran, des thèmes d'interface, des effets de victoire, et, dans chaque jeu, une catégorie drôle mystère qui s'ouvre comme un cadeau (photos floues, têtes à l'envers, zoom mystère, drapeaux d'animaux, noir et blanc, superficie et densité des pays) et des jokers (50/50, bouclier de série, points ×2). Style cartoon violet, rose, jaune et turquoise avec une mascotte, façon jeux Poki.">
   <meta name="description" content="Devine l'âge des célébrités ! Un jeu rapide et coloré : sport, musique, cinéma, internet…">
   <meta name="theme-color" content="#6c3bf5">
   <link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -363,6 +363,67 @@
       <p class="petit aide-boutique">Chaque partie ajoute ton score à ta cagnotte. Acheter ne fait pas baisser ton niveau, et chaque nouveau niveau t'offre un bouclier.</p>
     </section>
 
+    <!-- Devine l'animal : choix de la catégorie -->
+    <section id="ecran-animal" class="ecran" aria-label="Devine l'animal">
+      <div class="barre-haut">
+        <button class="bouton bouton-blanc bouton-petit" type="button" data-action="accueil">← Accueil</button>
+        <h1>Devine l'animal</h1>
+        <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
+      </div>
+      <p class="slogan">Quel est cet animal&nbsp;? 10 photos par partie, 4 réponses au choix, et une anecdote à chaque fois. Choisis ta catégorie&nbsp;:</p>
+      <div class="cases-categories cases-zones cases-zones-animal"></div>
+      <p class="petit source-prix animal-records"></p>
+    </section>
+
+    <!-- Devine l'animal : partie -->
+    <section id="ecran-animal-jeu" class="ecran ecran-partie" aria-label="Partie de Devine l'animal">
+      <div class="hud">
+        <div class="hud-gauche">
+          <span class="hud-mode"></span>
+          <span class="hud-progression" aria-live="off"></span>
+        </div>
+        <div class="hud-score"><span class="hud-score-valeur">0</span><small>points</small></div>
+        <div class="hud-droite">
+          <span class="combo" hidden></span>
+          <button class="icone-bouton bouton-pause-animal" type="button" aria-label="Pause"><img src="images/ui/pause.png" alt=""></button>
+          <button class="icone-bouton bouton-son" type="button" aria-label="Couper le son"><img src="images/ui/son.png" alt=""></button>
+        </div>
+      </div>
+      <div class="quiz-drapeau quiz-animal">
+        <div class="cadre-drapeau cadre-animal">
+          <div class="photo-animal">
+            <img class="image-animal" src="" alt="Animal à deviner">
+            <div class="caches" aria-hidden="true" hidden></div>
+          </div>
+          <p class="bonus-vitesse" aria-hidden="true"></p>
+          <div class="savais-tu" hidden>
+            <strong class="nom-animal"></strong>
+            <span class="titre-savais">Le savais-tu&nbsp;?</span>
+            <span class="anecdote"></span>
+            <button class="bouton bouton-petit bouton-suivant-animal" type="button">Suivant →</button>
+          </div>
+        </div>
+        <div class="zone-reponses">
+          <p class="question-drapeau">Quel est cet animal&nbsp;?</p>
+          <div class="reponses-drapeau" role="group" aria-label="Réponses possibles">
+            <button class="bouton reponse" type="button" data-reponse="0"><span class="touche" aria-hidden="true">1</span><span class="nom-reponse"></span></button>
+            <button class="bouton reponse" type="button" data-reponse="1"><span class="touche" aria-hidden="true">2</span><span class="nom-reponse"></span></button>
+            <button class="bouton reponse" type="button" data-reponse="2"><span class="touche" aria-hidden="true">3</span><span class="nom-reponse"></span></button>
+            <button class="bouton reponse" type="button" data-reponse="3"><span class="touche" aria-hidden="true">4</span><span class="nom-reponse"></span></button>
+          </div>
+          <button class="bouton bouton-blanc bouton-petit joker-5050" type="button" hidden>Joker 50/50 <span class="nb-joker"></span></button>
+        </div>
+      </div>
+      <p class="aide-clavier petit">Clavier : touches 1, 2, 3, 4 pour répondre · Entrée pour passer à la suite · J pour le joker 50/50 · Échap pour la pause</p>
+      <div class="pause-fond" hidden>
+        <div class="boite" role="dialog" aria-modal="true" aria-labelledby="titre-pause-animal">
+          <h2 id="titre-pause-animal">Pause</h2>
+          <button class="bouton bouton-geant" type="button" data-animal-action="reprendre">Reprendre</button>
+          <button class="bouton bouton-blanc" type="button" data-animal-action="quitter">Quitter la partie</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Fin de partie -->
     <section id="ecran-fin" class="ecran" aria-label="Fin de partie">
       <div class="boite boite-fin">
@@ -370,6 +431,7 @@
         <div class="etoiles" role="img" aria-label=""></div>
         <p class="score-fin"><span>0</span> points</p>
         <p class="record-fin"></p>
+        <p class="objectif-fin" hidden></p>
         <p class="cagnotte-fin" hidden></p>
         <dl class="stats">
           <div><dt>Âges exacts</dt><dd class="stat-exacts">0</dd></div>
@@ -410,6 +472,8 @@
         <p>Photos issues de <strong>Wikimedia Commons</strong>, recadrées et compressées pour le jeu. Licences CC BY / CC BY-SA : creativecommons.org/licenses. Merci à tous les photographes :</p>
         <ul class="liste-credits"></ul>
         <p><strong>Plus ou moins</strong> et <strong>Devine le drapeau</strong> : population 2025 des pays d'après la <strong>Banque mondiale</strong> (Indicateurs du développement dans le monde, SP.POP.TOTL, licence CC BY 4.0) . Superficies : <strong>CIA World Factbook</strong> (domaine public), sauf le Maroc (sans le Sahara occidental) et la Palestine, d'après la Banque mondiale (AG.SRF.TOTL.K2, licence CC BY 4.0). Continents : classement géographique M49 de la <strong>Division de statistique des Nations unies</strong>. Drapeaux issus de Wikimedia Commons, pour la plupart dans le domaine public (le drapeau d'Oman est sous licence OGL-om 1.0).</p>
+        <p><strong>Devine l'animal</strong> : photos de <strong>Wikimedia Commons</strong> (choisies grâce à Wikidata), recadrées et compressées pour le jeu. Merci aux photographes :</p>
+        <ul class="liste-credits liste-credits-animaux"></ul>
         <p><strong>Devine le pays</strong> : formes des pays d'après <strong>Natural Earth</strong> (1:50m, domaine public), avec les frontières reconnues par l'ONU (la Crimée avec l'Ukraine, la Somalie et Chypre en entier). Les îles très éloignées (Alaska, Guyane, Canaries…) et les tout petits pays ne sont pas montrés.</p>
       </div>
     </section>
@@ -509,6 +573,7 @@
   <script src="js/plusmoins.js"></script>
   <script src="js/drapeau.js"></script>
   <script src="js/forme.js"></script>
+  <script src="js/animal.js"></script>
   <script src="js/boutique.js"></script>
 </body>
 </html>

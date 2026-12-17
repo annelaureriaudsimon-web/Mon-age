@@ -214,8 +214,7 @@
       flottant.textContent = `+${gain}`;
       flottant.classList.remove("montre"); void flottant.offsetWidth; flottant.classList.add("montre");
       info.textContent = ANIMAUX[p.id] && e.zone === "Animaux" ? `${p.nom} · on y voit ${ANIMAUX[p.id]}` : `${p.nom} · ${p.continent} · ${habitants(p.population)}`;
-      D.Son.jouer(e.serie % 5 === 0 ? "exact" : "bonne");
-      if (e.serie % 5 === 0) D.confettis();
+      D.bonneReponse(e.serie); // note qui monte, fête aux paliers, confettis tous les 5
       D.annoncer(`Bravo, c'est ${p.nom} ! Plus ${gain} points.`);
     } else {
       if (!(window.DevineBoutique && window.DevineBoutique.bouclier(e.serie))) e.serie = 0; // bouclier de la boutique
@@ -267,9 +266,7 @@
     if (anime) { const s = ici(".hud-score"); s.classList.remove("gagne"); void s.offsetWidth; s.classList.add("gagne"); }
   }
   function majCombo() {
-    const c = ici(".combo");
-    const m = D.multiplicateur(e.serie);
-    if (m > 1) { c.hidden = false; c.innerHTML = `<span class="combo-long">Série ${e.serie} · </span>×${String(m).replace(".", ",")}`; } else c.hidden = true;
+    D.majCombo(ici(".combo"), e.serie);
   }
 
   /* ---------------- Pause et fin ---------------- */

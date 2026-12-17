@@ -189,8 +189,7 @@
         B.classList.add("juste");
         majScore(true);
         majCombo();
-        D.Son.jouer(e.serie % 5 === 0 ? "exact" : "bonne");
-        if (e.serie % 5 === 0) D.confettis();
+        D.bonneReponse(e.serie); // note qui monte, fête aux paliers, confettis tous les 5
         D.annoncer(`Bien joué ! ${e.b.nom} : ${T.texte(e.b)}. ${e.score} points.`);
       }, 750);
     } else {
@@ -247,9 +246,7 @@
   }
 
   function majCombo() {
-    const c = ici(".combo");
-    const m = D.multiplicateur(e.serie);
-    if (m > 1) { c.hidden = false; c.innerHTML = `<span class="combo-long">Série ${e.serie} · </span>×${String(m).replace(".", ",")}`; } else c.hidden = true;
+    D.majCombo(ici(".combo"), e.serie);
   }
   function majProgression() {
     ici(".hud-progression").textContent = `Question ${Math.min(e.n + 1, TOTAL)}/${TOTAL}`;
