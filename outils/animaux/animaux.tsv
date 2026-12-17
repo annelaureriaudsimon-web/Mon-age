@@ -1,0 +1,73 @@
+# id	catégorie	nom	noms scientifiques (séparés par |)	fichier Commons imposé (facultatif)
+chien	ferme	Chien	Canis lupus familiaris|Canis familiaris	
+chat	ferme	Chat	Felis catus|Felis silvestris catus	
+vache	ferme	Vache	Bos taurus	
+cochon	ferme	Cochon	Sus domesticus|Sus scrofa domesticus	
+mouton	ferme	Mouton	Ovis aries	
+chevre	ferme	Chèvre	Capra hircus	
+cheval	ferme	Cheval	Equus caballus|Equus ferus caballus	
+ane	ferme	Âne	Equus asinus|Equus africanus asinus	
+poule	ferme	Poule	Gallus gallus domesticus	
+canard	ferme	Canard	Anas platyrhynchos	
+lapin	ferme	Lapin	Oryctolagus cuniculus	
+lama	ferme	Lama	Lama glama	
+lion	savane	Lion	Panthera leo	
+elephant	savane	Éléphant	Loxodonta africana	
+girafe	savane	Girafe	Giraffa camelopardalis	
+zebre	savane	Zèbre	Equus quagga	
+hippopotame	savane	Hippopotame	Hippopotamus amphibius	
+rhinoceros	savane	Rhinocéros	Ceratotherium simum	
+guepard	savane	Guépard	Acinonyx jubatus	
+suricate	savane	Suricate	Suricata suricatta	
+autruche	savane	Autruche	Struthio camelus	
+dromadaire	savane	Dromadaire	Camelus dromedarius	
+crocodile	savane	Crocodile	Crocodylus niloticus	
+kangourou	savane	Kangourou	Osphranter rufus|Macropus rufus	
+tigre	jungle	Tigre	Panthera tigris	
+gorille	jungle	Gorille	Gorilla gorilla|Gorilla beringei	
+chimpanze	jungle	Chimpanzé	Pan troglodytes	
+orang-outan	jungle	Orang-outan	Pongo pygmaeus	
+panda	jungle	Panda	Ailuropoda melanoleuca	
+koala	jungle	Koala	Phascolarctos cinereus	
+paresseux	jungle	Paresseux	Bradypus variegatus	
+toucan	jungle	Toucan	Ramphastos toco	
+ara	jungle	Perroquet ara	Ara macao	
+cameleon	jungle	Caméléon	Furcifer pardalis|Chamaeleo calyptratus	
+grenouille	jungle	Grenouille	Agalychnis callidryas	
+panda-roux	jungle	Panda roux	Ailurus fulgens	
+dauphin	ocean	Dauphin	Tursiops truncatus	
+baleine	ocean	Baleine	Megaptera novaeangliae	
+requin	ocean	Requin	Carcharodon carcharias	
+orque	ocean	Orque	Orcinus orca	
+pieuvre	ocean	Pieuvre	Octopus vulgaris	
+tortue	ocean	Tortue de mer	Chelonia mydas	
+phoque	ocean	Phoque	Phoca vitulina	
+morse	ocean	Morse	Odobenus rosmarus	
+manchot	ocean	Manchot	Aptenodytes forsteri	
+ours-polaire	ocean	Ours polaire	Ursus maritimus	
+poisson-clown	ocean	Poisson-clown	Amphiprion ocellaris|Amphiprion percula	
+hippocampe	ocean	Hippocampe	Hippocampus hippocampus|Hippocampus kuda	
+ours	foret	Ours brun	Ursus arctos	
+loup	foret	Loup	Canis lupus	
+renard	foret	Renard	Vulpes vulpes	
+cerf	foret	Cerf	Cervus elaphus	
+ecureuil	foret	Écureuil	Sciurus vulgaris	
+herisson	foret	Hérisson	Erinaceus europaeus	
+hibou	foret	Hibou	Bubo bubo	
+castor	foret	Castor	Castor fiber|Castor canadensis	
+sanglier	foret	Sanglier	Sus scrofa	
+lynx	foret	Lynx	Lynx lynx	
+aigle	foret	Aigle	Aquila chrysaetos	
+raton-laveur	foret	Raton laveur	Procyon lotor	
+abeille	petites	Abeille	Apis mellifera	
+guepe	petites	Guêpe	Vespula vulgaris|Vespula germanica	
+coccinelle	petites	Coccinelle	Coccinella septempunctata	
+papillon	petites	Papillon	Danaus plexippus	
+escargot	petites	Escargot	Cornu aspersum|Helix pomatia	
+fourmi	petites	Fourmi	Formica rufa	
+libellule	petites	Libellule	Anax imperator	
+mante	petites	Mante religieuse	Mantis religiosa	
+scarabee	petites	Scarabée	Lucanus cervus	
+sauterelle	petites	Sauterelle	Tettigonia viridissima	
+araignee	petites	Araignée	Araneus diadematus	
+ver	petites	Ver de terre	Lumbricus terrestris	
